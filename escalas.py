@@ -175,6 +175,7 @@ def _extract_hs_from_categoria(cat: Any) -> Optional[float]:
 
 EXTRAORDINARIA_REVISION_2026 = "Asignación Extraordinaria por Única Vez - Revisión 2026"
 SUMA_UNICA_OCTUBRE_2026 = "Suma No Remunerativa Única - Revisión octubre 2026"
+SUMA_UNICA_TURISMO_NOVIEMBRE_2026 = "Suma No Remunerativa Única - Revisión noviembre 2026"
 
 
 def _es_revision_octubre_2026(rama: Any, mes: Any) -> bool:
@@ -188,7 +189,12 @@ def _es_suma_unica(concepto: Any) -> bool:
     return _norm_fold(concepto) in (
         _norm_fold(EXTRAORDINARIA_REVISION_2026),
         _norm_fold(SUMA_UNICA_OCTUBRE_2026),
+        _norm_fold(SUMA_UNICA_TURISMO_NOVIEMBRE_2026),
     )
+
+
+def _es_revision_turismo_noviembre_2026(rama: Any, mes: Any) -> bool:
+    return norm_rama(rama) == "TURISMO" and _mes_to_key(mes) in ("2026-11", "2026-12")
 
 
 def _nr_labels(rama: str, mes: Any = "") -> dict:
@@ -968,15 +974,13 @@ def calcular_payload(
     nr = nr_mes_completo * factor_ingreso
     sf = sf_mes_completo * factor_ingreso
 
-    # Sumas por única vez de las revisiones de julio y octubre de 2026:
+    # Sumas por única vez de las revisiones salariales:
     # - proporcional a la jornada y a los días efectivamente cumplidos;
     # - no integra antigüedad, presentismo, SAC, aportes, contribuciones ni descuentos.
     aus_dias_extra = max(0, min(30, int(aus_inj or 0)))
     factor_asistencia_extra = max(0.0, (30.0 - aus_dias_extra) / 30.0)
-    if is_call and _es_revision_octubre_2026(rama, mes):
-        # Los importes del PDF ya contemplan la jornada de cada categoría.
-        # Para un período parcial, las ausencias se descuentan de sus días,
-        # sin aplicar un segundo prorrateo sobre el mes completo.
+    if (is_call and _es_revision_octubre_2026(rama, mes)) or _es_revision_turismo_noviembre_2026(rama, mes):
+        # En un período parcial, descontar las ausencias de los días del período.
         extraordinaria = round2(extraordinaria_base * factor * max(0, dias_ingreso - aus_dias_extra) / 30.0)
     else:
         extraordinaria = round2(
@@ -1122,14 +1126,14 @@ def calcular_payload(
                 "2026-08": {"le": 120.91, "gt": 139.04},
                 "2026-09": {"le": 123.38, "gt": 141.89},
                 "2026-10": {"le": 125.86, "gt": 144.74},
-                "2026-11": {"le": 125.86, "gt": 144.74},
-                "2026-12": {"le": 125.86, "gt": 144.74},
-                "2027-01": {"le": 127.86, "gt": 147.04},
-                "2027-02": {"le": 129.86, "gt": 149.34},
-                "2027-03": {"le": 131.86, "gt": 151.64},
-                "2027-04": {"le": 133.86, "gt": 153.94},
-                "2027-05": {"le": 135.86, "gt": 156.24},
-                "2027-06": {"le": 137.86, "gt": 158.54},
+                "2026-11": {"le": 128.48, "gt": 147.75},
+                "2026-12": {"le": 131.10, "gt": 150.77},
+                "2027-01": {"le": 135.72, "gt": 156.08},
+                "2027-02": {"le": 137.72, "gt": 158.38},
+                "2027-03": {"le": 139.72, "gt": 160.68},
+                "2027-04": {"le": 141.72, "gt": 162.98},
+                "2027-05": {"le": 143.72, "gt": 165.28},
+                "2027-06": {"le": 145.72, "gt": 167.58},
             },
             "C5": {
                 "2026-01": {"le": 110.62, "gt": 127.21},
@@ -1142,14 +1146,14 @@ def calcular_payload(
                 "2026-08": {"le": 119.10, "gt": 136.96},
                 "2026-09": {"le": 121.54, "gt": 139.77},
                 "2026-10": {"le": 123.98, "gt": 142.58},
-                "2026-11": {"le": 123.98, "gt": 142.58},
-                "2026-12": {"le": 123.98, "gt": 142.58},
-                "2027-01": {"le": 125.98, "gt": 144.88},
-                "2027-02": {"le": 127.98, "gt": 147.18},
-                "2027-03": {"le": 129.98, "gt": 149.48},
-                "2027-04": {"le": 131.98, "gt": 151.78},
-                "2027-05": {"le": 133.98, "gt": 154.08},
-                "2027-06": {"le": 135.98, "gt": 156.38},
+                "2026-11": {"le": 126.57, "gt": 145.55},
+                "2026-12": {"le": 129.15, "gt": 148.52},
+                "2027-01": {"le": 133.74, "gt": 153.80},
+                "2027-02": {"le": 135.74, "gt": 156.10},
+                "2027-03": {"le": 137.74, "gt": 158.40},
+                "2027-04": {"le": 139.74, "gt": 160.70},
+                "2027-05": {"le": 141.74, "gt": 163.00},
+                "2027-06": {"le": 143.74, "gt": 165.30},
             },
         }
 
@@ -1934,9 +1938,14 @@ def calcular_payload(
     if sf:
         items.append(item(labels.get("suma_fija", "Suma Fija (NR)"), n=sf, unidad=unidad_dias_basico))
     if extraordinaria:
+        concepto = EXTRAORDINARIA_REVISION_2026
+        if _es_revision_octubre_2026(rama, mes):
+            concepto = SUMA_UNICA_OCTUBRE_2026
+        elif _es_revision_turismo_noviembre_2026(rama, mes):
+            concepto = SUMA_UNICA_TURISMO_NOVIEMBRE_2026
         items.append(
             item(
-                (SUMA_UNICA_OCTUBRE_2026 if _es_revision_octubre_2026(rama, mes) else EXTRAORDINARIA_REVISION_2026),
+                concepto,
                 n=extraordinaria,
                 unidad=unidad_dias_basico,
             )
