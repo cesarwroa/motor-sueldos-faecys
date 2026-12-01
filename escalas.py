@@ -176,6 +176,21 @@ def _extract_hs_from_categoria(cat: Any) -> Optional[float]:
 EXTRAORDINARIA_REVISION_2026 = "Asignación Extraordinaria por Única Vez - Revisión 2026"
 SUMA_UNICA_OCTUBRE_2026 = "Suma No Remunerativa Única - Revisión octubre 2026"
 SUMA_UNICA_TURISMO_NOVIEMBRE_2026 = "Suma No Remunerativa Única - Revisión noviembre 2026"
+SUMA_UNICA_CEREALES_NOVIEMBRE_2026 = "Suma No Remunerativa Única - Revisión 2026"
+MESES_CEREALES_ACUERDO_NOVIEMBRE_2026 = ("2026-11", "2026-12", "2027-01")
+
+# Importes anuales de caja y valores por km, por tramo, publicados en las escalas.
+CEREALES_ADICIONALES_NOVIEMBRE_2026 = {
+    ("2026-11", "HASTA 25.000 TN."): {"caja": (176622.86, 697470.72), "ayudante": (118.23, 145.46), "chofer": (145.79, 170.58)},
+    ("2026-11", "DESDE 25.001 A 75.000 TN."): {"caja": (183566.82, 724928.45), "ayudante": (122.88, 157.30), "chofer": (151.53, 184.52)},
+    ("2026-11", "MAS DE 75.000 TN."): {"caja": (191378.52, 755813.77), "ayudante": (128.12, 163.87), "chofer": (158.01, 192.24)},
+    ("2026-12", "HASTA 25.000 TN."): {"caja": (183319.15, 723898.00), "ayudante": (122.71, 150.97), "chofer": (151.31, 177.04)},
+    ("2026-12", "DESDE 25.001 A 75.000 TN."): {"caja": (190506.15, 752317.03), "ayudante": (127.52, 163.22), "chofer": (157.25, 191.46)},
+    ("2026-12", "MAS DE 75.000 TN."): {"caja": (198591.25, 784283.24), "ayudante": (132.95, 170.02), "chofer": (163.96, 199.45)},
+    ("2027-01", "HASTA 25.000 TN."): {"caja": (190249.86, 751250.32), "ayudante": (127.35, 156.67), "chofer": (157.03, 183.72)},
+    ("2027-01", "DESDE 25.001 A 75.000 TN."): {"caja": (197688.41, 780664.15), "ayudante": (132.33, 169.35), "chofer": (163.18, 198.64)},
+    ("2027-01", "MAS DE 75.000 TN."): {"caja": (206056.50, 813748.95), "ayudante": (137.94, 176.39), "chofer": (170.12, 206.92)},
+}
 
 
 def _es_revision_octubre_2026(rama: Any, mes: Any) -> bool:
@@ -190,11 +205,19 @@ def _es_suma_unica(concepto: Any) -> bool:
         _norm_fold(EXTRAORDINARIA_REVISION_2026),
         _norm_fold(SUMA_UNICA_OCTUBRE_2026),
         _norm_fold(SUMA_UNICA_TURISMO_NOVIEMBRE_2026),
+        _norm_fold(SUMA_UNICA_CEREALES_NOVIEMBRE_2026),
     )
 
 
 def _es_revision_turismo_noviembre_2026(rama: Any, mes: Any) -> bool:
     return norm_rama(rama) == "TURISMO" and _mes_to_key(mes) in ("2026-11", "2026-12")
+
+
+def _base_incagro(rama: str, agrup: str, mes: str, basico: float) -> float:
+    if _mes_to_key(mes) in MESES_CEREALES_ACUERDO_NOVIEMBRE_2026:
+        referencia = get_payload(rama, mes, agrup, "MAESTRANZA A")
+        basico += referencia.get("no_rem", 0.0) + referencia.get("suma_fija", 0.0)
+    return basico
 
 
 def _nr_labels(rama: str, mes: Any = "") -> dict:
@@ -720,6 +743,7 @@ def _calcular_contribuciones_empleador(
                 _basico_ref_empleador(rama, mes, ["MAESTRANZA A", "MAESTRANZA  A"], agrup)
                 or _positive_float(basico_ref_fallback)
             )
+            incagro_base = _base_incagro(rama, agrup, mes, incagro_base)
             if incagro_base:
                 items.append(contrib_item("INCAGRO (1%)", incagro_base * 0.01, incagro_base))
 
@@ -924,6 +948,11 @@ def calcular_payload(
     # CALL CENTER: la categoría ya trae su jornada (20/21/24/30/34/35/36/48hs).
     # No se prorratea por selector (evita que el básico se achique al poner 20hs).
     is_call = norm_rama(rama) in ("CALL CENTER", "CALLCENTER", "CALL", "CENTRO DE LLAMADAS", "CENTRO DE LLAMADA")
+    is_cereales = norm_rama(rama) in ("CEREALES", "CEREAL")
+    acuerdo_cereales = is_cereales and mes_key in MESES_CEREALES_ACUERDO_NOVIEMBRE_2026
+    suma_unica_cereales = acuerdo_cereales and mes_key in ("2026-11", "2026-12")
+    escala_cereales_6_horas = acuerdo_cereales and base.get("categoria", "").startswith("6 HS - MENOR")
+    adicionales_cereales = CEREALES_ADICIONALES_NOVIEMBRE_2026.get((mes_key, base.get("agrup"))) if acuerdo_cereales else None
     hs_cat = _extract_hs_from_categoria(categoria) if is_call else None
 
     if is_call and hs_cat:
@@ -934,7 +963,11 @@ def calcular_payload(
             j = 48.0
     else:
         j = float(jornada or 48)
-        factor = (j / 48.0) if 48.0 else 1.0
+        if escala_cereales_6_horas:
+            j = min(j, 36.0)
+            factor = j / 36.0
+        else:
+            factor = j / 48.0
         call_to_48 = 1.0
     if bool(fuera_convenio):
         factor = 1.0
@@ -979,9 +1012,10 @@ def calcular_payload(
     # - no integra antigüedad, presentismo, SAC, aportes, contribuciones ni descuentos.
     aus_dias_extra = max(0, min(30, int(aus_inj or 0)))
     factor_asistencia_extra = max(0.0, (30.0 - aus_dias_extra) / 30.0)
-    if (is_call and _es_revision_octubre_2026(rama, mes)) or _es_revision_turismo_noviembre_2026(rama, mes):
+    if suma_unica_cereales or (is_call and _es_revision_octubre_2026(rama, mes)) or _es_revision_turismo_noviembre_2026(rama, mes):
         # En un período parcial, descontar las ausencias de los días del período.
-        extraordinaria = round2(extraordinaria_base * factor * max(0, dias_ingreso - aus_dias_extra) / 30.0)
+        factor_extraordinaria = j / 48.0 if suma_unica_cereales else factor
+        extraordinaria = round2(extraordinaria_base * factor_extraordinaria * max(0, dias_ingreso - aus_dias_extra) / 30.0)
     else:
         extraordinaria = round2(
             extraordinaria_base * factor * factor_ingreso * factor_asistencia_extra
@@ -1178,6 +1212,11 @@ def calcular_payload(
         km_rem_le = round2(rate_le * km_le100) if (rate_le and km_le100) else 0.0
         km_rem_gt = round2(rate_gt * km_gt100) if (rate_gt and km_gt100) else 0.0
 
+    elif adicionales_cereales and km_tipo_n in ("AY", "AYUDANTE", "CH", "CHOFER") and (km_le100 or km_gt100):
+        tipo = "ayudante" if km_tipo_n in ("AY", "AYUDANTE") else "chofer"
+        km_base_le, km_base_gt = adicionales_cereales[tipo]
+        km_rem_le = round2(km_base_le * km_le100)
+        km_rem_gt = round2(km_base_gt * km_gt100)
     elif km_tipo_n in ("AY", "AYUDANTE", "CH", "CHOFER") and (km_le100 or km_gt100):
         if km_tipo_n in ("AY", "AYUDANTE"):
             km_base_le = _basico_ref(rama, mes, ["AUXILIAR A", "AUXILIAR  A", "PERSONAL AUXILIAR A", "AUXILIAR LETRA A"], agrup)
@@ -1258,10 +1297,12 @@ def calcular_payload(
     # ANUAL -> mensual (/12).
     # Art. 18 del Acuerdo 22/06/2011: para Cajero B se adiciona $ 1.635,183 mensuales
     # (excepto en CEREALES, según criterio del sistema).
-    is_cereales = norm_rama(rama) in ("CEREALES", "CEREAL")
     CAJERO_B_FIJO_MENSUAL = 1635.183
 
     caja_mensual = ((caja_base * caja_pct) / 12.0) if (caja_base and caja_pct) else 0.0
+    if adicionales_cereales and manejo_caja_ok:
+        caja_ac_anual, caja_b_anual = adicionales_cereales["caja"]
+        caja_mensual = (caja_b_anual if caj_tipo == "B" else caja_ac_anual) / 12.0
     caja_fijo_b = 0.0
     if caja_mensual and caj_tipo == "B" and not is_cereales:
         caja_fijo_b = CAJERO_B_FIJO_MENSUAL
@@ -1943,6 +1984,8 @@ def calcular_payload(
             concepto = SUMA_UNICA_OCTUBRE_2026
         elif _es_revision_turismo_noviembre_2026(rama, mes):
             concepto = SUMA_UNICA_TURISMO_NOVIEMBRE_2026
+        elif suma_unica_cereales:
+            concepto = SUMA_UNICA_CEREALES_NOVIEMBRE_2026
         items.append(
             item(
                 concepto,
@@ -2191,6 +2234,7 @@ def calcular_payload(
                 _basico_ref(base.get("rama"), mes, ["MAESTRANZA A", "MAESTRANZA  A"], agrup)
                 or bas_base
             )
+            incagro_base = _base_incagro(rama, agrup, mes, incagro_base)
             if incagro_base:
                 contribuciones_empleador_items.append(contrib_item("INCAGRO (1%)", incagro_base * 0.01, incagro_base))
 
@@ -3136,7 +3180,10 @@ def calcular_final_payload(
             r = float(it.get("r", 0.0) or 0.0)
             n = float(it.get("n", 0.0) or 0.0)
             d = float(it.get("d", 0.0) or 0.0)
-            if _es_suma_unica(con):
+            if con == SUMA_UNICA_CEREALES_NOVIEMBRE_2026:
+                dias_cumplidos = max(0, dm_prorr - max(0, int(aus_inj or 0)))
+                n = round2(mensual["extraordinaria_base"] * (mensual["jornada"] / 48.0) * dias_cumplidos / 30.0)
+            elif _es_suma_unica(con):
                 n = round2(n * (float(dm_prorr) / 30.0))
             if abs(r) + abs(n) + abs(d) <= 0:
                 continue
