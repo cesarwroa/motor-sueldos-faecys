@@ -934,6 +934,16 @@ tr.co-total-row > td:first-child { font-weight: 700; }
 <div><label>Horas nocturnas (cant.)</label><input id="hsNoct" min="0" step="0.25" type="number" value="0"/></div>
 <div><label>Adelanto de sueldo (desc.)</label><input id="adelantoSueldo" min="0" step="0.01" type="number" value="0"/></div>
 </div>
+
+<details class="note" id="prestamoMensual" style="margin-top:8px">
+  <summary style="cursor:pointer;font-weight:800">Cuota de préstamo (descuento)</summary>
+  <div class="grid cols-3" style="margin-top:8px">
+    <div><label for="prestamoOrigen">Origen</label><select id="prestamoOrigen"><option value="">Seleccioná el origen</option><option value="empresa">Empresa</option><option value="banco">Banco</option></select></div>
+    <div><label for="prestamoDescripcion">Descripción corta (opcional)</label><input id="prestamoDescripcion" type="text" maxlength="60" placeholder="Ej.: Cuota 3 de 12"/></div>
+    <div><label for="prestamoCuota">Importe de la cuota ($)</label><input id="prestamoCuota" type="number" min="0" max="999999999.99" step="0.01" inputmode="decimal" placeholder="0,00"/></div>
+  </div>
+  <label style="display:flex;align-items:center;gap:8px;margin-top:8px"><input id="prestamoCorresponde" type="checkbox"/> Confirmo que corresponde descontar esta cuota en el recibo.</label>
+</details>
 <div class="note" style="margin-top:8px">
 <label for="modoDiasMensual">Período a liquidar</label>
 <select id="modoDiasMensual" onchange="document.getElementById('diasLiquidarMensual').disabled=this.value!=='dias'">
@@ -3620,7 +3630,9 @@ tr.co-total-row > td:first-child { font-weight: 700; }
     try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
     if(!res.ok){
       const msg = (data && data.detail) ? JSON.stringify(data) : (typeof data === "string" ? data : res.statusText);
-      throw new Error(`HTTP ${res.status} ${msg}`);
+      const err = new Error(`HTTP ${res.status} ${msg}`);
+      err.detail = data?.detail;
+      throw err;
     }
     return data;
   }
@@ -4722,7 +4734,34 @@ const p = await fetchJSON(url.toString());
       return 0;
     }
   }
+
+  // Solo la cuota y el origen viajan a la API; la descripción queda en el recibo local.
+  function datosPrestamoMensual(){
+    const campo = $("prestamoCuota");
+    const monto = campo?.value ? Number(campo.value) : 0;
+    const centavos = Math.round(monto * 100);
+    const origen = $("prestamoOrigen")?.value || "";
+    const corresponde = !!$("prestamoCorresponde")?.checked;
+    const descripcion = String($("prestamoDescripcion")?.value || "").trim().replace(/\s+/g, " ").slice(0, 60);
+    if(campo?.validity.badInput || !campo?.validity.valid || !Number.isSafeInteger(centavos)){
+      throw new Error("Ingresá una cuota válida con hasta dos decimales.");
+    }
+    if(!centavos) return null;
+    if(!["empresa","banco"].includes(origen)) throw new Error("Elegí el origen de la cuota del préstamo.");
+    if(!corresponde) throw new Error("Confirmá que corresponde descontar la cuota en el recibo.");
+    return {centavos, origen, descripcion};
+  }
+
+  function mensajePrestamoMensual(mensaje){
+    $("prestamoMensual").open = true;
+    setText("status", mensaje);
+    alert(mensaje);
+  }
+
   async function calcularMensual(trackUsage=false){
+    let prestamo;
+    try{ prestamo = datosPrestamoMensual(); }
+    catch(err){ mensajePrestamoMensual(err.message); return; }
     try{
       const rama = $("rama")?.value || "";
       const mes = $("mes")?.value || "";
@@ -4840,7 +4879,20 @@ const p = await fetchJSON(url.toString());
       for (const id of fun_adics) url.searchParams.append("fun_adic", id);
       appendEmployerCostParams(url);
 
+      if(prestamo){
+        url.searchParams.set("prestamo_cuota_centavos", String(prestamo.centavos));
+        url.searchParams.set("prestamo_origen", prestamo.origen);
+        url.searchParams.set("prestamo_corresponde", "true");
+      }
       const data = await fetchJSON(url.toString(), {headers:trackUsage?coUsageHeaders('mensual'): {}});
+      if(prestamo){
+        const cuota = data?.items?.find(it => it?.metadata?.tipo === "cuota_prestamo");
+        if(!cuota){
+          mensajePrestamoMensual(data?.error || "No se aplicó la cuota del préstamo. Revisá los datos antes de imprimir.");
+          return;
+        }
+        if(prestamo.descripcion) cuota.concepto += " · " + prestamo.descripcion;
+      }
 
       // Guardar el último cálculo mensual para reutilizar en Liquidación Final (MEJOR SALARIO)
       window.__lastMensualCalc = data;
@@ -4901,6 +4953,7 @@ const p = await fetchJSON(url.toString());
       }));
     }catch(err){
       console.error(err);
+      if(err.detail?.code === "prestamo"){ mensajePrestamoMensual(err.detail.message); return; }
       alert("Error al calcular (API). Revisá conexión o datos.");
       setText("status", "Error al calcular.");
     }

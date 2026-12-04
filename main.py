@@ -26,6 +26,7 @@ from pydantic import BaseModel
 from typing import Any, Dict, List, Optional
 from openpyxl import Workbook, load_workbook
 from pypdf import PdfReader
+from prestamo import aplicar_cuota_prestamo
 from escalas import (
     get_meta,
     get_payload,
@@ -2260,6 +2261,9 @@ def calcular(
     armado_vidriera: bool = False,
     adelanto_sueldo: float = 0,
     adelanto_vacaciones: float = 0,
+    prestamo_cuota_centavos: int = 0,
+    prestamo_origen: str = "",
+    prestamo_corresponde: bool = False,
     sac_prop_mes: bool = False,
     sac_base_rem: float = -1,
     sac_base_nr: float = -1,
@@ -2280,7 +2284,7 @@ def calcular(
     la_estrella: bool = True,
     instituto_capacitacion: bool = True,
 ):
-    return calcular_payload(
+    recibo = calcular_payload(
         rama=rama,
         agrup=agrup,
         categoria=categoria,
@@ -2348,6 +2352,14 @@ def calcular(
 
 
 # ========= VACACIONES EMPRESAS =========
+    try:
+        return aplicar_cuota_prestamo(
+            recibo, prestamo_cuota_centavos, prestamo_origen, prestamo_corresponde
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail={"code": "prestamo", "message": str(exc)}) from exc
+
+
 @app.get("/calcular-vacaciones")
 def calcular_vacaciones(
     rama: str,
