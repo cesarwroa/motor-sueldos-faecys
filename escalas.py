@@ -1566,19 +1566,24 @@ def calcular_payload(
         and not bool(fuera_convenio)
         and aplica_osecac_fijo(base.get("rama"), base.get("mes") or mes)
     ) else 0.0
-    # Criterio de liquidación para General desde diciembre de 2026.
+    # Base separada del solidario en las ramas de Comercio, desde 12/2026.
     # Mantener bases independientes para OSECAC, aporte zonal y afiliación.
-    periodo_solidario = str(base.get("mes") or mes).strip()
-    depurar_solidario = (norm_rama(base.get("rama") or rama) == "GENERAL"
-                         and re.fullmatch(r"\d{4}-\d{2}", periodo_solidario) is not None
-                         and periodo_solidario >= "2026-12")
+    ramas_solidario = {"GENERAL", "AGUA POTABLE", "CALL CENTER", "CEREALES", "FUNEBRES", "TURISMO"}
+    depurar_solidario = (_norm_fold(base.get("rama") or rama) in ramas_solidario
+                         and re.fullmatch(r"\d{4}-\d{2}", mes_key or "") is not None
+                         and mes_key >= "2026-12")
     if depurar_solidario:
-        # Excluir la incidencia en presentismo de rubros ajenos a esta base.
-        pres_conv_rem = round2((bas + zona + antig + caja_rem + vid_rem) / 12.0) if presentismo_habil else 0.0
-        pres_conv_nr = round2((nr_base_total + antig_nr) / 12.0) if presentismo_habil else 0.0
+        # Los básicos de Agua ya traen Conexiones. Los adicionales mensuales
+        # de Fúnebres y el título de Turismo se agregan donde los liquida el motor.
+        # Kilometraje/nocturnidad ingresados como novedad del mes no se presumen habituales.
+        base_pres_conv_rem = round2(bas + zona + antig + caja_rem + vid_rem)
+        base_pres_conv_nr = round2(nr_base_total + antig_nr)
+        pres_conv_rem = round2(base_pres_conv_rem / 12.0) if presentismo_habil else 0.0
+        pres_conv_nr = round2(base_pres_conv_nr / 12.0) if presentismo_habil else 0.0
+        fun_conv_rem = round2(sum(fr["val"] for fr in fun_rows))
         solidario_base_mensual = round2(
-            max(0.0, round2(bas + zona + antig + caja_rem + vid_rem + pres_conv_rem - aus_rem - susp_rem))
-            + max(0.0, round2(nr_base_total + antig_nr + pres_conv_nr))
+            max(0.0, round2(base_pres_conv_rem + pres_conv_rem + fun_conv_rem + titulo_rem - aus_rem - susp_rem))
+            + max(0.0, round2(base_pres_conv_nr + pres_conv_nr + titulo_nr))
         )
     else:
         solidario_base_mensual = None
