@@ -1566,8 +1566,25 @@ def calcular_payload(
         and not bool(fuera_convenio)
         and aplica_osecac_fijo(base.get("rama"), base.get("mes") or mes)
     ) else 0.0
-    faecys = round2(base_fs * 0.005) if (base_fs and not bool(fuera_convenio)) else 0.0
-    sind_solid = round2(base_fs * 0.02) if (base_fs and not bool(fuera_convenio)) else 0.0
+    # Criterio de liquidación para General desde diciembre de 2026.
+    # Mantener bases independientes para OSECAC, aporte zonal y afiliación.
+    periodo_solidario = str(base.get("mes") or mes).strip()
+    depurar_solidario = (norm_rama(base.get("rama") or rama) == "GENERAL"
+                         and re.fullmatch(r"\d{4}-\d{2}", periodo_solidario) is not None
+                         and periodo_solidario >= "2026-12")
+    if depurar_solidario:
+        # Excluir la incidencia en presentismo de rubros ajenos a esta base.
+        pres_conv_rem = round2((bas + zona + antig + caja_rem + vid_rem) / 12.0) if presentismo_habil else 0.0
+        pres_conv_nr = round2((nr_base_total + antig_nr) / 12.0) if presentismo_habil else 0.0
+        solidario_base_mensual = round2(
+            max(0.0, round2(bas + zona + antig + caja_rem + vid_rem + pres_conv_rem - aus_rem - susp_rem))
+            + max(0.0, round2(nr_base_total + antig_nr + pres_conv_nr))
+        )
+    else:
+        solidario_base_mensual = None
+    solidario_base_total = solidario_base_mensual if depurar_solidario else base_fs
+    faecys = round2(solidario_base_total * 0.005) if (solidario_base_total and not bool(fuera_convenio)) else 0.0
+    sind_solid = round2(solidario_base_total * 0.02) if (solidario_base_total and not bool(fuera_convenio)) else 0.0
     try:
         aporte_zonal_pct_f = max(0.0, float(aporte_zonal_pct or 0.0))
     except Exception:
@@ -1675,11 +1692,13 @@ def calcular_payload(
         sac_os_base = (_obra_social_base(os_full.get("recibo_sac") or {}) if os_full else (sac_base_fs if bool(osecac) else round2(sac_rem_aportes))) if sac_habil else 0.0
         sac_os_aporte = round2(sac_os_base * 0.03) if sac_habil else 0.0
 
-    mensual_faecys = round2(mensual_base_fs * 0.005) if (mensual_base_fs and not bool(fuera_convenio)) else 0.0
-    mensual_sind_solid = round2(mensual_base_fs * 0.02) if (mensual_base_fs and not bool(fuera_convenio)) else 0.0
+    mensual_base_solidario = solidario_base_mensual if depurar_solidario else mensual_base_fs
+    sac_base_solidario = 0.0 if depurar_solidario else sac_base_fs
+    mensual_faecys = round2(mensual_base_solidario * 0.005) if not bool(fuera_convenio) else 0.0
+    mensual_sind_solid = round2(mensual_base_solidario * 0.02) if not bool(fuera_convenio) else 0.0
     mensual_aporte_zonal = round2(mensual_base_fs * (aporte_zonal_pct_f / 100.0)) if (mensual_base_fs and aporte_zonal_nombre_txt and aporte_zonal_pct_f > 0) else 0.0
-    sac_faecys = round2(sac_base_fs * 0.005) if (sac_habil and sac_base_fs and not bool(fuera_convenio)) else 0.0
-    sac_sind_solid = round2(sac_base_fs * 0.02) if (sac_habil and sac_base_fs and not bool(fuera_convenio)) else 0.0
+    sac_faecys = round2(sac_base_solidario * 0.005) if (sac_habil and not bool(fuera_convenio)) else 0.0
+    sac_sind_solid = round2(sac_base_solidario * 0.02) if (sac_habil and not bool(fuera_convenio)) else 0.0
     sac_aporte_zonal = round2(sac_base_fs * (aporte_zonal_pct_f / 100.0)) if (sac_habil and sac_base_fs and aporte_zonal_nombre_txt and aporte_zonal_pct_f > 0) else 0.0
 
     mensual_sind = 0.0
@@ -1787,6 +1806,7 @@ def calcular_payload(
         *,
         rem_base: float,
         fs_base_val: float,
+        solidario_base_val: float,
         os_base_val: float,
         jub_val: float,
         pami_val: float,
@@ -1801,8 +1821,8 @@ def calcular_payload(
         if bool(jubilado):
             target.append(item("Jubilación 11% (Jubilado)", d=jub_val, base_num=rem_base, unidad=_fmt_unidad_pct(11)))
             if not bool(fuera_convenio):
-                target.append(item("FAECYS 0,5%", d=faecys_val, base_num=fs_base_val, unidad=_fmt_unidad_pct(0.5)))
-                target.append(item("Sindicato 2% Art 100", d=sind_solid_val, base_num=fs_base_val, unidad=_fmt_unidad_pct(2)))
+                target.append(item("FAECYS 0,5%", d=faecys_val, base_num=solidario_base_val, unidad=_fmt_unidad_pct(0.5)))
+                target.append(item("Sindicato 2% Art 100", d=sind_solid_val, base_num=solidario_base_val, unidad=_fmt_unidad_pct(2)))
             if aporte_zonal_val:
                 target.append(item(aporte_zonal_nombre_txt, d=aporte_zonal_val, base_num=fs_base_val, unidad=_fmt_unidad_pct(aporte_zonal_pct_f)))
             if sind_val:
@@ -1819,8 +1839,8 @@ def calcular_payload(
             target.append(item("OSECAC $100", d=osecac_fijo_val))
 
         if not bool(fuera_convenio):
-            target.append(item("FAECYS 0,5%", d=faecys_val, base_num=fs_base_val, unidad=_fmt_unidad_pct(0.5)))
-            target.append(item("Sindicato 2% Art 100", d=sind_solid_val, base_num=fs_base_val, unidad=_fmt_unidad_pct(2)))
+            target.append(item("FAECYS 0,5%", d=faecys_val, base_num=solidario_base_val, unidad=_fmt_unidad_pct(0.5)))
+            target.append(item("Sindicato 2% Art 100", d=sind_solid_val, base_num=solidario_base_val, unidad=_fmt_unidad_pct(2)))
         if aporte_zonal_val:
             target.append(item(aporte_zonal_nombre_txt, d=aporte_zonal_val, base_num=fs_base_val, unidad=_fmt_unidad_pct(aporte_zonal_pct_f)))
 
@@ -2100,6 +2120,7 @@ def calcular_payload(
         items,
         rem_base=mensual_base_previsional,
         fs_base_val=mensual_base_fs,
+        solidario_base_val=mensual_base_solidario,
         os_base_val=mensual_os_base,
         jub_val=mensual_jub,
         pami_val=mensual_pami,
@@ -2135,6 +2156,7 @@ def calcular_payload(
             sac_items,
             rem_base=sac_base_previsional,
             fs_base_val=sac_base_fs,
+            solidario_base_val=sac_base_solidario,
             os_base_val=sac_os_base,
             jub_val=sac_jub,
             pami_val=sac_pami,
