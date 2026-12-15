@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><title>Resultados de la encuesta | Calculadora de Comercio</title>
+  <style>
+    :root{font:16px/1.5 system-ui,sans-serif;color:#172b4d;background:#f1f6fc}
+    *{box-sizing:border-box}body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,40px)}
+    header{margin-bottom:22px}h1,h2{line-height:1.15;margin:.35em 0}h1{font-size:clamp(1.8rem,5vw,2.5rem)}
+    a{color:#154a87}small,p{color:#455a77}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+    .card,section{background:white;border:1px solid #d6e4f4;border-radius:14px;padding:clamp(10px,3vw,22px)}
+    .card span{font-size:clamp(.85rem,2.2vw,1rem)}.card strong{display:block;font-size:1.6rem}
+    .scroller{overflow:auto;margin:12px 0}.scroller:focus-visible{outline:2px solid #154a87}
+    table{width:100%;border-collapse:collapse;text-align:right}th,td{padding:10px;border-bottom:1px solid #dbe7f4}
+    thead th,tfoot th,tfoot td{background:#edf5ff}th:first-child{text-align:left}
+    button{font:inherit;font-weight:650;color:white;background:#154a87;border:0;border-radius:8px;padding:10px 14px;cursor:pointer}
+    [hidden]{display:none!important}
+  </style>
+</head>
+<body><main>
+<header><a href="/admin/estadisticas">Volver a estadísticas</a><h1>Resultados de la encuesta</h1><small>Panel privado · Calculadora de Comercio</small></header>
+<p id="status" role="status">Verificando permisos…</p>
+<div id="resultados" hidden>
+  <section aria-label="Estado de la encuesta" style="margin-bottom:16px">
+    <p id="estado-encuesta" role="status"></p>
+    <button id="cambiar-estado" type="button"></button>
+  </section>
+  <div class="summary">
+    <div class="card"><span>Respuestas totales</span><strong id="total"></strong></div>
+    <div class="card"><span>Sí, liquidaría</span><strong id="si"></strong></div>
+    <div class="card"><span>No, solo consulta</span><strong id="no"></strong></div>
+  </div>
+  <section aria-labelledby="por-perfil">
+    <h2 id="por-perfil">Respuestas por perfil</h2>
+    <div class="scroller" tabindex="0" role="region" aria-labelledby="por-perfil">
+      <table aria-describedby="aclaracion"><thead><tr>
+        <th scope="col">Perfil</th><th scope="col">Sí</th><th scope="col">No</th><th scope="col">Probaría en paralelo</th>
+        <th scope="col">No liquida</th><th scope="col">No sabe</th><th scope="col">Total</th>
+      </tr></thead><tbody id="filas"></tbody><tfoot id="pie"></tfoot></table>
+    </div>
+    <p id="aclaracion">«No» significa que seguiría usando la calculadora solo para consultar. «Probaría en paralelo», «No liquida» y «No sabe» se cuentan por separado.</p>
+    <button id="csv" type="button">Descargar para Excel</button>
+  </section>
+</div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const el = id => document.getElementById(id);
+  const profiles = {empleado:"Empleados", estudio:"Estudios contables", empresa:"Empresas"};
+  const cols = ["liquidar","consulta","piloto","no_aplica","indeciso"];
+  const total = row => cols.reduce((sum,key) => sum + (row[key] || 0),0);
+  const getToken = key => {
+    for (const storage of ["sessionStorage","localStorage"]) {
+      try { const value=window[storage].getItem(key); if(value) return value; } catch (_) {}
+    }
+    return "";
+  };
+  function makeRow(name, result){
+    const tr=document.createElement("tr");
+    const th=document.createElement("th");th.scope="row";th.textContent=name;tr.append(th);
+    for(const value of [...cols.map(k => result[k] || 0),total(result)]){
+      const td=document.createElement("td");td.textContent=String(value);tr.append(td);
+    }
+    return tr;
+  }
+  let isOpen = false;
+  const showState = value => {
+    isOpen = value === true;
+    el("estado-encuesta").textContent = isOpen ? "Encuesta abierta: recibe respuestas." : "Encuesta cerrada: no recibe respuestas.";
+    el("cambiar-estado").textContent = isOpen ? "Cerrar encuesta" : "Abrir encuesta";
+  };
+  let token=getToken("co_admin_token");
+  const headers=() => ({Authorization:"Bearer " + token});
+  async function load(){
+    let resp=token ? await fetch("/admin/encuesta/resumen",{headers:headers(),cache:"no-store"}) : null;
+    if(!resp || [401,403].includes(resp.status)){
+      const loginToken=getToken("co_public_session_v1");
+      if(!loginToken){
+        el("status").textContent="Ingresá a la calculadora con tu cuenta de administrador.";
+        return;
+      }
+      const login=await fetch("/admin/login-session",{method:"POST",headers:{Authorization:"Bearer "+loginToken},cache:"no-store"});
+      if(!login.ok){
+        el("status").textContent=[401,403,422].includes(login.status) ? "Ingresá a la calculadora con tu cuenta de administrador." : "Por ahora no se pudo verificar la sesión.";
+        return;
+      }
+      const session=await login.json();
+      if(session.role!=="admin" || !session.token){el("status").textContent="Este panel es solo para administradores.";return;}
+      token=session.token;
+      resp=await fetch("/admin/encuesta/resumen",{headers:headers(),cache:"no-store"});
+    }
+    if(!resp.ok){
+      const fail=await resp.json().catch(()=>({}));
+      el("status").textContent=typeof fail.detail==="string" ? fail.detail : "No se pudo cargar el resumen.";
+      return;
+    }
+    const data=await resp.json();
+    showState(data.open);
+    el("total").textContent=total(data.total);
+    el("si").textContent=data.total.liquidar;
+    el("no").textContent=data.total.consulta;
+    el("filas").replaceChildren(...Object.entries(profiles).map(([key,label])=>makeRow(label,data.por_perfil[key])));
+    el("pie").replaceChildren(makeRow("Total",data.total));
+    el("status").textContent=total(data.total) ? "" : "Todavía no entraron respuestas.";
+    el("resultados").hidden=false;
+  }
+  el("cambiar-estado").onclick=async()=>{
+    const button=el("cambiar-estado");button.disabled=true;
+    const wanted=!isOpen;
+    try {
+      const response=await fetch("/admin/encuesta/estado?open="+wanted,{method:"POST",headers:headers(),cache:"no-store"});
+      if(!response.ok) throw new Error();
+      showState((await response.json()).open);
+    } catch (_) {
+      el("estado-encuesta").textContent="No se pudo cambiar el estado. Actualizá para comprobarlo.";
+    } finally {button.disabled=false;}
+  };
+  el("csv").onclick=async()=>{
+    const button=el("csv");button.disabled=true;
+    try{
+      const response=await fetch("/admin/encuesta/resultados.csv",{headers:headers(),cache:"no-store"});
+      if(!response.ok) throw new Error();
+      const objectUrl=URL.createObjectURL(await response.blob());
+      const link=document.createElement("a");link.href=objectUrl;link.download="encuesta-comercio.csv";
+      document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),1000);
+    }catch(_){el("status").textContent="No se pudo descargar el archivo. Actualizá la página y probá de nuevo.";}
+    finally{button.disabled=false;}
+  };
+  load().catch(()=>{el("status").textContent="No se pudo cargar el resumen."});
+})();
+</script></body>
+</html>

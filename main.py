@@ -717,6 +717,12 @@ def _require_admin_session(authorization: Optional[str]) -> Dict[str, Any]:
     return _read_admin_token(_extract_admin_token(authorization))
 
 
+from encuesta_comercio import build_admin_router, build_survey_router, survey_page_with_link
+
+app.include_router(build_survey_router())
+app.include_router(build_admin_router(_require_admin_session))
+
+
 def _optional_admin_session(authorization: Optional[str]) -> Optional[Dict[str, Any]]:
     if not authorization:
         return None
@@ -1238,10 +1244,10 @@ def _parse_employee_import(contents: bytes) -> Dict[str, Any]:
 @app.get("/", include_in_schema=False)
 def home():
     if PUBLIC_STATIC_INDEX_FILE.exists():
-        return FileResponse(PUBLIC_STATIC_INDEX_FILE, headers=NOINDEX_HEADERS)
+        return survey_page_with_link(PUBLIC_STATIC_INDEX_FILE, headers=NOINDEX_HEADERS)
 
     if PUBLIC_INDEX_FILE.exists():
-        return FileResponse(PUBLIC_INDEX_FILE, headers=NOINDEX_HEADERS)
+        return survey_page_with_link(PUBLIC_INDEX_FILE, headers=NOINDEX_HEADERS)
 
     if ADMIN_INDEX_FILE.exists():
         return FileResponse(ADMIN_INDEX_FILE, headers=NOINDEX_HEADERS)
@@ -1652,7 +1658,7 @@ def admin_login_session(request: Request, authorization: Optional[str] = Header(
 
 @app.get("/admin/estadisticas", include_in_schema=False)
 def usage_admin_page():
-    return FileResponse(BASE_DIR / "public" / "admin-usage.html", headers={**NOINDEX_HEADERS, "Cache-Control": "no-store"})
+    return survey_page_with_link(BASE_DIR / "public" / "admin-usage.html", headers={**NOINDEX_HEADERS, "Cache-Control": "no-store"}, admin=True)
 
 
 @app.get("/admin/estadisticas.xlsx", include_in_schema=False)
