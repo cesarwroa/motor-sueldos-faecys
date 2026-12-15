@@ -46,26 +46,63 @@ label:hover,label:focus-within{background:#edf5ff}input{accent-color:#154a87;wid
 button{font:inherit;font-weight:700;padding:12px 20px;border:0;border-radius:9px;background:#154a87;color:white;cursor:pointer}
 a{color:#154a87}nav{margin-top:1.2em}.error{border-left:4px solid #a12d31;padding-left:12px;color:#8b2024}
 """
-def page(status=200, message="", show=True, preview=False):
+INTRO = "Hacemos esta encuesta para brindarte un mejor servicio. Tus respuestas nos ayudan a decidir qué funciones sumar a la Calculadora de Comercio."
+DETAILS = "Un voto por cuenta. Una vez que respondas, la encuesta no volverá a aparecer en tu cuenta. No te pedimos nombre, DNI, CUIT ni mail."
+
+
+def survey_form(preview=False):
     body = ""
-    if show:
-        example_profile = "Empleado/a (ejemplo)" if preview else ""
-        body = f'<p>Perfil de tu cuenta: <strong id="encuesta-profile">{example_profile}</strong></p>'
-        for key, options in OPTIONS.items():
-            if key == "perfil":
-                continue
-            body += f"<fieldset><legend>{QUESTIONS[key]}</legend>"
-            for value, label in options.items():
-                body += f'<label><input type="radio" name="{key}" value="{value}" required>{label}</label>'
-            body += "</fieldset>"
-        btn = '<button type="button" disabled>Enviar respuestas (solo vista previa)</button>' if preview else '<button type="submit" disabled>Enviar respuestas</button>'
-        hidden = "" if preview else " hidden"
-        body = f'<form id="encuesta-form" method="post" action="{URL}/voto"{hidden}>{body}{btn}</form>'
+    example_profile = "Empleado/a (ejemplo)" if preview else ""
+    body = f'<p>Perfil de tu cuenta: <strong id="encuesta-profile">{example_profile}</strong></p>'
+    for key, options in OPTIONS.items():
+        if key == "perfil":
+            continue
+        body += f"<fieldset><legend>{QUESTIONS[key]}</legend>"
+        for value, label in options.items():
+            body += f'<label><input type="radio" name="{key}" value="{value}" required>{label}</label>'
+        body += "</fieldset>"
+    btn = '<button type="button" disabled>Enviar respuestas (solo vista previa)</button>' if preview else '<button type="submit" disabled>Enviar respuestas</button>'
+    hidden = "" if preview else " hidden"
+    body = f'<form id="encuesta-form" method="post" action="{URL}/voto"{hidden}>{body}{btn}</form>' 
+    return body
+
+
+def modal_markup():
+    return f"""<style>
+#encuesta-dialog:not([open]){{display:none}}
+#encuesta-dialog{{box-sizing:border-box;width:min(688px,calc(100% - 24px));max-height:calc(100dvh - 24px);
+overflow:auto;overscroll-behavior:contain;margin:auto;padding:clamp(16px,4vw,30px);border:1px solid #c6d9f1;
+border-radius:16px;background:white;color:#172b4d;font:16px/1.48 system-ui,sans-serif;box-shadow:0 18px 54px #0d203f55}}
+#encuesta-dialog::backdrop{{background:#102644a8}}
+#encuesta-dialog h2{{font-size:clamp(1.4rem,4vw,1.9rem);line-height:1.15;margin:.32em 0 .65em}}
+#encuesta-dialog p{{margin:0 0 .85em}}
+#encuesta-dialog small{{color:#315b87;font-weight:700}}
+#encuesta-dialog fieldset{{border:0;padding:0;margin:0 0 14px;min-width:0}}
+#encuesta-dialog legend{{font-weight:750;margin:0 0 5px;padding:0}}
+#encuesta-dialog label{{display:flex;gap:10px;align-items:center;min-height:42px;padding:5px 8px;border-radius:8px;cursor:pointer}}
+#encuesta-dialog label:hover,#encuesta-dialog label:focus-within{{background:#edf5ff}}
+#encuesta-dialog input[type=radio]{{width:18px;height:18px;flex:none;appearance:auto;accent-color:#154a87}}
+#encuesta-dialog button{{font:inherit;font-weight:700;min-height:44px;padding:10px 16px;border:0;border-radius:8px;background:#154a87;color:white;cursor:pointer}}
+#encuesta-dialog button:disabled{{opacity:.55}}
+#encuesta-dialog [hidden]{{display:none!important}}
+</style>
+<dialog id="encuesta-dialog" aria-labelledby="encuesta-titulo" aria-describedby="encuesta-intro">
+<small>Calculadora de Comercio · 30 segundos</small>
+<h2 id="encuesta-titulo" tabindex="-1">¿Cómo usás la Calculadora de Comercio?</h2>
+<p id="encuesta-intro">{INTRO}</p><p>{DETAILS}</p>
+<p id="encuesta-status" role="status"></p>
+{survey_form()}</dialog>
+<p id="encuesta-confirmacion" role="status" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></p>
+<script defer src="/encuesta/voto.js?v=modal-1"></script>"""
+
+
+def page(status=200, message="", show=True, preview=False):
+    body = survey_form(preview) if show else ""
     title = "¿Cómo usás la Calculadora de Comercio?"
-    lead = escape(message or "Hacemos esta encuesta para brindarte un mejor servicio. Tus respuestas nos ayudan a decidir qué funciones sumar a la Calculadora de Comercio.")
-    details = "" if message else '<p class="hint">Para empleados, estudios contables y empresas. Un voto por cuenta. Una vez que respondas, la encuesta no volverá a aparecer en tu cuenta. No te pedimos nombre, DNI, CUIT ni mail.</p>' 
+    lead = escape(message or INTRO)
+    details = "" if message else f'<p class="hint">Para empleados, estudios contables y empresas. {DETAILS}</p>'  
     foot = "" if preview else '<nav><a href="/">Volver a la calculadora</a></nav>'
-    script = "" if preview or not show else '<script defer src="/encuesta/voto.js"></script>'
+    script = "" if preview or not show else '<script defer src="/encuesta/voto.js?v=modal-1"></script>'
     status_text = "" if preview or not show else '<p id="encuesta-status" role="status">Verificando tu sesión…</p><noscript>Activá JavaScript para votar con tu cuenta.</noscript>'
     return HTMLResponse(f"""<!doctype html><html lang="es-AR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
@@ -148,41 +185,7 @@ def survey_page_with_link(file_path, headers, admin=False):
         link = '<p><a href="/admin/encuesta">Resultados de la encuesta</a></p>'
         content, changed = re.subn(anchor, lambda match: match.group(0) + link, content, count=1)
     else:
-        anchor = r'(<td\b[^>]*\bid="neto"[^>]*>.*?</tfoot>\s*</table>\s*</div>)'
-        link = (
-            '<aside hidden id="encuesta-banner" class="no-print" aria-label="Encuesta de la Calculadora" '
-            'style="padding:12px 14px;border:1px solid #b8cfeb;border-radius:12px;margin:12px 0">'
-            '<strong>¿Usás la calculadora para consultar o para liquidar sueldos?</strong> '
-            '<a href="/encuesta">Responder encuesta (30 segundos)</a></aside>'
-            """<script>
-(() => {
-  const banner=document.getElementById("encuesta-banner");
-  let sequence=0;
-  async function refreshSurveyBanner(){
-    const current=++sequence;
-    banner.hidden=true;
-    let token="";
-    for(const kind of ["sessionStorage","localStorage"]){
-      try{token=window[kind].getItem("co_public_session_v1")||"";}catch(_){}
-      if(token) break;
-    }
-    if(!token) return;
-    try{
-      const response=await fetch("/encuesta/voto",{
-        cache:"no-store",credentials:"omit",headers:{Authorization:"Bearer "+token}
-      });
-      if(!response.ok) return;
-      const eligibility=await response.json();
-      if(current===sequence && eligibility.voted===false) banner.hidden=false;
-    }catch(_){}
-  }
-  document.addEventListener("co-account-updated",refreshSurveyBanner);
-  window.addEventListener("pageshow",refreshSurveyBanner);
-  document.addEventListener("visibilitychange",() => {if(!document.hidden)refreshSurveyBanner();});
-})();
-</script>"""
-        )
-        content, changed = re.subn(anchor, lambda match: match.group(0) + link, content, count=1, flags=re.DOTALL)
+        content, changed = re.subn(r'</body\s*>', lambda match: modal_markup() + match.group(0), content, count=1, flags=re.IGNORECASE)
     if not changed:
         return FileResponse(file_path, headers=headers)
     return HTMLResponse(content, headers={**headers, "Cache-Control": "no-store"})
