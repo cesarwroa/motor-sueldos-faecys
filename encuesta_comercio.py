@@ -358,7 +358,18 @@ def build_admin_router(require_admin):
             raise HTTPException(status_code=503, headers=HEADERS)
         try:
             owner_email = os.environ.get("SURVEY_OWNER_EMAIL", "").strip().casefold()
-            session = require_admin(request.headers.get("Authorization"))
+            authorization = request.headers.get("Authorization", "")
+            try:
+                session = require_admin(authorization)
+            except (HTTPException, ValueError, TypeError, UnicodeError) as exc:
+                scheme, _, token = authorization.partition(" ")
+                if scheme.lower() != "bearer" or not token.strip() or len(token) > 2048:
+                    raise HTTPException(status_code=401, detail="Ingresá con tu cuenta de administrador.") from None
+                account = verify_calculator_account(authorization)
+                user = account.get("user")
+                if account.get("is_admin") is not True or not isinstance(user, dict) or not user.get("id"):
+                    raise HTTPException(status_code=403, detail="Este panel es solo para el titular de la encuesta.") from None
+                session = {"email": user.get("email", "")}
             email = str(session.get("email", "")).strip().casefold()
             if not owner_email or not hmac.compare_digest(owner_email.encode(), email.encode()):
                 raise HTTPException(status_code=403, detail="Este panel es solo para el titular de la encuesta.")
