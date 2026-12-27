@@ -357,8 +357,8 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
         </div>
       </details>
       <details><summary>Básico superior al convenio (opcional)</summary><div class="detail-body">
-      <p class="muted">Registrá el básico remunerativo real inicial y su mes de vigencia una sola vez. Si cobra por escala, no hace falta. Informá el equivalente a la jornada completa de la categoría.</p>
-      <div class="grid"><div><label for="baselineEmployee">Legajo existente</label><select id="baselineEmployee"></select></div><div><label for="baselinePeriod">Vigencia</label><input id="baselinePeriod" type="month"></div><div><label for="baselineAmount">Básico real ($)</label><input id="baselineAmount" type="number" min="0.01" step="0.01"></div></div>
+      <p class="muted">Registrá el básico remunerativo real inicial y su vigencia. Si cobra por escala, no hace falta. Podés informar directamente lo que cobra por su jornada pactada, aunque sea parcial, o el equivalente a la jornada completa de su categoría.</p>
+      <div class="grid"><div><label for="baselineEmployee">Legajo existente</label><select id="baselineEmployee"></select></div><div><label for="baselinePeriod">Vigencia</label><input id="baselinePeriod" type="month"></div><div><label for="baselineBasis">¿Cómo informás el básico?</label><select id="baselineBasis"><option value="actual">Básico real por su jornada pactada</option><option value="equivalent">Equivalente a jornada completa de escala</option></select></div><div><label for="baselineAmount">Importe del básico ($)</label><input id="baselineAmount" type="number" min="0.01" step="0.01"><small class="muted">Ej.: 24 hs, cobra $650.000: elegí jornada pactada e ingresá $650.000.</small></div></div>
       <div class="actions"><button type="button" id="baselineSave">Guardar básico inicial</button></div><div id="baselineStatus" class="status"></div></div></details>
       <input id="employeeId" type="hidden">
       <div class="employee-hidden-compat" aria-hidden="true">
@@ -504,15 +504,15 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     </article>
 
     <article id="professionalSalaryCard" class="card" data-workspace-module="salary">
-    <div class="work-page-title"><div><p class="work-eyebrow">ACTUALIZACIÓN SALARIAL</p><h2>Acuerdos y básicos superiores</h2><p class="muted">Los acuerdos, escalas y tramos se actualizan de forma centralizada. No tenés que cargar porcentajes ni bases.</p></div></div>
+    <div class="work-page-title"><div><p class="work-eyebrow">ACTUALIZACIÓN SALARIAL</p><h2>Acuerdos y básicos superiores</h2><p class="muted">Los acuerdos, escalas y tramos se actualizan de forma centralizada. Elegí la base del aumento; la vista previa muestra los importes de la jornada del legajo.</p></div></div>
     <div class="notice"><strong>Personal a escala:</strong> se liquida automáticamente con la escala vigente. Si un trabajador tiene un básico superior, registralo una vez en Nómina y elegí cómo aplicar el acuerdo publicado. Las sumas no remunerativas se siguen liquidando según el convenio.</div>
     <div class="grid">
       <div class="wide"><label for="salaryAgreement">Acuerdo salarial publicado</label><select id="salaryAgreement"><option value="">Buscando acuerdos...</option></select><small id="salaryAgreementInfo" class="muted"></small></div>
       <div class="wide"><label for="salaryMethod">¿Sobre qué básico querés aplicar el aumento?</label><select id="salaryMethod"><option value="scale">Básico del convenio (escala oficial)</option><option value="real">Básico superior del trabajador</option></select></div>
     </div>
-    <div class="table-wrap"><table><thead><tr><th>Legajo</th><th>Tramo</th><th>Básico anterior</th><th>Sobre escala</th><th>Sobre básico real</th><th>Nuevo básico elegido</th></tr></thead><tbody id="salaryReview"></tbody></table></div>
+    <div class="table-wrap"><table><thead><tr><th>Legajo</th><th>Tramo</th><th>Jornada</th><th>Básico anterior</th><th>Nuevo por escala</th><th>Nuevo por básico real</th><th>Nuevo básico elegido</th></tr></thead><tbody id="salaryReview"></tbody></table></div>
     <div class="actions"><button id="salarySave" type="button" disabled>Aplicar acuerdo a los básicos superiores</button><button id="salaryRefresh" class="secondary" type="button">Actualizar acuerdos</button></div><div id="salaryStatus" class="status"></div>
-    <h3 style="margin-top:20px">Historial de básicos registrados</h3><div class="table-wrap"><table><thead><tr><th>Legajo</th><th>Desde</th><th>Referencia</th><th>Modalidad</th><th>Básico</th></tr></thead><tbody id="salaryHistory"></tbody></table></div>
+    <h3 style="margin-top:20px">Historial de básicos registrados</h3><div class="table-wrap"><table><thead><tr><th>Legajo</th><th>Desde</th><th>Referencia</th><th>Modalidad</th><th>Básico por jornada registrada</th><th>Equivalente de escala</th></tr></thead><tbody id="salaryHistory"></tbody></table></div>
   </article>
   <article id="periodsCard" class="card" data-workspace-module="periods">
       <div class="summary"><div><h2>Períodos de liquidación</h2><p class="muted">Creá el mes, tipo de liquidación y fecha de pago.</p></div><span class="pill">Paso 2</span></div>
@@ -5899,7 +5899,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     $("companySelect").disabled=true;
     $("workspacePeriod").disabled=true;
     stopPayrollJobPolling();employees=[];periods=[];novelties=[];payrolls=[];customConcepts=[];activePayrollJob=null;payrollJobItems=[];teamMembers=[];auditItems=[];arcaConcepts=[];
-    salaryGroups=[];salaryRequest++;$("salaryAgreement").innerHTML="";$("salaryReview").innerHTML="";$("salarySave").disabled=true;$("salaryHistory").innerHTML="";$("baselineEmployee").innerHTML="";$("baselinePeriod").value="";$("baselineAmount").value="";
+    salaryGroups=[];salaryRequest++;$("salaryAgreement").innerHTML="";$("salaryReview").innerHTML="";$("salarySave").disabled=true;$("salaryHistory").innerHTML="";$("baselineEmployee").innerHTML="";$("baselinePeriod").value="";$("baselineAmount").value="";$("baselineBasis").value="actual";
     setAuth(token(),companyId);activePeriodId="";arcaLiquidationValidation=null;
     try{
       renderSession();renderCompanyForm();renderEmployees();renderPeriods();renderNovelties();renderPayrolls();renderTeam();
@@ -5918,9 +5918,9 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     $("baselineSave").disabled=!["owner","admin","payroll"].includes(activeCompany()?.role)||!employees.length;
   }
   async function saveBaseline(){
-    const c=activeCompany(),eid=$("baselineEmployee").value,period=$("baselinePeriod").value,amount=Number($("baselineAmount").value);
+    const c=activeCompany(),eid=$("baselineEmployee").value,period=$("baselinePeriod").value,amount=Number($("baselineAmount").value),basis=$("baselineBasis").value;
     if(!c||!eid||!period||!(amount>0))return setStatus("baselineStatus","Completá legajo, vigencia y básico real.");
-    try{await api("professional-salaries",{method:"POST",body:{company_id:c.id,employee_id:eid,effective_period:period,method:"fixed",real_basic:amount,agreement_reference:"Básico real informado en legajo",confirmed:true}});$("baselineAmount").value="";setStatus("baselineStatus","Básico inicial registrado.",true);}catch(e){setStatus("baselineStatus",e.message);}
+    try{const saved=await api("professional-salaries",{method:"POST",body:{company_id:c.id,employee_id:eid,effective_period:period,method:"fixed",salary_basis:basis,real_basic:amount,agreement_reference:"Básico real informado en legajo",confirmed:true}});$("baselineAmount").value="";setStatus("baselineStatus","Básico inicial registrado: "+money(saved.result.actual_basic)+" para "+saved.result.jornada.hours+" hs semanales (equivalente de escala "+money(saved.result.result)+").",true);}catch(e){setStatus("baselineStatus",e.message);}
   }
   async function loadCentralRules(){
     if(!session?.is_platform_admin)return;
@@ -5939,7 +5939,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     if(!c||!sel||!["owner","admin","payroll"].includes(c.role))return;
     const g=salaryGroups[Number($("salaryAgreement").value)];$("salaryAgreementInfo").textContent=g.tranches.map(t=>formatPeriod(t.effective_period)+": "+t.percent+"%").join(" · ");
     setStatus("salaryStatus","Calculando desde las escalas oficiales y el histórico de legajos...");
-    try{const d=await api("professional-agreement-apply",{params:{company_id:c.id,...sel}});if(req!==salaryRequest||activeCompany()?.id!==c.id)return;const rows=d.items||[];$("salaryReview").innerHTML=rows.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(formatPeriod(x.effective_period))}</td><td>${money(x.calc.real_basic)}</td><td>${money(x.calc.scale_result)}</td><td>${money(x.calc.real_result)}</td><td><strong>${money(x.calc.result)}</strong></td></tr>`).join("");$("salarySave").disabled=!rows.length;setStatus("salaryStatus",rows.length?rows.length+" actualizaciones calculadas. Revisá los resultados y aplicá el acuerdo.":"No hay básicos superiores pendientes para este acuerdo. La escala convencional se aplica automáticamente.",true);}catch(e){if(req===salaryRequest)setStatus("salaryStatus",e.message);}
+    try{const d=await api("professional-agreement-apply",{params:{company_id:c.id,...sel}});if(req!==salaryRequest||activeCompany()?.id!==c.id)return;const rows=d.items||[];$("salaryReview").innerHTML=rows.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(formatPeriod(x.effective_period))}</td><td>${x.calc.jornada?esc(x.calc.jornada.hours)+" hs":"Equiv. escala"}</td><td>${money(x.calc.actual_reference??x.calc.real_basic)}</td><td>${money(x.calc.actual_scale_result??x.calc.scale_result)}</td><td>${money(x.calc.actual_real_result??x.calc.real_result)}</td><td><strong>${money(x.calc.actual_basic??x.calc.result)}</strong></td></tr>`).join("");$("salarySave").disabled=!rows.length;setStatus("salaryStatus",rows.length?rows.length+" actualizaciones calculadas. Revisá los resultados y aplicá el acuerdo.":"No hay básicos superiores pendientes para este acuerdo. La escala convencional se aplica automáticamente.",true);}catch(e){if(req===salaryRequest)setStatus("salaryStatus",e.message);}
   }
   async function loadSalaryHistory(){
     const c=activeCompany(),can=["owner","admin","payroll"].includes(c?.role);const req=++salaryRequest;
@@ -5948,7 +5948,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     try{const [catalog,data]=await Promise.all([api("professional-agreements"),api("professional-salaries",{params:{company_id:c.id}})]);if(req!==salaryRequest||activeCompany()?.id!==c.id)return;
     const byKey=new Map(),ramas=new Set(employees.map(e=>e.profile?.rama||"GENERAL"));for(const r of catalog.items||[]){if(!ramas.has(r.rama))continue;const k=r.rama+"|"+r.agreement_reference;if(!byKey.has(k))byKey.set(k,{...r,tranches:[]});byKey.get(k).tranches.push(r);}salaryGroups=[...byKey.values()];
     $("salaryAgreement").innerHTML=salaryGroups.length?salaryGroups.map((g,i)=>`<option value="${i}">${esc(g.agreement_reference)} · ${esc(g.rama)}</option>`).join(""):'<option value="">Sin acuerdos centrales publicados para esta nómina</option>';
-    $("salaryHistory").innerHTML=(data.items||[]).map(i=>`<tr><td>${esc(i.full_name)}</td><td>${esc(formatPeriod(i.effective_period))}</td><td>${esc(i.agreement_reference)}</td><td>${esc(({fixed:"Básico inicial",scale:"Sobre convenio",real:"Sobre básico real"})[i.details?.method]||"")}</td><td>${money(i.basic_amount)}</td></tr>`).join("");
+    $("salaryHistory").innerHTML=(data.items||[]).map(i=>`<tr><td>${esc(i.full_name)}</td><td>${esc(formatPeriod(i.effective_period))}</td><td>${esc(i.agreement_reference)}</td><td>${esc(({fixed:"Básico inicial",scale:"Sobre convenio",real:"Sobre básico real"})[i.details?.method]||"")}</td><td>${i.details?.actual_basic!=null?money(i.details.actual_basic)+" ("+esc(i.details.jornada?.hours??"")+" hs)":"No consta"}</td><td>${money(i.basic_amount)}</td></tr>`).join("");
     if(salaryGroups.length)await renderSalaryPreview();else setStatus("salaryStatus","No hay acuerdos nuevos publicados. No ingreses porcentajes: los carga la administración.");
     }catch(e){if(req===salaryRequest)setStatus("salaryStatus",e.message);}
   }
