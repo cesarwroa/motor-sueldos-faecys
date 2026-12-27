@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="co-admin-version" content="20261029-youtube-cartel-1"><title>Registros y estadísticas | Administración</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="co-admin-version" content="20261227-cartera-profesional-desde-1925"><title>Registros y estadísticas | Administración</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172033;font:15px system-ui}header{background:#15335a;color:white;padding:24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:27px;margin:0 0 5px}header p{margin:0;color:#dbeafe}header a{color:white}main{width:100%;max-width:none;margin:0;padding:24px}.filters,.card{background:white;border:1px solid #dbe4ee;border-radius:14px;padding:20px;margin-bottom:20px}.filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap}label{display:grid;gap:7px;font-size:13px;color:#475569}input,select,button{font:inherit;border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:white;color:#172033}button{cursor:pointer}button.primary{background:#2563eb;color:white;border-color:#2563eb}button:disabled{opacity:.55;cursor:wait}.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:20px 0}.kpi{background:white;border:1px solid #dbe4ee;border-radius:12px;padding:18px}.kpi strong{display:block;font-size:30px;color:#15335a;margin-top:8px}.scroll{overflow:auto}table{border-collapse:collapse;min-width:1120px;width:100%;table-layout:fixed;font-size:13px}th,td{padding:13px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}th{background:#edf3fb;white-space:normal;overflow-wrap:break-word}td{overflow-wrap:anywhere}td.num,th.num{text-align:right}td small{color:#64748b}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.muted{color:#64748b;line-height:1.6}.status{color:#9f1239}.pager{display:flex;gap:12px;align-items:center;margin-top:18px}h2{margin:0;font-size:20px}[hidden]{display:none!important}@media(max-width:700px){main{padding:14px}.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}.filters label{flex:1;min-width:140px}}
 
@@ -10,11 +10,94 @@
 th:nth-child(1){width:20%}th:nth-child(2){width:7%}th:nth-child(3){width:11%}th:nth-child(4){width:9%}th:nth-child(5){width:7%}th:nth-child(6){width:7%}th:nth-child(7){width:7%}th:nth-child(8){width:11%}th:nth-child(9){width:11%}th:nth-child(10){width:10%}
 
 .timeline-controls{display:flex;gap:16px;flex-wrap:wrap;margin:20px 0;align-items:end}.timeline-controls label{min-width:170px}.timeline-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;margin:12px 0}.timeline-legend span{display:inline-flex;gap:8px;align-items:center}.timeline-legend i{width:14px;height:14px;border-radius:3px;background:#2563eb}.timeline-legend .new-users{background:#16a34a}#timeline-chart{overflow-x:auto;min-height:80px}#timeline-details summary{cursor:pointer;color:#1d4ed8;margin:16px 0}#timeline-details table{min-width:580px;table-layout:auto}#timeline-details th{width:auto}
+
+/* Estadísticas del módulo profesional, aisladas de la tabla general. */
+.professional-card{border-top:4px solid #2563eb;background:linear-gradient(180deg,#f8fbff 0,#fff 185px);scroll-margin-top:18px}
+.pro-eyebrow{display:inline-block;color:#1d4ed8;font-weight:800;font-size:11px;letter-spacing:1px;margin-bottom:8px}
+.pro-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}.pro-kpi{min-width:0;background:white;border:1px solid #dbe4ee;border-radius:12px;padding:16px;color:#475569}.pro-kpi strong{display:block;font-size:29px;line-height:1.2;letter-spacing:-.5px;color:#15335a;margin-top:8px;overflow-wrap:anywhere}.pro-kpi small{display:block;font-size:12px;color:#64748b;margin-top:4px}
+.pro-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.pro-box{min-width:0;background:#fff;border:1px solid #dbe4ee;border-radius:12px;padding:18px}.pro-box h3{margin:0 0 12px;font-size:17px;color:#15335a}.pro-box .pro-table{min-width:430px;table-layout:auto;font-size:13px}.pro-table th,.pro-table td{width:auto!important;padding:11px 8px;white-space:normal}.pro-table td:first-child{font-weight:600}.pro-caption{font-size:12px;margin:12px 0 0}
+.pro-bars{display:grid;gap:8px;padding:2px 0 16px}.pro-bar{display:grid;grid-template-columns:minmax(98px,auto) 1fr 35px;align-items:center;gap:8px;font-size:12px;color:#475569}.pro-track{height:10px;border-radius:20px;background:#edf2f9;overflow:hidden}.pro-track>span{display:block;height:100%;background:#2563eb;border-radius:20px}.pro-bar:nth-child(2) .pro-track>span{background:#7c3aed}.pro-bar:nth-child(3) .pro-track>span{background:#64748b}.pro-bar strong{text-align:right}
+.pro-projection{margin-top:16px;background:#f8faff}.pro-projection h3{margin:0}.pro-badge{font-size:12px;font-weight:750;color:#854d0e;background:#fef3c7;border:1px solid #fde68a;padding:5px 11px;border-radius:999px;white-space:nowrap}
+.pro-pricing{display:grid;grid-template-columns:repeat(6,minmax(100px,1fr));align-items:end;gap:12px;margin:18px 0 10px}.pro-pricing label{min-width:0}.pro-input{display:flex;align-items:center;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:0 10px;color:#64748b;gap:3px}.pro-input input{width:100%;min-width:0;border:0;padding:10px 2px;background:transparent}.pro-input:focus-within{outline:2px solid #2563eb;outline-offset:1px}.pro-input input:focus{outline:none}.pro-pricing>button{grid-column:1 / -1;justify-self:start;font-size:13px}.pro-revenue{grid-template-columns:repeat(4,minmax(0,1fr))}.pro-revenue .pro-kpi{border-top:3px solid #94a3b8}.pro-revenue .pro-kpi:nth-child(2){border-top-color:#2563eb}.pro-revenue .pro-kpi:nth-child(3){border-top-color:#047857;background:#f0fdf4}.pro-revenue .pro-kpi:nth-child(4){border-top-color:#7c3aed}.pro-revenue .pro-kpi strong{font-size:24px}
+@media(max-width:1180px){.pro-grid{grid-template-columns:1fr}.pro-pricing{grid-template-columns:repeat(3,minmax(100px,1fr))}}
+@media(max-width:850px){.pro-kpis,.pro-revenue{grid-template-columns:repeat(2,minmax(0,1fr))}.pro-pricing{grid-template-columns:repeat(2,minmax(100px,1fr))}}
+@media(max-width:480px){.professional-card{padding:15px}.pro-box{padding:12px}.pro-kpi{padding:12px}.pro-kpi strong{font-size:23px}.pro-revenue .pro-kpi strong{font-size:18px}.pro-pricing{gap:8px}.pro-pricing label{font-size:12px}}
+@media(max-width:480px){.professional-card .pro-table{min-width:0;width:100%;table-layout:fixed}.professional-card .pro-table th,.professional-card .pro-table td{font-size:11px;padding:9px 4px;overflow-wrap:anywhere;word-break:normal}.professional-card .pro-table th:first-child,.professional-card .pro-table td:first-child{width:29%!important}}
+.portfolio-box{margin:16px 0;box-shadow:0 3px 12px #15335a0a}.portfolio-box>.topline{align-items:flex-start}.portfolio-box .topline h3{font-size:20px;margin:0}.portfolio-actions{display:flex;gap:8px;flex-wrap:wrap}.portfolio-actions button{font-size:12px;padding:8px 11px}.portfolio-filters{display:grid;grid-template-columns:2fr repeat(4,minmax(130px,1fr)) auto;gap:10px;align-items:end;margin:16px 0}.portfolio-filters input,.portfolio-filters select{min-width:0;width:100%;font-size:13px}.portfolio-filters button{font-size:12px;white-space:nowrap}.portfolio-result-count{font-size:13px;font-weight:600;margin:8px 0}.portfolio-privacy-note{font-size:12px;color:#64748b;margin:8px 0 16px}.portfolio-list{display:grid;gap:10px}
+.portfolio-item{border:1px solid #ccdbea;border-radius:11px;background:#fff;overflow:hidden}.portfolio-item[open]{border-color:#9cbde5;box-shadow:0 2px 9px #15335a0b}.portfolio-item summary{display:grid;grid-template-columns:minmax(210px,2fr) 104px minmax(102px,1fr) repeat(3,minmax(78px,.8fr)) minmax(116px,1.15fr);align-items:center;gap:12px;cursor:pointer;padding:14px 12px;list-style:none;background:#fff}.portfolio-item summary::-webkit-details-marker{display:none}.portfolio-item summary:hover,.portfolio-item[open] summary{background:#f2f7ff}.portfolio-item summary:focus-visible{outline:2px solid #2563eb;outline-offset:-3px}.portfolio-account{display:grid;grid-template-columns:16px minmax(0,1fr);gap:6px;min-width:0}.portfolio-chevron{font-size:14px;align-self:center;color:#1d4ed8;transition:transform .15s}.portfolio-item[open] .portfolio-chevron{transform:rotate(90deg)}.portfolio-name{display:block;color:#15335a;font-weight:750;font-size:14px;overflow-wrap:anywhere}.portfolio-email,.portfolio-org,.portfolio-small{display:block;color:#64748b;font-size:11px;overflow-wrap:anywhere;margin-top:3px}.portfolio-metric{min-width:0;display:block}.portfolio-metric small{display:block;font-size:10px;color:#64748b;margin-bottom:4px}.portfolio-metric strong{display:block;color:#15335a;font-size:15px;overflow-wrap:anywhere}.portfolio-money strong{color:#047857}.portfolio-tag{display:inline-flex;font-weight:650;color:#1e40af;background:#dbeafe;border-radius:999px;font-size:10px;padding:4px 7px;margin-top:4px;white-space:normal;text-align:left}.portfolio-tag.trial{color:#92400e;background:#fef3c7}.portfolio-tag.active{color:#065f46;background:#d1fae5}.portfolio-tag.trial_expired,.portfolio-tag.subscription_expired,.portfolio-tag.closed{color:#9f1239;background:#ffe4e6}.portfolio-tag.paused,.portfolio-tag.other{color:#475569;background:#e2e8f0}.portfolio-detail{padding:0 14px 16px;border-top:1px solid #dbe4ee}.portfolio-detail h4{font-size:14px;margin:16px 0 7px;color:#15335a}.portfolio-detail p{font-size:12px}.portfolio-firms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.portfolio-firm{border:1px solid #dbe4ee;border-radius:9px;padding:13px;min-width:0;background:#fafcff}.portfolio-firm-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.portfolio-firm-head strong{color:#15335a;overflow-wrap:anywhere}.portfolio-meta{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin:10px 0}.portfolio-meta div{min-width:0;overflow-wrap:anywhere;font-size:12px}.portfolio-meta span{display:block;font-size:11px;color:#64748b;margin-bottom:2px}.portfolio-firm-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:9px;background:#edf4fe;border-radius:7px;margin:9px 0}.portfolio-firm-metrics small{display:block;color:#475569;font-size:10px}.portfolio-firm-metrics strong{display:block;font-size:16px;color:#15335a}.portfolio-invited{margin-top:7px;padding:7px 0;border-top:1px solid #e2e8f0;font-size:12px}.portfolio-invited ul{margin:5px 0 0;padding-left:17px;overflow-wrap:anywhere}.portfolio-invited li{padding:2px 0}.portfolio-pagination{display:flex;gap:12px;justify-content:flex-end;align-items:center;margin:12px 0 0;font-size:12px}.portfolio-pagination button{font-size:12px;padding:7px 10px}.portfolio-empty{border:1px dashed #cbd5e1;border-radius:9px;padding:24px;text-align:center;color:#64748b}.portfolio-highlight{margin:9px 0;background:#fef9e7;border-radius:8px;padding:9px;color:#854d0e;font-size:12px}.portfolio-general-summary{margin-top:17px;border:1px solid #dbe4ee;border-radius:10px;padding:12px}.portfolio-general-summary>summary{font-weight:700;cursor:pointer;color:#15335a}.portfolio-general-summary .pro-grid{margin-top:12px}.professional-card .pro-kpis{margin:12px 0}.professional-card .pro-kpi{padding:12px}.professional-card .pro-kpi strong{font-size:25px}
+@media(max-width:1350px){.portfolio-filters{grid-template-columns:2fr repeat(2,1fr)}.portfolio-filters button{justify-self:start}.portfolio-item summary{grid-template-columns:minmax(200px,1.8fr) 95px minmax(84px,1fr) repeat(3,minmax(65px,.7fr)) minmax(100px,1fr);gap:8px;padding:12px 10px}}
+@media(max-width:1000px){.portfolio-item summary{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.portfolio-account{grid-column:1/-1}.portfolio-firms{grid-template-columns:1fr}.portfolio-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-filters label:first-child{grid-column:1/-1}}
+@media(max-width:490px){.portfolio-box{padding:12px}.portfolio-item summary{grid-template-columns:repeat(2,minmax(0,1fr))}.portfolio-detail{padding:0 8px 10px}.portfolio-meta{grid-template-columns:1fr}.portfolio-firm{padding:10px}.portfolio-actions button{padding:8px}}
+
 </style></head><body>
 <header><div><h1>Registros y estadísticas</h1><p>Panel privado de administración</p></div><a href="/">Volver</a></header>
 <main><p class="status" role="status" id="status">Verificando permisos…</p><div id="dashboard" hidden>
 <form class="filters" id="filters"><label>Desde<input type="date" name="from" required></label><label>Hasta<input type="date" name="to" required></label><label>Perfil<select name="type"><option value="">Todos</option><option value="empleado">Empleado</option><option value="empresa">Empresa</option><option value="estudio">Estudio contable</option><option value="sindicato">Sindicato</option></select></label><label>Buscar usuario u organización<input name="search" type="search" maxlength="120" placeholder="Nombre, email u organización"></label><button class="primary">Aplicar filtros</button><button type="button" id="history">Todo el historial</button><button type="button" id="export">Exportar a Excel</button></form>
 <p class="muted" id="coverage">Se cuentan solo los cálculos registrados desde la implementación del seguimiento.</p><div class="kpis" id="kpis"></div>
+<section class="card professional-card" id="professional-statistics" aria-labelledby="professional-title">
+  <div class="topline">
+    <div><span class="pro-eyebrow">MÓDULO PROFESIONAL</span><h2 id="professional-title">Cartera profesional de empresas y estudios</h2></div>
+    <button type="button" id="professional-refresh" class="primary">Actualizar estadísticas</button>
+  </div>
+  <p class="muted">Control privado: quién registró cada empresa, sus titulares y colaboradores, nóminas y liquidaciones. Independiente de los filtros de la calculadora pública. <strong>Seguimiento desde el 27/12/2026 a las 19:25 (Argentina).</strong> No incluye empresas ni pruebas registradas anteriormente; sus datos se conservan.</p>
+  <p class="muted" role="status" aria-live="polite" id="professional-status">Esperando verificación de cuenta administrativa.</p>
+  <div id="professional-results" hidden>
+    <div class="pro-kpis" id="professional-kpis"></div>
+<section class="pro-box portfolio-box" aria-labelledby="portfolio-title">
+  <div class="topline">
+    <div><h3 id="portfolio-title">Cartera por titular</h3><p class="muted pro-caption">Abrí cada cuenta para ver sus empresas y colaboradores invitados. Cada empresa pertenece a una sola cartera; los invitados no suman empresas ni ingresos.</p></div>
+    <div class="portfolio-actions"><button type="button" id="portfolio-expand">Expandir resultados</button><button type="button" id="portfolio-collapse">Contraer</button></div>
+  </div>
+  <form id="portfolio-filters" class="portfolio-filters">
+    <label>Buscar<input id="portfolio-search" type="search" maxlength="160" placeholder="Empresa, estudio, nombre, email o CUIT"></label>
+    <label>Tipo de cuenta<select id="portfolio-profile"><option value="">Todos los perfiles</option><option value="empresa">Empresa</option><option value="estudio">Estudio contable</option><option value="otros">Otros / sin perfil</option></select></label>
+    <label>Estado de empresa<select id="portfolio-state"><option value="">Todos los estados</option><option value="trial">Prueba vigente</option><option value="trial_expired">Prueba vencida</option><option value="active">Plan habilitado</option><option value="subscription_expired">Plan vencido</option><option value="paused">Suspendida</option><option value="closed">Cerrada</option><option value="other">Otros estados</option></select></label>
+    <label>Mostrar<select id="portfolio-kind"><option value="">Cartera profesional</option><option value="owner">Titulares con cartera</option><option value="invited">Colaboradores sin cartera propia</option><option value="professional_no_company">Alta profesional sin empresa</option><option value="public_prospect">Perfil público sin empresa</option><option value="unassigned">Empresas sin titular único</option></select></label>
+    <label>Ordenar por<select id="portfolio-sort"><option value="recent">Alta más reciente</option><option value="name">Nombre de titular</option><option value="companies">Más empresas</option><option value="legs">Más legajos activos</option><option value="payrolls">Más liquidaciones</option><option value="potential">Mayor potencial mensual</option></select></label>
+    <button type="button" id="portfolio-clear">Limpiar filtros</button>
+  </form>
+  <p class="portfolio-result-count muted" id="portfolio-count" aria-live="polite"></p>
+  <p class="portfolio-privacy-note">Datos privados: solo accesibles a la administración. Potencial mensual simulado para cartera completa del titular, considerando empresas con plan habilitado o prueba vigente y tarifas de abajo. No equivale a cobros.</p>
+  <div id="portfolio-list" class="portfolio-list"></div>
+  <nav class="portfolio-pagination" aria-label="Páginas de cartera"><button type="button" id="portfolio-prev">Anterior</button><span id="portfolio-page"></span><button type="button" id="portfolio-next">Siguiente</button></nav>
+</section>
+
+    <section class="pro-box pro-projection" aria-labelledby="pro-projection-title">
+      <div class="topline"><h3 id="pro-projection-title">Simulador comercial mensual</h3><span class="pro-badge">Proyección, no cobranza</span></div>
+      <p class="muted">Calculá ingresos hipotéticos en pesos argentinos, con tarifas progresivas por legajos activos de cada cuenta titular (sumando todas sus empresas). No modifica planes, precios contratados ni genera cobros.</p>
+      <form id="professional-pricing" class="pro-pricing">
+        <label>1 a 30 legajos<div class="pro-input"><span>$</span><input id="pro-rate-1" type="number" min="0" max="10000000" step="1" value="850" required></div></label>
+        <label>31 a 100 legajos<div class="pro-input"><span>$</span><input id="pro-rate-2" type="number" min="0" max="10000000" step="1" value="500" required></div></label>
+        <label>101 a 300 legajos<div class="pro-input"><span>$</span><input id="pro-rate-3" type="number" min="0" max="10000000" step="1" value="300" required></div></label>
+        <label>301 en adelante<div class="pro-input"><span>$</span><input id="pro-rate-4" type="number" min="0" max="10000000" step="1" value="180" required></div></label>
+        <label>Mínimo por cuenta<div class="pro-input"><span>$</span><input id="pro-minimum" type="number" min="0" max="10000000" step="1" value="8500" required></div></label>
+        <label>Conversión de pruebas<div class="pro-input"><input id="pro-conversion" type="number" min="0" max="100" step="1" value="50" required><span>%</span></div></label>
+        <button type="button" id="pro-reset">Restablecer valores</button>
+      </form>
+      <p id="pro-pricing-error" class="status" role="status" aria-live="polite" hidden></p>
+      <div id="professional-revenue" class="pro-kpis pro-revenue" aria-live="polite"></div>
+      <p class="muted pro-caption" id="pro-projection-caption"></p>
+      <p class="muted pro-caption">Más de 600 legajos: solo para simular se mantiene el último tramo; el precio sería a convenir. No incluye IVA, retenciones, costos ni descuentos. Las cuentas sin legajos también tienen el mínimo si pasan a un plan habilitado.</p>
+    </section>
+    <details class="portfolio-general-summary"><summary>Ver indicadores por estado y perfil</summary>
+    <div class="pro-grid">
+      <section class="pro-box" aria-labelledby="pro-states-title">
+        <h3 id="pro-states-title">Estado de las empresas</h3>
+        <div class="scroll"><table class="pro-table"><thead><tr><th>Estado</th><th class="num">Empresas</th><th class="num">Legajos activos</th><th class="num">Liquidaciones</th></tr></thead><tbody id="professional-states"></tbody></table></div>
+        <p class="muted pro-caption">Pruebas y suscripciones vencidas se distinguen por su fecha de vigencia. Plan habilitado no significa pago recibido.</p>
+      </section>
+      <section class="pro-box" aria-labelledby="pro-profiles-title">
+        <h3 id="pro-profiles-title">Distribución por perfil</h3>
+        <div class="pro-bars" id="professional-bars" aria-label="Cuentas profesionales por perfil"></div>
+        <div class="scroll"><table class="pro-table"><thead><tr><th>Perfil</th><th class="num">Cuentas</th><th class="num">Titulares</th><th class="num">Empresas</th><th class="num">Legajos activos</th></tr></thead><tbody id="professional-profiles"></tbody></table></div>
+        <p class="muted pro-caption">Una cuenta se cuenta una sola vez aunque gestione varias empresas. Otros incluye empleado, sindicato y sin perfil; las empresas se clasifican por su titular.</p>
+      </section>
+    </div>
+    </details>
+    <p id="pro-data-note" class="muted pro-caption"></p>
+  </div>
+</section>
+
 <section class="card" id="user-timeline" aria-labelledby="timeline-title">
 <h2 id="timeline-title">Crecimiento diario de usuarios</h2>
 <p class="muted" id="timeline-description">Una barra por día: el total acumulado y, en verde dentro de la misma barra, los nuevos registros del día. Se aplican el perfil y la búsqueda del panel.</p>
@@ -276,7 +359,261 @@ function renderNewsletter(){
 
 function render(){renderProfiles();renderNewsletter();const t=report.totals;const cards=[['Cuentas registradas',t.users],['Usuarios con actividad',t.active_users],['Cálculos mensuales',t.monthly_count],['Cálculos finales',t.final_count],['Cálculos La Estrella',t.estrella_count||0]];$('kpis').innerHTML=cards.map(([label,n])=>`<div class="kpi">${label}<strong>${n.toLocaleString('es-AR')}</strong></div>`).join('');$('coverage').textContent=report.tracking_started_at?`Primer cálculo registrado: ${date(report.tracking_started_at)} (hora de Argentina). No incluye actividad anterior al seguimiento.`:'Todavía no hay cálculos registrados. El seguimiento comienza con esta actualización.';
 const pages=Math.max(1,Math.ceil(report.users.length/50));page=Math.min(page,pages);$('count').textContent=`${report.users.length} cuentas · ${report.from} a ${report.to}`;$('rows').innerHTML=report.users.slice((page-1)*50,page*50).map(u=>`<tr><td><strong>${esc(u.name)}</strong><br>${esc(u.email)}<br><small>${esc(u.status_label||({active:'Activa',blocked:'Bloqueada',pending:'Pendiente',inactive:'Inactiva'}[u.status]||u.status))}</small></td><td>${esc(labels[u.account_type]||u.account_type)}</td><td>${esc(u.organization_name)||'—'}</td><td>${date(u.created_at)}</td><td class="num">${u.monthly_count}</td><td class="num">${u.final_count}</td><td class="num">${u.estrella_count||0}</td><td>${date(u.last_estrella_activity)}</td><td>${date(u.last_activity)}</td><td>${Number(u.newsletter_opt_in)?'Aceptadas':'No aceptadas'}</td></tr>`).join('')||'<tr><td colspan="10">No hay usuarios para estos filtros.</td></tr>';$('page').textContent=`Página ${page} de ${pages}`;$('prev').disabled=page<=1;$('next').disabled=page>=pages;}
-async function load(){if(!token){$('status').textContent='Ingresá con tu cuenta de administrador para ver este panel.';return;}$('status').textContent='Cargando…';try{const response=await fetch(api+'?'+query(),{headers:{Authorization:`Bearer ${token}`}});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.message||'Acceso no autorizado.');report=data;page=1;render();loadTimeline();loadYouTube();$('dashboard').hidden=false;$('status').textContent='';}catch(error){$('dashboard').hidden=true;$('status').textContent=error.message;}}
+const professionalApi='https://calculadoradecomercio.com.ar/api/professional-stats.php';
+const proDefaults=[850,500,300,180,8500,50];
+const proInputs=['pro-rate-1','pro-rate-2','pro-rate-3','pro-rate-4','pro-minimum','pro-conversion'];
+const proCurrency=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0});
+const proCount=new Intl.NumberFormat('es-AR',{maximumFractionDigits:0});
+let professionalReport=null,professionalController=null,professionalSequence=0;
+const proNum=value=>Math.max(0,Number(value)||0);
+const proFmt=value=>proCount.format(proNum(value));
+const proMoney=value=>proCurrency.format(proNum(value));
+function professionalTierCost(legs,rates,minimum){
+  let count=Math.max(0,Math.floor(Number(legs)||0)),sum=0;
+  [30,70,200,Infinity].forEach((limit,index)=>{
+    const units=Math.min(count,limit);sum+=units*rates[index];count-=units;
+  });
+  return Math.max(sum,minimum);
+}
+function professionalForecast(histogram,rates,minimum,conversion){
+  let base=0,all=0;
+  for(const group of histogram){
+    const active=group.has_active_plan===true,trial=group.has_current_trial===true;
+    const accounts=proNum(group.accounts),activeLegs=active?proNum(group.active_legs):0,trialLegs=trial?proNum(group.trial_legs):0;
+    const enabled=active?professionalTierCost(activeLegs,rates,minimum):0;
+    const converted=(active||trial)?professionalTierCost(activeLegs+trialLegs,rates,minimum):0;
+    base+=accounts*enabled;all+=accounts*converted;
+  }
+  const extra=Math.max(0,all-base),expected=extra*conversion/100;
+  return {base,extra,expected,total:base+expected,all};
+}
+function professionalPricing(){
+  const numbers=proInputs.map(id=>$(id).value.trim()===''?NaN:Number($(id).value));
+  if(numbers.some((n,i)=>!Number.isFinite(n)||!Number.isInteger(n)||n<0||n>(i===5?100:10000000)))throw new Error('Completá importes enteros positivos o cero; la conversión debe estar entre 0% y 100%.');
+  if(numbers[1]>numbers[0]||numbers[2]>numbers[1]||numbers[3]>numbers[2])throw new Error('Las tarifas de tramos sucesivos no deben aumentar.');
+  return {rates:numbers.slice(0,4),minimum:numbers[4],conversion:numbers[5]};
+}
+function proCards(id,cards){
+  $(id).innerHTML=cards.map(([label,value,detail])=>'<div class="pro-kpi">'+esc(label)+'<strong>'+esc(value)+'</strong>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</div>').join('');
+}
+const portfolioStateLabels={trial:'Prueba vigente',trial_expired:'Prueba vencida',active:'Plan habilitado',subscription_expired:'Plan vencido',paused:'Suspendida',closed:'Cerrada',other:'Otro estado'};
+const portfolioKindLabels={owner:'Titular',invited:'Colaborador',professional_no_company:'Alta profesional sin empresa',public_prospect:'Perfil público sin empresa',unassigned:'Sin titular único'};
+const portfolioRoleLabels={owner:'Titular no único',admin:'Administrador invitado',payroll:'Liquidador invitado',viewer:'Consulta / invitado'};
+const portfolioProfileLabels={empresa:'Empresa',estudio:'Estudio contable',otros:'Otro / sin perfil'};
+const portfolioDateFormat=new Intl.DateTimeFormat('es-AR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Argentina/Buenos_Aires'});
+const portfolioDate=value=>{
+  if(!value)return 'No registrada';
+  const text=String(value).replace(' ','T'),d=new Date(text+(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(text)?'':'Z'));
+  return Number.isNaN(d.valueOf())?'No registrada':portfolioDateFormat.format(d);
+};
+const portfolioMetric=(label,value,detail='',cls='')=>'<span class="portfolio-metric '+esc(cls)+'"><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong>'+(detail?'<span class="portfolio-small">'+esc(detail)+'</span>':'')+'</span>';
+const portfolioNorm=value=>String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+function portfolioMatch(term,values){
+  if(!term)return true;
+  const text=portfolioNorm(values.filter(Boolean).join(' '));
+  return term.split(/\s+/).every(part=>text.includes(part) || (/^[\d-]+$/.test(part)&&part.replace(/\D/g,'')!==''&&values.some(v=>String(v??'').replace(/\D/g,'').includes(part.replace(/\D/g,'')))));
+}
+function portfolioCompanyMatches(company,term){
+  return portfolioMatch(term,[company.legal_name,company.cuit,company.registered_by?.name,company.registered_by?.email,
+    ...(company.collaborators||[]).flatMap(c=>[c.name,c.email]),...(company.owner_candidates||[]).flatMap(c=>[c.name,c.email])]);
+}
+function portfolioTotals(companies){
+ return companies.reduce((acc,c)=>{acc.companies++;acc.legs+=proNum(c.active_employees);acc.totalLegs+=proNum(c.total_employees);acc.payrolls+=proNum(c.payrolls);acc.closed+=proNum(c.closed_payrolls);return acc;},{companies:0,legs:0,totalLegs:0,payrolls:0,closed:0});
+}
+function portfolioPotential(row,pricing){
+ if(row.kind!=='owner'||!pricing)return null;
+ if(!row.has_active_plan&&!row.has_current_trial)return 0;
+ return professionalTierCost(proNum(row.active_plan_legs)+proNum(row.trial_legs),pricing.rates,pricing.minimum);
+}
+function portfolioRows(report,filters,pricing){
+ const pp=report.portfolio||{},rows=[];
+ const {query='',profile='',state='',kind='',sort='recent'}=filters;
+ const nameMatches=row=>portfolioMatch(query,[row.name,row.email,row.organization]);
+ const add=(row,index)=>{
+   if((kind&&kind!==row.kind)||(!kind&&row.kind==='public_prospect')||(profile&&profile!==row.profile))return;
+   const all=row.companies||[],invited=row.invited_to||[];
+   if(row.kind==='owner'||row.kind==='unassigned'){
+     const directMatch=nameMatches(row),shown=all.filter(c=>(!state||c.state===state)&&(!query||directMatch||portfolioCompanyMatches(c,query)||portfolioMatch(query,[row.name,row.email,row.organization,c.legal_name,c.cuit,c.registered_by?.name,c.registered_by?.email])));
+     if(!shown.length)return;
+     rows.push({...row,index,shown,totals:portfolioTotals(all),matched:shown.length,potential:portfolioPotential(row,pricing)});
+   }else{
+     const matchingInvites=invited.filter(c=>(!state||c.state===state)&&(!query||nameMatches(row)||portfolioCompanyMatches(c,query)));
+     if(state&&!matchingInvites.length)return;
+     if(query&&!nameMatches(row)&&!matchingInvites.length)return;
+     rows.push({...row,index,shown:[],matchingInvites,totals:portfolioTotals([]),matched:0,potential:null});
+   }
+ };
+ (pp.owners||[]).forEach((row,i)=>add(row,'a'+i));
+ (pp.invited_only||[]).forEach((row,i)=>add(row,'i'+i));
+ (pp.without_company||[]).forEach((row,i)=>add(row,'p'+i));
+ if(pp.unassigned_companies?.length)add({name:'Empresas sin titular único',email:'',profile:'otros',kind:'unassigned',companies:pp.unassigned_companies,registered_at:null},'u0');
+ const cmp=(a,b)=>{
+  if(sort==='recent')return String(b.registered_at||'').localeCompare(String(a.registered_at||''));
+  if(sort==='companies')return b.totals.companies-a.totals.companies;
+  if(sort==='legs')return b.totals.legs-a.totals.legs;
+  if(sort==='payrolls')return b.totals.payrolls-a.totals.payrolls;
+  if(sort==='potential')return (b.potential??-1)-(a.potential??-1);
+  return 0;
+ };
+ rows.sort((a,b)=>cmp(a,b)||String(a.name).localeCompare(String(b.name),'es'));
+ return rows;
+}
+function portfolioCompanyHtml(c){
+ const actor=c.registered_by,by=actor?.verified?esc(actor.name||actor.email)+(actor.name&&actor.email?'<span class="portfolio-small">'+esc(actor.email)+'</span>':'')+'<span class="portfolio-small">Auditoría: '+esc(portfolioDate(actor.at))+'</span>':actor?'Auditoría sin identidad recuperable':'Sin auditoría de alta';
+ const end=c.state==='trial'||c.state==='trial_expired'?c.trial_ends_at:c.subscription_ends_at;
+ const collaborators=(c.collaborators||[]).map(member=>'<li>'+esc(member.name||member.email)+(member.name&&member.email?' · '+esc(member.email):'')+' — '+esc(portfolioRoleLabels[member.role]||'Invitado')+'</li>').join('');
+ const ambiguous=(c.owner_candidates||[]).map(member=>'<li>'+esc(member.name)+' · '+esc(member.email)+'</li>').join('');
+ return '<article class="portfolio-firm"><div class="portfolio-firm-head"><strong>'+esc(c.legal_name||'Razón social sin registrar')+'<span class="portfolio-small">CUIT '+esc(c.cuit||'No informado')+'</span></strong><span class="portfolio-tag '+esc(c.state)+'">'+esc(portfolioStateLabels[c.state]||c.state)+'</span></div>'+
+ '<div class="portfolio-meta"><div><span>Alta de empresa</span>'+esc(portfolioDate(c.created_at))+'</div><div><span>Vencimiento registrado</span>'+esc(end?portfolioDate(end):'Sin fecha')+'</div><div><span>Registrada por</span>'+by+'</div><div><span>Plan</span>'+esc(({starter:'Inicial',professional:'Profesional',studio:'Estudio'})[c.plan]||c.plan||'Sin plan')+'</div></div>'+
+ '<div class="portfolio-firm-metrics"><div><small>Legajos activos / totales</small><strong>'+proFmt(c.active_employees)+' / '+proFmt(c.total_employees)+'</strong></div><div><small>Liquidaciones guardadas / cerradas</small><strong>'+proFmt(c.payrolls)+' / '+proFmt(c.closed_payrolls)+'</strong></div></div>'+
+ (ambiguous?'<div class="portfolio-invited"><strong>Titulares encontrados (sin asignación única)</strong><ul>'+ambiguous+'</ul></div>':'')+
+ '<div class="portfolio-invited"><strong>Colaboradores invitados ('+proFmt((c.collaborators||[]).length)+')</strong>'+(collaborators?'<ul>'+collaborators+'</ul>':'<p class="muted">Sin invitados.</p>')+'</div></article>';
+}
+function portfolioInviteHtml(invites){
+ if(!invites?.length)return '';
+ return '<div class="portfolio-invited"><strong>Empresas a las que accede sin cartera propia</strong><ul>'+invites.map(c=>'<li>'+esc(c.legal_name||'Empresa')+' · CUIT '+esc(c.cuit||'No informado')+' — '+esc(portfolioRoleLabels[c.role]||'Invitado')+'</li>').join('')+'</ul></div>';
+}
+function portfolioRowHtml(row){
+ const basis=({cuenta:'Alta de cuenta',perfil:'Fecha del perfil',primer_vinculo:'Primer vínculo registrado',sin_fecha:'Fecha no disponible'})[row.registration_basis]||'Alta de cuenta';
+ const type=portfolioProfileLabels[row.profile]||'Otro',kind=portfolioKindLabels[row.kind]||row.kind;
+ const title=row.kind==='unassigned'?'Sin titular único':row.name||'Sin nombre';
+ const full=row.totals,own=row.kind==='owner',unknown=row.kind==='unassigned';
+ const potential=own?(row.potential===null?'No disponible':proMoney(row.potential)):'No aplica';
+ const note=own&&row.status!=='active'?'Cuenta inactiva excluida':own?'Incluye conversión del 100%':'';
+ let details='';
+ if(row.shown.length){
+   details='<h4>Empresas de la cartera ('+proFmt(row.matched)+' de '+proFmt(full.companies)+')</h4><div class="portfolio-firms">'+row.shown.map(portfolioCompanyHtml).join('')+'</div>';
+ }else if(row.kind==='public_prospect'){
+   details='<p class="portfolio-highlight">Cuenta con perfil público; todavía no tiene vínculo con ninguna empresa. No se incluye en la cartera profesional ni en el potencial.</p>';
+ }else if(row.kind==='professional_no_company'){
+   details='<p class="portfolio-highlight">Alta profesional identificada por auditoría, sin empresa vinculada. No se incluye en el potencial.</p>';
+ }
+ if(row.kind==='invited')details+=portfolioInviteHtml(row.matchingInvites||[]);
+ if(row.kind==='owner'&&row.invited_to?.length)details+=portfolioInviteHtml(row.invited_to);
+ if(unknown)details='<p class="portfolio-highlight">Estas empresas no tienen un titular único confirmado y quedan fuera del potencial por cuenta.</p>'+details;
+ if(row.status&&row.status!=='active')details='<p class="portfolio-highlight">Estado de la cuenta: '+esc(({blocked:'Bloqueada',pending:'Pendiente',inactive:'Inactiva'})[row.status]||row.status)+'</p>'+details;
+ return '<details class="portfolio-item" data-portfolio-index="'+esc(row.index)+'"><summary><span class="portfolio-account"><span class="portfolio-chevron" aria-hidden="true">▶</span><span><span class="portfolio-name">'+esc(title)+'</span>'+(row.email?'<span class="portfolio-email">'+esc(row.email)+'</span>':'')+(row.organization?'<span class="portfolio-org">'+esc(row.organization)+'</span>':'')+'<span class="portfolio-tag">'+esc(kind)+(row.status&&row.status!=='active'?' · '+esc(({blocked:'Bloqueada',pending:'Pendiente',inactive:'Inactiva'})[row.status]||row.status):'')+'</span></span></span>'+
+ portfolioMetric('Perfil',type)+(unknown?portfolioMetric('Alta','—'):portfolioMetric(basis,portfolioDate(row.registered_at)))+
+ portfolioMetric('Empresas propias',proFmt(full.companies))+
+ portfolioMetric('Legajos activos',proFmt(full.legs),'Totales: '+proFmt(full.totalLegs))+
+ portfolioMetric('Liquidaciones',proFmt(full.payrolls),'Cerradas: '+proFmt(full.closed))+
+ portfolioMetric('Potencial mensual',potential,note,'portfolio-money')+'</summary><div class="portfolio-detail">'+details+'</div></details>';
+}
+let portfolioPage=1,portfolioPageRows=[],portfolioOpened=new Set();
+function portfolioReadFilters(){
+ return {query:portfolioNorm($('portfolio-search').value),profile:$('portfolio-profile').value,state:$('portfolio-state').value,kind:$('portfolio-kind').value,sort:$('portfolio-sort').value};
+}
+function renderProfessionalPortfolio(resetPage=false){
+ if(!professionalReport)return;
+ let pricing=null;try{pricing=professionalPricing();}catch(_){}
+ if(resetPage)portfolioPage=1;
+ const list=$('portfolio-list');
+ for(const item of list.querySelectorAll('.portfolio-item')){if(item.open)portfolioOpened.add(item.dataset.portfolioIndex);else portfolioOpened.delete(item.dataset.portfolioIndex);}
+ const rows=portfolioRows(professionalReport,portfolioReadFilters(),pricing);const pageSize=15,pages=Math.max(1,Math.ceil(rows.length/pageSize));
+ portfolioPage=Math.min(pages,Math.max(1,portfolioPage));
+ portfolioPageRows=rows.slice((portfolioPage-1)*pageSize,portfolioPage*pageSize);
+ list.innerHTML=portfolioPageRows.map(portfolioRowHtml).join('')||'<div class="portfolio-empty">No hay cuentas ni empresas que coincidan con estos filtros.</div>';
+ for(const item of list.querySelectorAll('.portfolio-item')){if(portfolioOpened.has(item.dataset.portfolioIndex))item.open=true;}
+ const matchingCompanies=rows.reduce((n,row)=>n+row.matched,0);
+ $('portfolio-count').textContent=proFmt(rows.length)+' cuentas o grupos · '+proFmt(matchingCompanies)+' empresas propias coincidentes · '+proFmt((professionalReport.portfolio?.without_company||[]).length)+' cuentas sin empresa (disponibles en el filtro Mostrar). Las carteras muestran totales completos aunque se filtre una sola empresa.';
+ $('portfolio-page').textContent='Página '+portfolioPage+' de '+pages;$('portfolio-prev').disabled=portfolioPage<=1;$('portfolio-next').disabled=portfolioPage>=pages;
+}
+$('portfolio-filters').onsubmit=e=>{e.preventDefault();renderProfessionalPortfolio(true);};
+$('portfolio-search').addEventListener('input',()=>renderProfessionalPortfolio(true));
+for(const id of ['portfolio-profile','portfolio-state','portfolio-kind','portfolio-sort'])$(id).addEventListener('change',()=>renderProfessionalPortfolio(true));
+$('portfolio-clear').onclick=()=>{$('portfolio-filters').reset();renderProfessionalPortfolio(true);};
+$('portfolio-prev').onclick=()=>{portfolioPage--;renderProfessionalPortfolio();};
+$('portfolio-next').onclick=()=>{portfolioPage++;renderProfessionalPortfolio();};
+$('portfolio-expand').onclick=()=>{for(const item of $('portfolio-list').querySelectorAll('.portfolio-item'))item.open=true;};
+$('portfolio-collapse').onclick=()=>{for(const item of $('portfolio-list').querySelectorAll('.portfolio-item'))item.open=false;};
+
+function renderProfessionalProjection(){
+  if(!professionalReport)return;
+  renderProfessionalPortfolio();
+  try{
+    const {rates,minimum,conversion}=professionalPricing();
+    const projection=professionalReport.projection;
+    const values=professionalForecast(projection.portfolio_histogram,rates,minimum,conversion);
+    $('pro-pricing-error').hidden=true;
+    proCards('professional-revenue',[
+      ['Pagos comprobados','No disponible','Sin integración de cobranza confirmada'],
+      ['Planes habilitados (estimado)',proMoney(values.base),proFmt(projection.active_plan_accounts)+' cuentas titulares'],
+      ['Altas desde prueba ('+conversion+'%)',proMoney(values.expected),'Ingreso adicional esperado'],
+      ['Total mensual simulado',proMoney(values.total),'Con el porcentaje elegido'],
+    ]);
+    $('pro-projection-caption').textContent='Si convirtiera el 100% de las pruebas vigentes ('+proFmt(projection.current_trial_accounts)+' cuentas titulares), el adicional estimado sería '+proMoney(values.extra)+' y el total '+proMoney(values.all)+'. La conversión aplica sobre el incremento por nueva cartera, sin duplicar el mínimo en una cuenta que ya tiene empresas habilitadas.';
+  }catch(error){
+    $('professional-revenue').replaceChildren();
+    $('pro-projection-caption').textContent='';
+    $('pro-pricing-error').textContent=error.message;$('pro-pricing-error').hidden=false;
+  }
+}
+function renderProfessionalStats(data){
+  const t=data.totals,s=data.states,p=data.profiles;
+  proCards('professional-kpis',[
+    ['Cuentas profesionales',proFmt(t.accounts),proFmt(t.active_accounts)+' activas · '+proFmt(t.owner_accounts)+' titulares'],
+    ['Empresas registradas',proFmt(t.unique_companies),'Empresas únicas'],
+    ['Legajos activos',proFmt(t.active_employees),'Todas las empresas registradas'],
+    ['Liquidaciones guardadas',proFmt(t.payrolls),proFmt(t.closed_payrolls)+' cerradas'],
+    ['Pruebas vigentes',proFmt(s.trial.companies),proFmt(s.trial.active_employees)+' legajos'],
+    ['Pruebas vencidas',proFmt(s.trial_expired.companies),proFmt(s.trial_expired.active_employees)+' legajos'],
+    ['Planes habilitados',proFmt(s.active.companies),proFmt(s.active.active_employees)+' legajos'],
+    ['Planes vencidos o inactivos',proFmt(s.subscription_expired.companies+s.paused.companies+s.closed.companies+s.other.companies),'Incluye suspendidos y cerrados'],
+  ]);
+  const states=[['trial','Prueba vigente'],['trial_expired','Prueba vencida'],['active','Plan habilitado'],['subscription_expired','Plan vencido'],['paused','Suspendida'],['closed','Cerrada'],['other','Otros estados']];
+  $('professional-states').innerHTML=states.map(([key,label])=>{
+    const row=s[key];return '<tr><td>'+esc(label)+'</td><td class="num">'+proFmt(row.companies)+'</td><td class="num">'+proFmt(row.active_employees)+'</td><td class="num">'+proFmt(row.payrolls)+'</td></tr>';
+  }).join('');
+  const profiles=[['empresa','Empresa'],['estudio','Estudio contable'],['otros','Otros']];
+  $('professional-bars').innerHTML=profiles.map(([key,label])=>{
+    const count=proNum(p[key].accounts),pct=t.accounts?Math.min(100,count/t.accounts*100):0;
+    return '<div class="pro-bar"><span>'+esc(label)+'</span><span class="pro-track" role="meter" aria-label="'+esc(label)+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pct.toFixed(1)+'"><span style="width:'+pct.toFixed(2)+'%"></span></span><strong>'+proFmt(count)+'</strong></div>';
+  }).join('');
+  $('professional-profiles').innerHTML=profiles.map(([key,label])=>{
+    const row=p[key];return '<tr><td>'+esc(label)+'</td><td class="num">'+proFmt(row.accounts)+'</td><td class="num">'+proFmt(row.owners)+'</td><td class="num">'+proFmt(row.companies)+'</td><td class="num">'+proFmt(row.active_employees)+'</td></tr>';
+  }).join('');
+  const notes=['Los legajos se cuentan por empresa. Las liquidaciones son registros guardados, no ejecuciones de cálculo. No se muestran datos individuales de empleados ni importes de nómina.'];
+  if(t.trial_without_end)notes.push(proFmt(t.trial_without_end)+' pruebas sin fecha de vencimiento registrada (vigentes según la regla actual del sistema).');
+  if(t.unassigned_companies)notes.push(proFmt(t.unassigned_companies)+' empresas sin titular único, clasificadas como Otros.');
+  if(t.projection_excluded_companies)notes.push(proFmt(t.projection_excluded_companies)+' empresas sin un titular único activo, excluidas de la simulación.');
+  $('pro-data-note').textContent=notes.join(' ');
+  renderProfessionalProjection();
+}
+async function loadProfessionalStats(){
+  if(!token)return;
+  const sequence=++professionalSequence;
+  professionalController?.abort();
+  const controller=new AbortController();professionalController=controller;
+  const timeout=setTimeout(()=>controller.abort(),30000);
+  $('professional-refresh').disabled=true;
+  $('professional-status').textContent='Consultando datos del módulo profesional…';
+  $('professional-results').hidden=true;professionalReport=null;
+  try{
+    const response=await fetch(professionalApi,{headers:{Authorization:'Bearer '+token},cache:'no-store',credentials:'omit',signal:controller.signal});
+    const data=await response.json();
+    if(sequence!==professionalSequence)return;
+    if(!response.ok||!data.ok)throw new Error(data.message||'No se pudo consultar el módulo profesional.');
+    professionalReport=data;portfolioPage=1;portfolioOpened.clear();$('portfolio-list').replaceChildren();renderProfessionalStats(data);$('professional-results').hidden=false;
+    const refreshed=new Intl.DateTimeFormat('es-AR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(data.generated_at));
+    $('professional-status').textContent='Actualizado: '+refreshed+' (Argentina).';
+    if(data.tracking_since) $('professional-status').textContent+=' · Altas desde '+new Intl.DateTimeFormat('es-AR',{dateStyle:'short',timeStyle:'short',timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(data.tracking_since))+'.';
+  }catch(error){
+    if(sequence===professionalSequence){
+      professionalReport=null;$('professional-results').hidden=true;
+      $('professional-status').textContent=error.name==='AbortError'?'La consulta demoró demasiado. Probá actualizar.':error.message;
+    }
+  }finally{
+    clearTimeout(timeout);if(sequence===professionalSequence)$('professional-refresh').disabled=false;
+  }
+}
+$('professional-refresh').onclick=loadProfessionalStats;
+$('professional-pricing').onsubmit=event=>event.preventDefault();
+$('professional-pricing').addEventListener('input',renderProfessionalProjection);
+$('pro-reset').onclick=()=>{
+  proInputs.forEach((id,index)=>{$(id).value=String(proDefaults[index]);});renderProfessionalProjection();
+};
+
+async function load(){if(!token){$('status').textContent='Ingresá con tu cuenta de administrador para ver este panel.';return;}$('status').textContent='Cargando…';try{const response=await fetch(api+'?'+query(),{headers:{Authorization:`Bearer ${token}`}});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.message||'Acceso no autorizado.');report=data;page=1;render();loadTimeline();loadYouTube();loadProfessionalStats();$('dashboard').hidden=false;$('status').textContent='';}catch(error){$('dashboard').hidden=true;$('status').textContent=error.message;}}
 $('filters').onsubmit=e=>{e.preventDefault();load();};$('history').onclick=()=>{$('filters').elements.from.value='2026-10-05';$('filters').elements.to.value=today;load();};$('prev').onclick=()=>{page--;render();};$('next').onclick=()=>{page++;render();};
 $('export').onclick=async()=>{const button=$('export');button.disabled=true;$('status').textContent='Preparando Excel…';try{const url=new URL('https://app.calculadoradecomercio.com.ar/admin/estadisticas.xlsx');url.search=new URLSearchParams({action:'report',from:report.from,to:report.to,search:report.search||'',type:report.type||''}).toString();const response=await fetch(url,{headers:{Authorization:`Bearer ${token}`}});if(!response.ok){const error=await response.json().catch(()=>({}));throw new Error(error.detail||'No se pudo exportar.');}const blob=await response.blob();const object=URL.createObjectURL(blob);const a=document.createElement('a');a.href=object;a.download=`estadisticas_${report.from}_${report.to}.xlsx`;a.click();setTimeout(()=>URL.revokeObjectURL(object),1000);$('status').textContent='Excel descargado.';}catch(error){$('status').textContent=error.message;}finally{button.disabled=false;}};load();})();
 </script></body></html>
