@@ -327,7 +327,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
       <div class="employee-hidden-compat" aria-hidden="true">
         <input id="employeePayrollScheme" value="cct"><div id="employeeManualSalaryField"><input id="employeeManualSalary" value=""></div><div id="employeePositionField"><input id="employeePosition" value=""></div>
         <div id="employeeCustomAgreementField"><select id="employeeCustomAgreement"><option value=""></option></select></div><div id="employeeCustomCategoryField"><select id="employeeCustomCategory"><option value=""></option></select></div><select><option id="employeeCustomAgreementOption"></option></select>
-        <select id="employeeRama"><option value="GENERAL">GENERAL</option></select><select id="employeeAgrup"><option value="MAESTRANZA A">MAESTRANZA A</option></select>
+
         <input id="employeeHealthMember"><input id="employeeHealthOnNonRem" type="checkbox"><input id="employeeUnionCode"><input id="employeeUnionMember"><input id="employeeUnionPct" value="0"><input id="employeeUnionFixed" value="0"><input id="employeeAlias">
         <input id="employeeArcaSpouse" type="checkbox"><input id="employeeArcaCct" type="checkbox" checked><input id="employeeArcaEmployerType"><select id="employeeArcaOperation"><option value="0">0</option><option value="1">1</option></select><input id="employeeArcaChildren" value="0"><input id="employeeArcaHealthAdherents" value="0"><input id="employeeArcaCapDays" value="0"><input id="employeeArcaReviewed" type="checkbox">
       </div>
@@ -353,6 +353,8 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
           <div><label for="employeeStart">Fecha de ingreso</label><input id="employeeStart" type="date"></div>
           <div><label for="employeeEnd">Fecha de egreso</label><input id="employeeEnd" type="date"></div>
           <div><label for="employeeStatusSelect">Estado laboral</label><select id="employeeStatusSelect"><option value="active">Activo</option><option value="paused">Pausado</option><option value="terminated">Desvinculado</option></select></div>
+          <div class="employee-cct-field"><label for="employeeRama">Rama / convenio *</label><select id="employeeRama"><option value="GENERAL">GENERAL</option></select></div>
+          <div class="employee-cct-field"><label for="employeeAgrup">Agrupamiento *</label><select id="employeeAgrup"><option value="GENERAL">GENERAL</option></select></div>
           <div class="employee-cct-field"><label for="employeeCategory">Categoría *</label><select id="employeeCategory"><option value="">Seleccionar agrupamiento</option></select></div>
           <div class="employee-cct-field"><label for="employeeAgreement">Convenio aplicable</label><input id="employeeAgreement" maxlength="120" value="CCT 130/75" readonly></div>
           <div><label for="employeeWorkday">Jornada</label><select id="employeeWorkday"><option value="">Seleccionar</option><option value="Tiempo completo">Tiempo completo</option><option value="Tiempo parcial">Tiempo parcial</option><option value="Por horas">Por horas</option></select></div>
