@@ -57,27 +57,23 @@ th:nth-child(1){width:20%}th:nth-child(2){width:7%}th:nth-child(3){width:11%}th:
     <button type="button" id="portfolio-clear">Limpiar filtros</button>
   </form>
   <p class="portfolio-result-count muted" id="portfolio-count" aria-live="polite"></p>
-  <p class="portfolio-privacy-note">Datos privados: solo accesibles a la administración. Potencial mensual simulado para cartera completa del titular, considerando empresas con plan habilitado o prueba vigente y tarifas de abajo. No equivale a cobros.</p>
+  <p class="portfolio-privacy-note">Datos privados: solo accesibles a la administración. Potencial mensual simulado para cartera completa del titular, considerando empresas con plan habilitado o prueba vigente y abonos de lanzamiento. No equivale a cobros.</p>
   <div id="portfolio-list" class="portfolio-list"></div>
   <nav class="portfolio-pagination" aria-label="Páginas de cartera"><button type="button" id="portfolio-prev">Anterior</button><span id="portfolio-page"></span><button type="button" id="portfolio-next">Siguiente</button></nav>
 </section>
 
     <section class="pro-box pro-projection" aria-labelledby="pro-projection-title">
       <div class="topline"><h3 id="pro-projection-title">Simulador comercial mensual</h3><span class="pro-badge">Proyección, no cobranza</span></div>
-      <p class="muted">Calculá ingresos hipotéticos en pesos argentinos, con tarifas progresivas por legajos activos de cada cuenta titular (sumando todas sus empresas). No modifica planes, precios contratados ni genera cobros.</p>
+      <p class="muted">Proyectá ingresos hipotéticos según el plan más económico que cubra la cartera de cada cuenta titular y sus legajos activos. Sin modificar planes ni generar cobros.</p>
+      <div class="pro-grid"><div class="pro-box"><strong>Pyme · $12.750/mes</strong><p>1 empresa · 15 legajos · Extra $800</p></div><div class="pro-box"><strong>Estudio Inicial · $29.900/mes</strong><p>5 empresas · 50 legajos · Extra $600</p></div><div class="pro-box"><strong>Estudio Pro · $59.900/mes</strong><p>30 empresas · 150 legajos · Extra $400</p></div></div>
       <form id="professional-pricing" class="pro-pricing">
-        <label>1 a 30 legajos<div class="pro-input"><span>$</span><input id="pro-rate-1" type="number" min="0" max="10000000" step="1" value="850" required></div></label>
-        <label>31 a 100 legajos<div class="pro-input"><span>$</span><input id="pro-rate-2" type="number" min="0" max="10000000" step="1" value="500" required></div></label>
-        <label>101 a 300 legajos<div class="pro-input"><span>$</span><input id="pro-rate-3" type="number" min="0" max="10000000" step="1" value="300" required></div></label>
-        <label>301 en adelante<div class="pro-input"><span>$</span><input id="pro-rate-4" type="number" min="0" max="10000000" step="1" value="180" required></div></label>
-        <label>Mínimo por cuenta<div class="pro-input"><span>$</span><input id="pro-minimum" type="number" min="0" max="10000000" step="1" value="8500" required></div></label>
         <label>Conversión de pruebas<div class="pro-input"><input id="pro-conversion" type="number" min="0" max="100" step="1" value="50" required><span>%</span></div></label>
         <button type="button" id="pro-reset">Restablecer valores</button>
       </form>
       <p id="pro-pricing-error" class="status" role="status" aria-live="polite" hidden></p>
       <div id="professional-revenue" class="pro-kpis pro-revenue" aria-live="polite"></div>
       <p class="muted pro-caption" id="pro-projection-caption"></p>
-      <p class="muted pro-caption">Más de 600 legajos: solo para simular se mantiene el último tramo; el precio sería a convenir. No incluye IVA, retenciones, costos ni descuentos. Las cuentas sin legajos también tienen el mínimo si pasan a un plan habilitado.</p>
+      <p class="muted pro-caption">Abonos mínimos por cuenta titular. Legajos adicionales sobre el cupo incluido: Pyme hasta 30, Inicial hasta 150 y Pro hasta 600. Más de 30 empresas o 600 legajos: precio a convenir y fuera de la proyección. Importes brutos, sin comisiones ni descuentos; no equivalen a cobros.</p>
     </section>
     <details class="portfolio-general-summary"><summary>Ver indicadores por estado y perfil</summary>
     <div class="pro-grid">
@@ -360,38 +356,44 @@ function renderNewsletter(){
 function render(){renderProfiles();renderNewsletter();const t=report.totals;const cards=[['Cuentas registradas',t.users],['Usuarios con actividad',t.active_users],['Cálculos mensuales',t.monthly_count],['Cálculos finales',t.final_count],['Cálculos La Estrella',t.estrella_count||0]];$('kpis').innerHTML=cards.map(([label,n])=>`<div class="kpi">${label}<strong>${n.toLocaleString('es-AR')}</strong></div>`).join('');$('coverage').textContent=report.tracking_started_at?`Primer cálculo registrado: ${date(report.tracking_started_at)} (hora de Argentina). No incluye actividad anterior al seguimiento.`:'Todavía no hay cálculos registrados. El seguimiento comienza con esta actualización.';
 const pages=Math.max(1,Math.ceil(report.users.length/50));page=Math.min(page,pages);$('count').textContent=`${report.users.length} cuentas · ${report.from} a ${report.to}`;$('rows').innerHTML=report.users.slice((page-1)*50,page*50).map(u=>`<tr><td><strong>${esc(u.name)}</strong><br>${esc(u.email)}<br><small>${esc(u.status_label||({active:'Activa',blocked:'Bloqueada',pending:'Pendiente',inactive:'Inactiva'}[u.status]||u.status))}</small></td><td>${esc(labels[u.account_type]||u.account_type)}</td><td>${esc(u.organization_name)||'—'}</td><td>${date(u.created_at)}</td><td class="num">${u.monthly_count}</td><td class="num">${u.final_count}</td><td class="num">${u.estrella_count||0}</td><td>${date(u.last_estrella_activity)}</td><td>${date(u.last_activity)}</td><td>${Number(u.newsletter_opt_in)?'Aceptadas':'No aceptadas'}</td></tr>`).join('')||'<tr><td colspan="10">No hay usuarios para estos filtros.</td></tr>';$('page').textContent=`Página ${page} de ${pages}`;$('prev').disabled=page<=1;$('next').disabled=page>=pages;}
 const professionalApi='https://calculadoradecomercio.com.ar/api/professional-stats.php';
-const proDefaults=[850,500,300,180,8500,50];
-const proInputs=['pro-rate-1','pro-rate-2','pro-rate-3','pro-rate-4','pro-minimum','pro-conversion'];
+const proDefaults=[50];
+const proInputs=['pro-conversion'];
 const proCurrency=new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS',maximumFractionDigits:0});
 const proCount=new Intl.NumberFormat('es-AR',{maximumFractionDigits:0});
 let professionalReport=null,professionalController=null,professionalSequence=0;
 const proNum=value=>Math.max(0,Number(value)||0);
 const proFmt=value=>proCount.format(proNum(value));
 const proMoney=value=>proCurrency.format(proNum(value));
-function professionalTierCost(legs,rates,minimum){
-  let count=Math.max(0,Math.floor(Number(legs)||0)),sum=0;
-  [30,70,200,Infinity].forEach((limit,index)=>{
-    const units=Math.min(count,limit);sum+=units*rates[index];count-=units;
-  });
-  return Math.max(sum,minimum);
+const professionalPlans=[
+ {name:'Pyme',firms:1,legs:15,cap:30,base:12750,extra:800},
+ {name:'Estudio Inicial',firms:5,legs:50,cap:150,base:29900,extra:600},
+ {name:'Estudio Pro',firms:30,legs:150,cap:600,base:59900,extra:400}
+];
+function professionalQuote(firms,legs){
+ firms=Math.max(0,Math.floor(proNum(firms)));legs=Math.max(0,Math.floor(proNum(legs)));
+ if(!firms)return {name:'Sin empresa',amount:0};
+ const choices=professionalPlans.filter(p=>firms<=p.firms&&legs<=p.cap).map(p=>({name:p.name,amount:p.base+Math.max(0,legs-p.legs)*p.extra}));
+ return choices.sort((a,b)=>a.amount-b.amount)[0]||{name:'A convenir',amount:null};
 }
-function professionalForecast(histogram,rates,minimum,conversion){
-  let base=0,all=0;
-  for(const group of histogram){
-    const active=group.has_active_plan===true,trial=group.has_current_trial===true;
-    const accounts=proNum(group.accounts),activeLegs=active?proNum(group.active_legs):0,trialLegs=trial?proNum(group.trial_legs):0;
-    const enabled=active?professionalTierCost(activeLegs,rates,minimum):0;
-    const converted=(active||trial)?professionalTierCost(activeLegs+trialLegs,rates,minimum):0;
-    base+=accounts*enabled;all+=accounts*converted;
-  }
-  const extra=Math.max(0,all-base),expected=extra*conversion/100;
-  return {base,extra,expected,total:base+expected,all};
+function professionalAccountQuote(row,includeTrial){
+ if(row.status!=='active')return {name:'Cuenta inactiva',amount:0};
+ const cs=(row.companies||[]).filter(c=>c.state==='active'||(includeTrial&&c.state==='trial'));
+ return professionalQuote(cs.length,cs.reduce((n,c)=>n+proNum(c.active_employees),0));
+}
+function professionalForecast(owners,conversion){
+ let base=0,all=0,custom=0;
+ for(const row of owners){
+   const enabled=professionalAccountQuote(row,false),converted=professionalAccountQuote(row,true);
+   if(enabled.amount===null||converted.amount===null){custom++;continue;}
+   base+=enabled.amount;all+=converted.amount;
+ }
+ const extra=Math.max(0,all-base),expected=extra*conversion/100;
+ return {base,extra,expected,total:base+expected,all,custom};
 }
 function professionalPricing(){
-  const numbers=proInputs.map(id=>$(id).value.trim()===''?NaN:Number($(id).value));
-  if(numbers.some((n,i)=>!Number.isFinite(n)||!Number.isInteger(n)||n<0||n>(i===5?100:10000000)))throw new Error('Completá importes enteros positivos o cero; la conversión debe estar entre 0% y 100%.');
-  if(numbers[1]>numbers[0]||numbers[2]>numbers[1]||numbers[3]>numbers[2])throw new Error('Las tarifas de tramos sucesivos no deben aumentar.');
-  return {rates:numbers.slice(0,4),minimum:numbers[4],conversion:numbers[5]};
+ const raw=$('pro-conversion').value.trim(),conversion=Number(raw);
+ if(raw===''||!Number.isFinite(conversion)||conversion<0||conversion>100)throw new Error('La conversión debe estar entre 0% y 100%.');
+ return {conversion};
 }
 function proCards(id,cards){
   $(id).innerHTML=cards.map(([label,value,detail])=>'<div class="pro-kpi">'+esc(label)+'<strong>'+esc(value)+'</strong>'+(detail?'<small>'+esc(detail)+'</small>':'')+'</div>').join('');
@@ -423,7 +425,7 @@ function portfolioTotals(companies){
 function portfolioPotential(row,pricing){
  if(row.kind!=='owner'||!pricing)return null;
  if(!row.has_active_plan&&!row.has_current_trial)return 0;
- return professionalTierCost(proNum(row.active_plan_legs)+proNum(row.trial_legs),pricing.rates,pricing.minimum);
+ return professionalAccountQuote(row,true).amount;
 }
 function portfolioRows(report,filters,pricing){
  const pp=report.portfolio||{},rows=[];
@@ -464,7 +466,7 @@ function portfolioCompanyHtml(c){
  const collaborators=(c.collaborators||[]).map(member=>'<li>'+esc(member.name||member.email)+(member.name&&member.email?' · '+esc(member.email):'')+' — '+esc(portfolioRoleLabels[member.role]||'Invitado')+'</li>').join('');
  const ambiguous=(c.owner_candidates||[]).map(member=>'<li>'+esc(member.name)+' · '+esc(member.email)+'</li>').join('');
  return '<article class="portfolio-firm"><div class="portfolio-firm-head"><strong>'+esc(c.legal_name||'Razón social sin registrar')+'<span class="portfolio-small">CUIT '+esc(c.cuit||'No informado')+'</span></strong><span class="portfolio-tag '+esc(c.state)+'">'+esc(portfolioStateLabels[c.state]||c.state)+'</span></div>'+
- '<div class="portfolio-meta"><div><span>Alta de empresa</span>'+esc(portfolioDate(c.created_at))+'</div><div><span>Vencimiento registrado</span>'+esc(end?portfolioDate(end):'Sin fecha')+'</div><div><span>Registrada por</span>'+by+'</div><div><span>Plan</span>'+esc(({starter:'Inicial',professional:'Profesional',studio:'Estudio'})[c.plan]||c.plan||'Sin plan')+'</div></div>'+
+ '<div class="portfolio-meta"><div><span>Alta de empresa</span>'+esc(portfolioDate(c.created_at))+'</div><div><span>Vencimiento registrado</span>'+esc(end?portfolioDate(end):'Sin fecha')+'</div><div><span>Registrada por</span>'+by+'</div><div><span>Plan</span>'+esc(({starter:'Pyme',professional:'Estudio Inicial',studio:'Estudio Pro'})[c.plan]||c.plan||'Sin plan')+'</div></div>'+
  '<div class="portfolio-firm-metrics"><div><small>Legajos activos / totales</small><strong>'+proFmt(c.active_employees)+' / '+proFmt(c.total_employees)+'</strong></div><div><small>Liquidaciones guardadas / cerradas</small><strong>'+proFmt(c.payrolls)+' / '+proFmt(c.closed_payrolls)+'</strong></div></div>'+
  (ambiguous?'<div class="portfolio-invited"><strong>Titulares encontrados (sin asignación única)</strong><ul>'+ambiguous+'</ul></div>':'')+
  '<div class="portfolio-invited"><strong>Colaboradores invitados ('+proFmt((c.collaborators||[]).length)+')</strong>'+(collaborators?'<ul>'+collaborators+'</ul>':'<p class="muted">Sin invitados.</p>')+'</div></article>';
@@ -478,8 +480,8 @@ function portfolioRowHtml(row){
  const type=portfolioProfileLabels[row.profile]||'Otro',kind=portfolioKindLabels[row.kind]||row.kind;
  const title=row.kind==='unassigned'?'Sin titular único':row.name||'Sin nombre';
  const full=row.totals,own=row.kind==='owner',unknown=row.kind==='unassigned';
- const potential=own?(row.potential===null?'No disponible':proMoney(row.potential)):'No aplica';
- const note=own&&row.status!=='active'?'Cuenta inactiva excluida':own?'Incluye conversión del 100%':'';
+ const potential=own?(row.potential===null?'A convenir':proMoney(row.potential)):'No aplica';
+ const note=own&&row.status!=='active'?'Cuenta inactiva excluida':own?professionalAccountQuote(row,true).name:'';
  let details='';
  if(row.shown.length){
    details='<h4>Empresas de la cartera ('+proFmt(row.matched)+' de '+proFmt(full.companies)+')</h4><div class="portfolio-firms">'+row.shown.map(portfolioCompanyHtml).join('')+'</div>';
@@ -531,9 +533,9 @@ function renderProfessionalProjection(){
   if(!professionalReport)return;
   renderProfessionalPortfolio();
   try{
-    const {rates,minimum,conversion}=professionalPricing();
+    const {conversion}=professionalPricing();
     const projection=professionalReport.projection;
-    const values=professionalForecast(projection.portfolio_histogram,rates,minimum,conversion);
+    const values=professionalForecast(professionalReport.portfolio?.owners||[],conversion);
     $('pro-pricing-error').hidden=true;
     proCards('professional-revenue',[
       ['Pagos comprobados','No disponible','Sin integración de cobranza confirmada'],
@@ -541,7 +543,7 @@ function renderProfessionalProjection(){
       ['Altas desde prueba ('+conversion+'%)',proMoney(values.expected),'Ingreso adicional esperado'],
       ['Total mensual simulado',proMoney(values.total),'Con el porcentaje elegido'],
     ]);
-    $('pro-projection-caption').textContent='Si convirtiera el 100% de las pruebas vigentes ('+proFmt(projection.current_trial_accounts)+' cuentas titulares), el adicional estimado sería '+proMoney(values.extra)+' y el total '+proMoney(values.all)+'. La conversión aplica sobre el incremento por nueva cartera, sin duplicar el mínimo en una cuenta que ya tiene empresas habilitadas.';
+    $('pro-projection-caption').textContent='Si convirtiera el 100% de las pruebas vigentes ('+proFmt(projection.current_trial_accounts)+' cuentas titulares), el adicional estimado sería '+proMoney(values.extra)+' y el total '+proMoney(values.all)+'. La conversión aplica sobre el incremento por nueva cartera, sin duplicar el mínimo de cada cuenta. Cuentas a convenir excluidas: '+proFmt(values.custom)+'.';
   }catch(error){
     $('professional-revenue').replaceChildren();
     $('pro-projection-caption').textContent='';
