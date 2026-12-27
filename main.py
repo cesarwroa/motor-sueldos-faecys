@@ -1292,6 +1292,21 @@ def company_portal():
     return HTMLResponse("<h1>Portal de empresas no encontrado</h1>", status_code=404, headers=NOINDEX_HEADERS)
 
 
+@app.get("/receipt-export/v1/{asset_name}", include_in_schema=False)
+def receipt_export_asset(asset_name: str):
+    allowed = {"receipt-export.js", "html2canvas.min.js", "jspdf.umd.min.js", "jszip.min.js"}
+    if asset_name not in allowed:
+        raise HTTPException(status_code=404, detail="Archivo no encontrado.")
+    asset = BASE_DIR / "public" / "receipt-export" / asset_name
+    if not asset.is_file():
+        raise HTTPException(status_code=404, detail="Archivo no encontrado.")
+    return FileResponse(asset, media_type="application/javascript", headers={
+        **NOINDEX_HEADERS,
+        "Cache-Control": "public, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff",
+    })
+
+
 @app.get("/plantilla-importacion-empleados.xlsx", include_in_schema=False)
 def employee_import_template():
     if EMPLOYEE_IMPORT_TEMPLATE_FILE.exists():
