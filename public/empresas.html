@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <title>JUBILO | Gestión de sueldos</title>
+  <title>Calculadora de Comercio | Gestión profesional</title>
   <style>
     :root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dbe3ef;--blue:#2563eb;--green:#047857;--red:#b91c1c}
     *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,"Segoe UI",sans-serif}
@@ -97,14 +97,44 @@
     @media(max-width:900px){.sicoss-row{grid-template-columns:1fr 1fr}.sicoss-row>*:nth-child(3){grid-column:1/-1}.sicoss-third{grid-column:auto}.sicoss-wide{grid-column:1/-1}}
     @media(max-width:620px){.sicoss-row{grid-template-columns:1fr}.sicoss-row>*:nth-child(3),.sicoss-wide{grid-column:auto}.sicoss-checks{gap:10px}}
 
-  </style>
+/* Panel profesional 2026-12: navegación habitual, no altera el motor */
+:root{--ink:#17263b;--bg:#eef3f8;--line:#dbe4ed;--blue:#1758a6;--muted:#61748b;--desk-blue:#1758a6;--desk-blue-dark:#12477f}
+body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;line-height:1.45}
+.wrap{padding:0 0 32px}.top{height:64px;position:sticky;top:0;z-index:30;margin:0;padding:8px 24px;background:#15385f;box-shadow:0 2px 10px #102a4422;border-radius:0}.jubilo-mark{width:43px;height:43px;border-radius:10px;color:#1758a6;font-size:18px;letter-spacing:-1px}.jubilo-wordmark{font-size:18px;letter-spacing:.01em}.jubilo-tagline{font-size:10px;color:#c8dbef;letter-spacing:.07em}
+#authView{max-width:1000px;margin:36px auto;padding:0 20px}
+#dashboardView{margin:0;border:0;box-shadow:none;background:#eef3f8;min-height:calc(100vh - 64px);padding:16px 24px 32px 248px;width:100%}
+#dashboardView>.summary.card{margin:0 0 10px!important;background:white;border:1px solid #dbe4ed;border-radius:10px;min-height:48px;padding:10px 16px}
+.workspace-sticky{position:sticky;top:64px;z-index:15;margin:0 0 16px;padding-top:0;background:#eef3f8;box-shadow:none}
+#dashboardView .company-switcher-card{padding:13px 16px!important;border:1px solid #dbe4ed;border-radius:10px;box-shadow:0 3px 10px #263b520a;margin-bottom:0}
+.company-switcher-head{margin:0 0 8px}.company-switcher-head .muted{display:none}.company-switcher-head h2{font-size:14px!important}.work-context-row{display:grid;grid-template-columns:minmax(180px,1.4fr) minmax(150px,1fr) auto;gap:13px;align-items:end}.work-context-row label{font-size:10px!important;letter-spacing:.06em;color:#60718b!important;font-weight:800}.work-context-row select{display:block!important;position:static!important;clip:auto!important;clip-path:none!important;overflow:visible!important;opacity:1!important;width:100%!important;height:auto!important;min-height:37px!important}.work-current{padding:4px 0;align-self:end}#companyTabs{display:none!important}#companyDetail{display:none!important}
+#dashboardView .workspace-nav{display:flex;flex-direction:column;align-items:stretch;position:fixed;left:0;top:64px;bottom:0;width:224px;overflow-y:auto;z-index:20;background:#fff;border:0;border-right:1px solid #dbe4ed;border-radius:0;padding:18px 12px;box-shadow:none;gap:4px}
+.work-nav-label{font-size:10px;font-weight:800;letter-spacing:.09em;color:#71849c;margin:13px 10px 4px}
+#dashboardView .workspace-nav button{width:100%;display:flex;justify-content:flex-start;align-items:center;gap:10px;text-align:left;white-space:normal;font-size:13px;padding:10px 12px;min-height:40px;border:0;background:transparent;color:#314e6c;box-shadow:none;border-radius:7px;line-height:1.25}
+#dashboardView .workspace-nav button span{display:inline-grid;place-items:center;width:18px;font-size:15px;color:#53769e}
+#dashboardView .workspace-nav button.active{background:#dbeafe;color:#0d4b8d;border:0;box-shadow:inset 3px 0 #2075c7;font-weight:750}
+#dashboardView .workspace-nav button:hover{background:#edf4fb}#dashboardView .workspace-nav button.hidden{display:none!important}
+#dashboardView>.card[data-workspace-module],#dashboardView>details[data-workspace-module]{margin:0 0 16px!important;padding:18px!important;border:1px solid #dbe4ed;border-radius:10px;box-shadow:0 3px 12px #21395209;background:#fff}
+#dashboardView h2{font-size:19px;line-height:1.25;margin-bottom:5px;color:#16385a}#dashboardView h3{font-size:14px;color:#233f5b}#dashboardView .muted,#dashboardView .section-note{font-size:12px;color:#62758a}
+#dashboardView label{font-size:12px;margin:9px 0 4px}#dashboardView input,#dashboardView select,#dashboardView textarea{min-height:34px;border-radius:5px;border-color:#cbd8e5;padding:6px 9px;font-size:13px;box-shadow:none}
+#dashboardView button,#dashboardView .button{border-radius:6px;background:#1758a6;border-color:#1758a6;min-height:34px;font-size:12px;padding:7px 12px}
+#dashboardView button.secondary,#dashboardView .button.secondary{background:#fff;border:1px solid #b9ccdf;color:#22598b}
+#dashboardView .pill{font-size:11px;border-radius:99px;padding:5px 10px;background:#e6eef8;color:#265886}
+#dashboardView .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}#dashboardView details{border-radius:7px;border-color:#dbe4ed;margin-top:10px}#dashboardView summary{padding:10px 12px;background:#f1f5f9;font-size:13px}
+#dashboardView .table-wrap{margin-top:12px;border:1px solid #dbe4ed;border-radius:7px;overflow:auto}#dashboardView table{min-width:690px}#dashboardView th,#dashboardView td{padding:9px 10px;font-size:12px;border-color:#e2e9f0}#dashboardView th{background:#eaf1f8;color:#3b5877;font-size:11px;text-transform:uppercase;letter-spacing:.025em}#dashboardView tr:nth-child(even) td{background:#f8fafd}
+.work-page-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.work-eyebrow{font-size:10px;font-weight:800;letter-spacing:.13em;margin:0 0 4px;color:#4576aa}.work-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 22px}.work-kpis>div{border:1px solid #d9e5f0;background:#f9fbfd;border-radius:8px;padding:13px 14px}.work-kpis span{font-size:12px;color:#60758c;display:block}.work-kpis strong{font-size:26px;color:#174f8c;display:block;margin-top:5px;font-weight:700}.work-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:10px}
+#dashboardView .work-steps button{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;gap:2px;background:#f7fafc;color:#214a74;border:1px solid #dbe4ed;padding:12px;min-height:90px}#dashboardView .work-steps button:hover{background:#e9f2fb;border-color:#9dbdde}.work-steps b{font-size:11px;color:#3b80bc}.work-steps span{font-weight:750}.work-steps small{font-size:11px;color:#61748b}
+@media(max-width:1000px){#dashboardView{padding-left:208px;padding-right:12px}#dashboardView .workspace-nav{width:194px}.work-steps{grid-template-columns:repeat(3,1fr)}.work-kpis{grid-template-columns:repeat(2,1fr)}#dashboardView .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.top{height:auto;position:static;padding:10px 14px}.jubilo-wordmark{font-size:15px}#dashboardView{padding:12px;min-height:0}.workspace-sticky{position:static}#dashboardView .workspace-nav{position:static;width:100%;height:auto;flex-direction:row;overflow:auto;border:1px solid #dbe4ed;border-radius:8px;margin-top:10px;padding:5px;gap:3px}#dashboardView .workspace-nav .work-nav-label{display:none}#dashboardView .workspace-nav button{width:auto;white-space:nowrap;min-height:34px;padding:8px 10px}.work-context-row{grid-template-columns:1fr}.work-steps{grid-template-columns:repeat(2,1fr)}#dashboardView .grid{grid-template-columns:1fr}.work-page-title{align-items:flex-start;flex-wrap:wrap}}
+
+  .phase2-hidden{display:none!important}
+</style>
 </head>
 <body>
 <main class="wrap">
   <header class="top">
     <div class="jubilo-brand">
-      <span class="jubilo-mark" aria-hidden="true">J</span>
-      <div><div class="jubilo-wordmark">JUBILO</div><p class="jubilo-tagline">Gestión simple y precisa de sueldos</p></div>
+      <span class="jubilo-mark" aria-hidden="true">CC</span>
+      <div><div class="jubilo-wordmark">Calculadora de Comercio</div><p class="jubilo-tagline">GESTIÓN PROFESIONAL · SUELDOS Y NÓMINAS</p></div>
     </div>
     <a class="button secondary" href="/">Volver a la calculadora</a>
   </header>
@@ -154,24 +184,25 @@
           <div><h2>Empresas</h2><p class="muted">Cambiá de empresa o registrá una nueva sin cerrar sesión.</p></div>
           <div class="workspace-context"><button id="newCompanyBtn" class="secondary" type="button">+ Nueva empresa</button><span id="planPill" class="pill"></span><span id="companyStatusPill" class="pill"></span></div>
         </div>
-        <select id="companySelect" class="company-select-fallback" aria-label="Empresa activa"></select>
+        <div class="work-context-row"><div><label for="companySelect">EMPRESA ACTIVA</label><select id="companySelect" class="company-select-fallback" aria-label="Empresa activa"></select></div><div><label for="workspacePeriod">PERÍODO ACTIVO</label><select id="workspacePeriod"><option value="">Seleccionar período</option></select></div><div class="work-current"><span id="workCurrentStatus" class="pill">Sin período</span></div></div>
         <div id="companyTabs" class="company-tabs" role="tablist" aria-label="Empresas disponibles"></div>
         <div id="companyDetail" class="notice"></div>
       </article>
       <nav id="workspaceNav" class="workspace-nav" aria-label="Módulos de gestión">
-        <button type="button" data-workspace-target="overview">Resumen</button>
-        <button type="button" data-workspace-target="company">Empresa</button>
-        <button type="button" data-workspace-target="employees">Empleados</button>
-        <button type="button" data-workspace-target="concepts">Conceptos</button>
-        <button type="button" data-workspace-target="payroll">Liquidaciones</button>
-        <button type="button" data-workspace-target="arca">Libro Digital ARCA</button>
+        <div class="work-nav-label">ESPACIO DE TRABAJO</div><button type="button" data-workspace-target="overview"><span aria-hidden="true">⌂</span> Inicio</button>
+        <button type="button" data-workspace-target="company"><span aria-hidden="true">▣</span> Empresas</button>
+        <button type="button" data-workspace-target="employees"><span aria-hidden="true">▤</span> Nómina / legajos</button>
+        <div class="work-nav-label">LIQUIDACIÓN</div><button type="button" data-workspace-target="concepts"><span aria-hidden="true">≡</span> Conceptos</button><button type="button" data-workspace-target="salary"><span aria-hidden="true">↗</span> Acuerdos y básicos</button><button type="button" data-workspace-target="periods"><span aria-hidden="true">▦</span> Períodos</button><button type="button" data-workspace-target="novelties"><span aria-hidden="true">＋</span> Novedades</button>
+        <button type="button" data-workspace-target="payroll"><span aria-hidden="true">✓</span> Liquidaciones y recibos</button>
+        <div class="work-nav-label">ADMINISTRACIÓN</div><button type="button" data-workspace-target="billing"><span aria-hidden="true">$</span> Mi plan y facturación</button><button id="commercialNav" class="hidden" type="button" data-workspace-target="commercial"><span aria-hidden="true">▥</span> Gestión comercial</button>
         <button id="incomeTaxNavBtn" class="hidden" type="button" data-workspace-target="income-tax" data-feature-disabled="income-tax">Ganancias 4ta.</button>
         <button id="pilotNavBtn" class="hidden" type="button" data-workspace-target="pilot">Piloto avanzado</button>
         <button type="button" data-workspace-target="security">Seguridad</button>
       </nav>
     </div>
 
-    <article id="payrollManualCard" class="card" data-workspace-module="overview">
+    <article id="professionalHome" class="card" data-workspace-module="overview"><div class="work-page-title"><div><p class="work-eyebrow">PANEL PROFESIONAL</p><h2>Resumen de liquidación</h2><p class="muted">Organizá el trabajo mensual por empresa y período.</p></div><button type="button" data-workspace-target="periods">Crear período</button></div><div class="work-kpis"><div><span>Empresas vinculadas</span><strong id="homeFirmCount">0</strong></div><div><span>Legajos activos</span><strong id="homeEmployeeCount">0</strong></div><div><span>Novedades del período</span><strong id="homeNoveltyCount">0</strong></div><div><span>Liquidaciones guardadas</span><strong id="homePayrollCount">0</strong></div></div><h3>Flujo de trabajo</h3><div class="work-steps"><button type="button" data-workspace-target="company"><b>01</b><span>Empresa</span><small>Datos y parámetros</small></button><button type="button" data-workspace-target="employees"><b>02</b><span>Nómina</span><small>Legajos y categorías</small></button><button type="button" data-workspace-target="periods"><b>03</b><span>Períodos</span><small>Mensual, SAC y otros</small></button><button type="button" data-workspace-target="novelties"><b>04</b><span>Novedades</span><small>Individuales y masivas</small></button><button type="button" data-workspace-target="payroll"><b>05</b><span>Liquidar</span><small>Revisar, cerrar, recibos</small></button></div></article>
+    <article id="payrollManualCard" class="card phase2-hidden" data-workspace-module="overview">
       <div class="summary">
         <div>
           <span class="pill">Manual PDF</span>
@@ -185,7 +216,7 @@
       </div>
     </article>
 
-    <article id="subscriptionCard" class="card" data-workspace-module="overview">
+    <article id="subscriptionCard" class="card" data-workspace-module="billing">
       <div class="summary"><div><h2>Plan y consumo</h2><p id="subscriptionPeriodText" class="muted">Consultando vigencia y limites...</p></div><span id="subscriptionPlanPill" class="pill"></span></div>
       <div id="subscriptionUsage" class="usage-grid"></div>
       <details>
@@ -235,10 +266,10 @@
         <div><label for="companyArtContractFixed">Importe fijo contractual ART</label><input id="companyArtContractFixed" type="number" min="0" step="0.01" value="0"></div>
         <div><label for="companyHealthType">Tipo de cobertura habitual</label><select id="companyHealthType"><option value="osecac">OSECAC</option><option value="other_health">Otra obra social</option><option value="prepaid">Prepaga</option></select></div>
         <div><label for="companyHealthName">Nombre de la cobertura</label><input id="companyHealthName" maxlength="190" placeholder="Ej.: OSDE, Swiss Medical, OSECAC"></div>
-        <div><label for="companyHealthCode">Código obra social ARCA/LSD</label><input id="companyHealthCode" inputmode="numeric" maxlength="6" list="arcaHealthOptions" placeholder="6 dígitos"><span class="subtext">El listado muestra código y descripción con vigencia ARCA.</span></div>
+        <div><label for="companyHealthCode">Código de obra social</label><input id="companyHealthCode" inputmode="numeric" maxlength="6" list="arcaHealthOptions" placeholder="6 dígitos"><span class="subtext">El listado muestra código y descripción con vigencia ARCA.</span></div>
         <div class="wide hidden"><label class="check-line"><input id="companyHealthOnNonRem" type="checkbox"> Aplicar obra social sobre conceptos no remunerativos</label><span class="subtext">Se usa como valor inicial al crear empleados; cada ficha puede tener una excepción.</span></div>
         <div class="wide notice hidden"><strong>Dato obligatorio para Libro de Sueldos Digital:</strong> el tipo de empleador se informa en la posición 20 de cada registro 04. El sistema lo aplicará a toda la nómina y bloqueará el TXT si no fue confirmado.</div>
-        <div class="wide notice health-guidance hidden"><strong>Regla CCT de la empresa:</strong> la cobertura habitual puede ser cualquier obra social o prepaga y se informa con su código LSD. Es independiente del aporte patronal extraordinario OSECAC de <strong>$28.000 por empleado</strong>. No se descuenta un aporte fijo OSECAC al trabajador.</div>
+        <div class="wide notice health-guidance hidden"><strong>Regla CCT de la empresa:</strong> la cobertura habitual puede ser cualquier obra social o prepaga y se identifica con su código de obra social. Es independiente del aporte patronal extraordinario OSECAC de <strong>$28.000 por empleado</strong>. No se descuenta un aporte fijo OSECAC al trabajador.</div>
         <div class="wide hidden"><label class="check-line"><input id="companyRegionalUnionEnabled" type="checkbox"> Aplicar aporte sindical zonal obligatorio aunque el trabajador no esté afiliado</label></div>
         <div class="hidden"><label for="companyRegionalUnionName">Nombre del concepto</label><input id="companyRegionalUnionName" maxlength="190" value="Resolución 3/76 - Sindicato Zona Norte"></div>
         <div class="hidden"><label for="companyRegionalUnionPct">Porcentaje</label><input id="companyRegionalUnionPct" type="number" min="0" max="10" step="0.01" value="1"></div>
@@ -258,7 +289,7 @@
           <div id="companyLogoPreviewWrap" class="logo-preview-wrap hidden"><img id="companyLogoPreview" alt="Vista previa del logo"><button id="companyLogoRemoveBtn" class="danger small-button" type="button">Quitar logo</button></div>
         </div>
         <div class="wide">
-          <label for="companySignatureFile">Firma del empleador</label>
+          <label for="companySignerName">Nombre y apellido del firmante autorizado</label><input id="companySignerName" maxlength="120"><label for="companySignerRole">Cargo del firmante</label><input id="companySignerRole" maxlength="120" placeholder="Ej.: Jefe de Personal"><label for="companySignatureFile">Firma del empleador (subir imagen)</label>
           <input id="companySignatureFile" type="file" accept="image/jpeg,image/png,image/webp">
           <span class="subtext">Subí una imagen recortada de la firma en JPG, PNG o WEBP. Se ajustará sin deformarse.</span>
           <div id="companySignaturePreviewWrap" class="logo-preview-wrap signature-preview-wrap hidden"><img id="companySignaturePreview" alt="Vista previa de la firma del empleador"><button id="companySignatureRemoveBtn" class="danger small-button" type="button">Quitar firma</button></div>
@@ -288,6 +319,10 @@
           <p class="queue-note">La importación procesa lotes consecutivos de hasta 25 empleados para cuidar el rendimiento.</p>
         </div>
       </details>
+      <details><summary>Básico superior al convenio (opcional)</summary><div class="detail-body">
+      <p class="muted">Registrá el básico remunerativo real inicial y su mes de vigencia una sola vez. Si cobra por escala, no hace falta. Informá el equivalente a la jornada completa de la categoría.</p>
+      <div class="grid"><div><label for="baselineEmployee">Legajo existente</label><select id="baselineEmployee"></select></div><div><label for="baselinePeriod">Vigencia</label><input id="baselinePeriod" type="month"></div><div><label for="baselineAmount">Básico real ($)</label><input id="baselineAmount" type="number" min="0.01" step="0.01"></div></div>
+      <div class="actions"><button type="button" id="baselineSave">Guardar básico inicial</button></div><div id="baselineStatus" class="status"></div></div></details>
       <input id="employeeId" type="hidden">
       <div class="employee-hidden-compat" aria-hidden="true">
         <input id="employeePayrollScheme" value="cct"><div id="employeeManualSalaryField"><input id="employeeManualSalary" value=""></div><div id="employeePositionField"><input id="employeePosition" value=""></div>
@@ -342,7 +377,7 @@
         <div class="detail-body">
           <div id="sicossTabs" class="sicoss-tabs" role="tablist" aria-label="Datos SICOSS"><button class="active" type="button" role="tab" aria-selected="true" data-sicoss-target="data">Datos del empleado</button><button type="button" role="tab" aria-selected="false" data-sicoss-target="amounts">Importes</button></div>
           <div class="sicoss-panel" data-sicoss-panel="data">
-            <div class="sicoss-checks"><label class="check-line"><input id="employeeArcaAffectsAscii" type="checkbox" checked> Afecta archivo ASCII</label><label class="check-line"><input id="employeeArcaMainRecord" type="checkbox" checked> Es legajo principal</label></div>
+            <div class="sicoss-checks phase2-hidden"><label class="check-line"><input id="employeeArcaAffectsAscii" type="checkbox" checked> Afecta archivo ASCII</label><label class="check-line"><input id="employeeArcaMainRecord" type="checkbox" checked> Es legajo principal</label></div>
             <div class="sicoss-row"><div><label for="employeeArcaSituationDay1">Día de situación de revista 1</label><input id="employeeArcaSituationDay1" type="number" min="1" max="31" value="1"></div><div><label for="employeeArcaSituation1">Código de situación de revista 1</label><div class="sicoss-code-wrap"><input id="employeeArcaSituation1" inputmode="numeric" maxlength="2" list="sicossSituationOptions" value="01"><button class="sicoss-code-button" type="button" data-focus-catalog="employeeArcaSituation1" aria-label="Ver códigos">▾</button></div></div><div><label for="employeeArcaSituation1Description">Descripción</label><input id="employeeArcaSituation1Description" class="sicoss-description" readonly></div></div>
             <div class="sicoss-row"><div><label for="employeeArcaSituationDay2">Día de situación de revista 2</label><input id="employeeArcaSituationDay2" type="number" min="0" max="31" value="0"></div><div><label for="employeeArcaSituation2">Código de situación de revista 2</label><input id="employeeArcaSituation2" inputmode="numeric" maxlength="2" list="sicossSituationOptions"></div><div><label for="employeeArcaSituation2Description">Descripción</label><input id="employeeArcaSituation2Description" class="sicoss-description" readonly></div></div>
             <div class="sicoss-row"><div><label for="employeeArcaSituationDay3">Día de situación de revista 3</label><input id="employeeArcaSituationDay3" type="number" min="0" max="31" value="0"></div><div><label for="employeeArcaSituation3">Código de situación de revista 3</label><input id="employeeArcaSituation3" inputmode="numeric" maxlength="2" list="sicossSituationOptions"></div><div><label for="employeeArcaSituation3Description">Descripción</label><input id="employeeArcaSituation3Description" class="sicoss-description" readonly></div></div>
@@ -353,14 +388,14 @@
             <div class="sicoss-row"><div><label for="employeeContractCode">Código de modalidad de contratación</label><input id="employeeContractCode" inputmode="numeric" maxlength="3" list="arcaContractOptions" value="008"></div><div><label for="employeeContractDescription">Descripción</label><input id="employeeContractDescription" class="sicoss-description" readonly><input id="employeeContract" type="hidden"></div><div><label for="employeeArcaPromotionPct">Porcentaje de promoción</label><input id="employeeArcaPromotionPct" type="number" min="0" step="0.01" value="0"></div></div>
             <div class="sicoss-row"><div><label for="employeeArcaLocality">Código de lugar de trabajo</label><input id="employeeArcaLocality" inputmode="numeric" maxlength="2" list="sicossWorkplaceOptions" value="01"></div><div><label for="employeeArcaLocalityDescription">Descripción</label><input id="employeeArcaLocalityDescription" class="sicoss-description" readonly></div><div><label for="employeeArcaReductionPct">Porcentaje de reducción</label><input id="employeeArcaReductionPct" type="number" min="0" max="100" step="0.01" value="0"></div></div>
             <div class="sicoss-row"><div><label for="employeeArcaJurisdiction">Código de jurisdicción</label><input id="employeeArcaJurisdiction" inputmode="numeric" maxlength="2" list="sicossJurisdictionOptions" value="01"></div><div><label for="employeeArcaJurisdictionDescription">Descripción</label><input id="employeeArcaJurisdictionDescription" class="sicoss-description" readonly></div><div></div></div>
-            <div class="sicoss-row"><div class="sicoss-wide"><label for="employeeArcaObservations">Observaciones para libro de sueldos digital</label><input id="employeeArcaObservations" maxlength="250"></div><div></div></div>
+            <div class="sicoss-row phase2-hidden"><div class="sicoss-wide"><label for="employeeArcaObservations">Observaciones para libro de sueldos digital</label><input id="employeeArcaObservations" maxlength="250"></div><div></div></div>
             <label class="check-line"><input id="employeeArcaReduction" type="checkbox"> Corresponde reducción</label>
             <div class="sicoss-row"><div><label for="employeeArcaSinister">Código de siniestrado</label><input id="employeeArcaSinister" inputmode="numeric" maxlength="2" list="sicossSinisterOptions" value="00"></div><div><label for="employeeArcaSinisterDescription">Descripción</label><input id="employeeArcaSinisterDescription" class="sicoss-description" readonly></div><div></div></div>
             <div class="sicoss-row"><div><label for="employeeArcaLrtCapital">Capital de LRT</label><input id="employeeArcaLrtCapital" type="number" min="0" step="0.01" value="0"></div><div></div><div></div></div>
             <label class="check-line"><input id="employeeArcaScvo" type="checkbox" checked> Con cobertura de seguro colectivo de vida obligatorio</label>
           </div>
           <div class="sicoss-panel" data-sicoss-panel="amounts" hidden>
-            <p class="section-note">Importes y bases diferenciales informados para SICOSS y Libro de Sueldos Digital.</p>
+            <p class="section-note">Importes y bases diferenciales para el cálculo de aportes y contribuciones.</p>
             <div class="grid">
               <div><label for="employeeArcaSsAdditionalPct">Aporte adicional SS (%)</label><input id="employeeArcaSsAdditionalPct" type="number" min="0" step="0.01" value="0"></div>
               <div><label for="employeeArcaDifferentialPct">Contribución tarea diferencial (%)</label><input id="employeeArcaDifferentialPct" type="number" min="0" step="0.01" value="0"></div>
@@ -419,7 +454,7 @@
         <label class="check-line"><input id="customConceptIncSac" type="checkbox"> Integra base de SAC</label><label class="check-line"><input id="customConceptIncVacation" type="checkbox"> Integra vacaciones</label><label class="check-line"><input id="customConceptIncIndemnity" type="checkbox"> Integra indemnizaciones</label><label class="check-line"><input id="customConceptIncHabitual" type="checkbox"> Habitual</label><label class="check-line"><input id="customConceptIncVariable" type="checkbox"> Remuneración variable</label><label class="check-line"><input id="customConceptIncPresentism" type="checkbox"> Integra presentismo</label><label class="check-line hidden" data-feature-disabled="income-tax"><input id="customConceptIncGains" type="checkbox"> Afecta Ganancias</label>
       </div></div></details>
       <details><summary>4. Aportes y contribuciones adicionales</summary><div class="detail-body"><p class="section-note">Ingresá únicamente tasas especiales adicionales. Los aportes legales que ya corresponden a un remunerativo siguen siendo calculados por el motor.</p><div class="grid"><div><label for="customConceptRateHealth">Aporte obra social (%)</label><input id="customConceptRateHealth" type="number" min="0" max="100" step="0.0001" value="0"></div><div><label for="customConceptRateUnion">Aporte sindical (%)</label><input id="customConceptRateUnion" type="number" min="0" max="100" step="0.0001" value="0"></div><div><label for="customConceptRateEmployeeOther">Otro aporte trabajador (%)</label><input id="customConceptRateEmployeeOther" type="number" min="0" max="100" step="0.0001" value="0"></div><div><label for="customConceptRateArt">ART patronal adicional (%)</label><input id="customConceptRateArt" type="number" min="0" max="100" step="0.0001" value="0"></div><div><label for="customConceptRateEmployerOther">Otra contribución patronal (%)</label><input id="customConceptRateEmployerOther" type="number" min="0" max="100" step="0.0001" value="0"></div></div></div></details>
-      <details><summary>5. ARCA / Libro de Sueldos Digital</summary><div class="detail-body"><div class="grid"><div><label for="customConceptArcaCode">Código de concepto ARCA</label><input id="customConceptArcaCode" inputmode="numeric" maxlength="10" placeholder="Código homologado"></div><div><label class="check-line"><input id="customConceptAffectsLsd" type="checkbox"> Incluir en Libro de Sueldos Digital</label></div></div><p class="section-note">El código debe coincidir con la parametrización vigente del empleador. Se conserva en la trazabilidad de cada liquidación.</p></div></details>
+      <details class="phase2-hidden"><summary>5. ARCA / Libro de Sueldos Digital</summary><div class="detail-body"><div class="grid"><div><label for="customConceptArcaCode">Código de concepto ARCA</label><input id="customConceptArcaCode" inputmode="numeric" maxlength="10" placeholder="Código homologado"></div><div><label class="check-line"><input id="customConceptAffectsLsd" type="checkbox"> Incluir en Libro de Sueldos Digital</label></div></div><p class="section-note">El código debe coincidir con la parametrización vigente del empleador. Se conserva en la trazabilidad de cada liquidación.</p></div></details>
       <details open><summary>6. Probar concepto</summary><div class="detail-body"><div class="grid"><div><label for="customConceptTestBasic">Básico de prueba</label><input id="customConceptTestBasic" type="number" min="0" step="0.01" value="1000000"></div><div><label for="customConceptTestQuantity">Cantidad de prueba</label><input id="customConceptTestQuantity" type="number" min="0" step="0.01" value="1"></div><div><label for="customConceptTestAmount">Importe / porcentaje de prueba</label><input id="customConceptTestAmount" type="number" min="0" step="0.01"></div><div><label>Resultado estimado</label><div id="customConceptPreview" class="notice">Completá el método de cálculo.</div></div></div></div></details>
       <label class="check-line"><input id="customConceptActive" type="checkbox" checked> Concepto activo</label><label class="check-line"><input id="customConceptShowZero" type="checkbox"> Mostrar aun cuando dé cero</label>
       <div class="actions"><button id="customConceptSaveBtn" type="button">Guardar concepto</button><button id="customConceptCloneBtn" class="secondary hidden" type="button">Duplicar como nuevo</button><button id="customConceptCancelBtn" class="secondary hidden" type="button">Cancelar edición</button></div>
@@ -429,7 +464,18 @@
       <div id="customConceptsTableWrap" class="table-wrap hidden"><table><thead><tr><th>Variable</th><th>Concepto</th><th>Tipo</th><th>Fórmula de cálculo</th><th>Valor sugerido</th><th>Origen / estado</th><th></th></tr></thead><tbody id="customConceptsTbody"></tbody></table></div>
     </article>
 
-    <article id="periodsCard" class="card" data-workspace-module="payroll">
+    <article id="professionalSalaryCard" class="card" data-workspace-module="salary">
+    <div class="work-page-title"><div><p class="work-eyebrow">ACTUALIZACIÓN SALARIAL</p><h2>Acuerdos y básicos superiores</h2><p class="muted">Los acuerdos, escalas y tramos se actualizan de forma centralizada. No tenés que cargar porcentajes ni bases.</p></div></div>
+    <div class="notice"><strong>Personal a escala:</strong> se liquida automáticamente con la escala vigente. Si un trabajador tiene un básico superior, registralo una vez en Nómina y elegí cómo aplicar el acuerdo publicado. Las sumas no remunerativas se siguen liquidando según el convenio.</div>
+    <div class="grid">
+      <div class="wide"><label for="salaryAgreement">Acuerdo salarial publicado</label><select id="salaryAgreement"><option value="">Buscando acuerdos...</option></select><small id="salaryAgreementInfo" class="muted"></small></div>
+      <div class="wide"><label for="salaryMethod">¿Sobre qué básico querés aplicar el aumento?</label><select id="salaryMethod"><option value="scale">Básico del convenio (escala oficial)</option><option value="real">Básico superior del trabajador</option></select></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Legajo</th><th>Tramo</th><th>Básico anterior</th><th>Sobre escala</th><th>Sobre básico real</th><th>Nuevo básico elegido</th></tr></thead><tbody id="salaryReview"></tbody></table></div>
+    <div class="actions"><button id="salarySave" type="button" disabled>Aplicar acuerdo a los básicos superiores</button><button id="salaryRefresh" class="secondary" type="button">Actualizar acuerdos</button></div><div id="salaryStatus" class="status"></div>
+    <h3 style="margin-top:20px">Historial de básicos registrados</h3><div class="table-wrap"><table><thead><tr><th>Legajo</th><th>Desde</th><th>Referencia</th><th>Modalidad</th><th>Básico</th></tr></thead><tbody id="salaryHistory"></tbody></table></div>
+  </article>
+  <article id="periodsCard" class="card" data-workspace-module="periods">
       <div class="summary"><div><h2>Períodos de liquidación</h2><p class="muted">Creá el mes, tipo de liquidación y fecha de pago.</p></div><span class="pill">Paso 2</span></div>
       <input id="periodId" type="hidden">
       <div class="grid">
@@ -442,12 +488,12 @@
         <div class="wide"><label for="periodNotes">Observaciones</label><textarea id="periodNotes" maxlength="255"></textarea></div>
       </div>
       <details>
-        <summary>Configuración de exportación ARCA</summary>
+        <summary>Topes y parámetros de contribuciones</summary>
         <div class="detail-body">
-          <p class="section-note">El número debe ser el que espera Libro de Sueldos Digital. Los topes y la base mínima deben corresponder al período oficial de ANSES. Si aplicás detracción, el sistema la limita para que la Base 10 no quede por debajo del mínimo.</p>
+          <p class="section-note">Los topes y la base mínima deben corresponder al período oficial de ANSES. Si aplicás detracción, el sistema la limita para que la base de contribuciones no quede por debajo del mínimo.</p>
           <div class="grid">
-            <div><label for="periodArcaNumber">Número de liquidación ARCA</label><input id="periodArcaNumber" type="number" min="1" max="99999" step="1"></div>
-            <div><label for="periodArcaFrequency">Frecuencia</label><select id="periodArcaFrequency"><option value="M">M - Mensual</option><option value="Q">Q - Quincenal</option><option value="S">S - Semanal</option></select></div>
+            <div class="phase2-hidden"><label for="periodArcaNumber">Número de liquidación ARCA</label><input id="periodArcaNumber" type="number" min="1" max="99999" step="1"></div>
+            <div class="phase2-hidden"><label for="periodArcaFrequency">Frecuencia</label><select id="periodArcaFrequency"><option value="M">M - Mensual</option><option value="Q">Q - Quincenal</option><option value="S">S - Semanal</option></select></div>
             <div><label for="periodArcaMaxBase">Tope máximo mensual ANSES *</label><input id="periodArcaMaxBase" type="number" min="0" step="0.01"><span class="subtext">Se completa según el período; limita las bases alcanzadas.</span></div>
             <div><label for="periodArcaMaxSacBase">Tope máximo SAC ANSES *</label><input id="periodArcaMaxSacBase" type="number" min="0" step="0.01"><span class="subtext">Se aplica por separado al SAC.</span></div>
             <div><label for="periodArcaMinBase">Base mínima previsional ANSES</label><input id="periodArcaMinBase" type="number" min="0" step="0.01" value="0"></div>
@@ -472,14 +518,14 @@
       <div id="periodsTableWrap" class="table-wrap hidden"><table><thead><tr><th>Período</th><th>Tipo</th><th>Fecha de pago</th><th>Estado</th><th>Novedades</th><th>Liquidaciones</th><th></th></tr></thead><tbody id="periodsTbody"></tbody></table></div>
     </article>
 
-    <article id="noveltiesCard" class="card" data-workspace-module="payroll">
+    <article id="noveltiesCard" class="card" data-workspace-module="novelties">
       <div class="summary"><div><h2>Novedades del período</h2><p id="noveltyPeriodText" class="muted">Seleccioná un período para cargar novedades.</p></div><span class="pill">Paso 3</span></div>
       <div class="notice"><strong>Presentismo automático:</strong> se cobra con hasta 1 ausencia injustificada. Con más de 1, el motor lo elimina. Agua Potable toma la cantidad de conexiones; Fúnebres aplica sus adicionales mensuales; y Turismo admite título terciario o licenciatura.</div>
       <input id="noveltyId" type="hidden">
       <div id="noveltyForm" class="hidden">
         <div class="grid">
           <div><label for="noveltyEmployee">Empleado *</label><select id="noveltyEmployee"></select></div>
-          <div><label for="noveltyType">Tipo de novedad</label><select id="noveltyType"><option value="overtime_50">Horas extra 50%</option><option value="overtime_100">Horas extra 100%</option><option value="night_hours">Horas nocturnas</option><option value="holiday">Feriado trabajado</option><option value="holiday_not_worked">Feriado no trabajado</option><option value="absence">Ausencia injustificada</option><option value="vacation_days">Vacaciones gozadas</option><option value="license">Licencia sin goce / suspensión</option><option value="commission">Comisión</option><option value="viaticos_nr">Viáticos no remunerativos</option><option value="zone_percentage">Zona desfavorable (%)</option><option value="water_connections">Agua Potable: cantidad de conexiones</option><option value="funeral_general">Fúnebres: manipulación de cadáveres</option><option value="funeral_other">Fúnebres: resto del personal</option><option value="funeral_driver">Fúnebres: chofer / furgonero</option><option value="funeral_clothing">Fúnebres: indumentaria</option><option value="tourism_title_tertiary">Turismo: título terciario 2,5%</option><option value="tourism_title_degree">Turismo: licenciatura 5%</option><option value="tourism_km_c4_under100">Turismo C4: primeros 100 km</option><option value="tourism_km_c4_over100">Turismo C4: excedente de 100 km</option><option value="tourism_km_c5_under100">Turismo C5: primeros 100 km</option><option value="tourism_km_c5_over100">Turismo C5: excedente de 100 km</option><option value="km_driver_under100">KM chofer: primeros 100</option><option value="km_driver_over100">KM chofer: excedente de 100</option><option value="km_helper_under100">KM ayudante: primeros 100</option><option value="km_helper_over100">KM ayudante: excedente de 100</option><option value="cash_handling_a">Manejo de caja A</option><option value="cash_handling_b">Manejo de caja B</option><option value="cash_handling_c">Manejo de caja C</option><option value="cash_shortage">Faltante de caja</option><option value="window_dressing">Armado de vidriera</option><option value="advance">Adelanto de sueldo</option><option value="garnishment">Embargo</option><option value="bonus">Premio / adicional</option><option value="other">Otro concepto</option></select></div>
+          <div><label for="noveltyType">Tipo de novedad</label><select id="noveltyType"><option value="overtime_50">Horas extra 50%</option><option value="overtime_100">Horas extra 100%</option><option value="night_hours">Horas nocturnas</option><option value="holiday">Feriado trabajado</option><option value="holiday_not_worked">Feriado no trabajado</option><option value="absence">Ausencia injustificada</option><option value="vacation_days">Vacaciones gozadas</option><option value="license">Licencia sin goce / suspensión</option><option value="commission">Comisión</option><option value="viaticos_nr">Viáticos no remunerativos</option><option value="zone_percentage">Zona desfavorable (%)</option><option value="water_connections">Agua Potable: cantidad de conexiones</option><option value="funeral_general">Fúnebres: manipulación de cadáveres</option><option value="funeral_other">Fúnebres: resto del personal</option><option value="funeral_driver">Fúnebres: chofer / furgonero</option><option value="funeral_clothing">Fúnebres: indumentaria</option><option value="tourism_title_tertiary">Turismo: título terciario 2,5%</option><option value="tourism_title_degree">Turismo: licenciatura 5%</option><option value="tourism_km_c4_under100">Turismo C4: primeros 100 km</option><option value="tourism_km_c4_over100">Turismo C4: excedente de 100 km</option><option value="tourism_km_c5_under100">Turismo C5: primeros 100 km</option><option value="tourism_km_c5_over100">Turismo C5: excedente de 100 km</option><option value="km_driver_under100">KM chofer: primeros 100</option><option value="km_driver_over100">KM chofer: excedente de 100</option><option value="km_helper_under100">KM ayudante: primeros 100</option><option value="km_helper_over100">KM ayudante: excedente de 100</option><option value="cash_handling_a">Manejo de caja A</option><option value="cash_handling_b">Manejo de caja B</option><option value="cash_handling_c">Manejo de caja C</option><option value="cash_shortage">Faltante de caja</option><option value="window_dressing">Armado de vidriera</option><option value="advance">Adelanto de sueldo</option><option value="garnishment">Embargo</option><option value="bonus">Premio / adicional</option><option value="other">Otro concepto</option></select><span class="subtext" id="noveltyBranchHint"></span></div>
           <div><label for="noveltyName">Concepto *</label><input id="noveltyName" maxlength="190"></div>
           <div><label for="noveltyQuantity">Cantidad / unidades / porcentaje</label><input id="noveltyQuantity" type="number" step="0.01"><span class="subtext">Para Zona desfavorable, informá aquí el porcentaje.</span></div>
           <div><label id="noveltyAmountLabel" for="noveltyAmount">Importe informado</label><input id="noveltyAmount" type="number" step="0.01"></div>
@@ -639,7 +685,7 @@
       </details>
     </article>
 
-    <article id="arcaConceptsCard" class="card" data-workspace-module="arca">
+    <article id="arcaConceptsCard" class="card phase2-hidden" data-workspace-module="arca">
       <div class="summary"><div><span class="pill">Libro de Sueldos Digital</span><h2 style="margin-top:8px">Parametrización de conceptos ARCA</h2><p class="muted">Relacioná cada concepto utilizado en las liquidaciones con el código oficial y sus subsistemas.</p></div><span id="arcaProgressPill" class="pill">Sin revisar</span></div>
       <div class="notice"><strong>Importante:</strong> las equivalencias se sugieren automáticamente, pero deben ser revisadas por el liquidador. Un concepto nuevo queda <strong>pendiente de alta</strong>: descargá su TXT, presentalo en ARCA y recién después marcá “Registrado en ARCA”. Mientras haya conceptos pendientes, el sistema no permite generar el TXT de liquidación.</div>
       <div id="arcaConceptsEmpty" class="empty">Todavía no hay conceptos liquidados para parametrizar.</div>
@@ -654,7 +700,7 @@
       <div id="arcaValidation" class="hidden"></div>
     </article>
 
-    <article id="arcaLiquidationCard" class="card" data-workspace-module="arca">
+    <article id="arcaLiquidationCard" class="card phase2-hidden" data-workspace-module="arca">
       <div class="summary"><div><span class="pill">Libro de Sueldos Digital</span><h2 style="margin-top:8px">Exportación de liquidaciones ARCA</h2><p class="muted">Generá los registros 01, 02, 03 y 04 desde los recibos guardados del período seleccionado.</p></div><span id="arcaLiquidationPill" class="pill">Sin validar</span></div>
       <div class="notice"><strong>Período seleccionado:</strong> <span id="arcaLiquidationPeriod">Seleccioná un período con liquidaciones.</span></div>
       <div class="actions"><button id="arcaLiquidationValidateBtn" type="button">Validar liquidación</button><button id="arcaLiquidationExportBtn" class="secondary" type="button">Descargar TXT de liquidación</button></div>
@@ -662,9 +708,20 @@
       <div id="arcaLiquidationValidation" class="hidden"></div>
     </article>
 
-    <article id="platformAdminPanel" class="card hidden" data-workspace-module="overview">
+    <article id="platformAdminPanel" class="card hidden" data-workspace-module="commercial">
       <div class="summary"><div><span class="pill">Administrador</span><h2 style="margin-top:8px">Planes y habilitación de empresas</h2><p class="muted">Aprobá pruebas, activá suscripciones o pausá cuentas.</p></div><button id="adminRefreshBtn" class="secondary" type="button">Actualizar</button></div>
-      <div id="adminCompaniesEmpty" class="empty">No hay empresas registradas.</div>
+      <details id="centralAgreementAdmin"><summary>Publicar acuerdo salarial central</summary><div class="detail-body">
+      <div class="notice">Solo administración de plataforma. Actualizá las escalas convencionales del motor y registrá aquí cada tramo remunerativo del acuerdo firmado. Para porcentajes no acumulativos, usá el mismo período de base y el porcentaje acumulado total previsto. Las empresas no completan estos datos.</div>
+      <div class="grid"><div><label for="centralRama">Rama</label><select id="centralRama"></select></div><div><label for="centralReference">Identificación del acuerdo</label><input id="centralReference" maxlength="190" placeholder="Acuerdo firmado DD/MM/AAAA"></div><div><label for="centralBasePeriod">Mes base del acuerdo</label><input id="centralBasePeriod" type="month"></div><div><label for="centralEffectivePeriod">Vigencia del tramo</label><input id="centralEffectivePeriod" type="month"></div><div><label for="centralPct">Porcentaje total sobre la base (%)</label><input id="centralPct" type="number" min="0.0001" step="0.0001"></div><div><label for="centralNR">Base computable según el acta</label><select id="centralNR"><option value="0">Básico remunerativo</option><option value="1">Básico + NR de la escala</option></select></div></div>
+      <label class="check-line"><input id="centralConfirm" type="checkbox"> Confirmo que la regla corresponde al acuerdo firmado, solo incrementa el básico remunerativo y sus escalas están actualizadas.</label><div class="actions"><button id="centralPublish" type="button">Publicar tramo para todas las empresas</button><button id="centralReload" type="button" class="secondary">Ver catálogo</button></div><div id="centralStatus" class="status"></div><div class="table-wrap"><table><thead><tr><th>Rama</th><th>Acuerdo</th><th>Base</th><th>Vigencia</th><th>Porcentaje</th></tr></thead><tbody id="centralRows"></tbody></table></div>
+      </div></details>
+        <section id="professionalProjection" style="margin:16px 0;padding:16px;background:#f3f7fc;border:1px solid #d7e2ef;border-radius:12px">
+    <div class="summary"><div><h3>Proyección comercial</h3><p class="muted">Estimaciones, no facturación ni pagos reales. Calculadas por legajos activos de empresas únicas.</p></div></div>
+    <div class="grid"><div><label for="projectionRate">Tarifa mensual hipotética por legajo ($)</label><input id="projectionRate" type="number" min="0" step="0.01" placeholder="Ej.: 1000"></div><div><label for="projectionType">Tipo de cliente</label><select id="projectionType"><option value="">Todos</option><option value="empresa">Empresas</option><option value="estudio">Estudios contables</option><option value="empleado">Profesionales / empleados</option><option value="sin_perfil">Sin clasificar</option></select></div></div>
+    <div id="projectionSummary" class="notice">Ingresá una tarifa para obtener escenarios.</div><div class="table-wrap"><table><thead><tr><th>Tipo</th><th>Clientes en prueba</th><th>Empresas</th><th>Legajos</th><th>Potencial mensual</th></tr></thead><tbody id="projectionGroups"></tbody></table></div>
+    <div id="projectionScenarios" class="notice"></div>
+  </section>
+<div id="adminCompaniesEmpty" class="empty">No hay empresas registradas.</div>
       <div id="adminCompaniesWrap" class="table-wrap hidden"><table><thead><tr><th>Empresa</th><th>Responsable</th><th>Empleados</th><th>Liquidaciones</th><th>Solicitud</th><th>Plan</th><th>Estado</th><th>Vencimiento</th><th></th></tr></thead><tbody id="adminCompaniesTbody"></tbody></table></div>
       <div id="adminStatus" class="status"></div>
     </article>
@@ -5744,10 +5801,13 @@
     if(!response.ok||data.ok===false){const error=new Error(data.message||`Error HTTP ${response.status}`);error.data=data;throw error;}return data;
   }
 
+  const LSD_ENABLED=false;
   function activeCompany(){const companies=session?.companies||[];return companies.find(item=>String(item.id)===String(selectedCompanyId()))||companies[0]||null;}
   function applyWorkspaceNavigation(){
-    const allowed=["overview","company","employees","concepts","payroll","arca","security",...(pilotAccess?["pilot","income-tax"]:[])];
+    const allowed=["overview","company","employees","concepts","salary","periods","novelties","payroll","billing","security",...(session?.is_platform_admin?["commercial"]:[]),...(pilotAccess?["pilot","income-tax"]:[])];
     if(!allowed.includes(workspaceModule))workspaceModule="overview";
+    $("commercialNav").classList.toggle("hidden",!session?.is_platform_admin);
+    refreshWorkspaceOverview();
     document.querySelectorAll("[data-workspace-module]").forEach(element=>{
       const visible=element.dataset.workspaceModule===workspaceModule;
       const platformHidden=element.id==="platformAdminPanel"&&!session?.is_platform_admin;
@@ -5761,10 +5821,20 @@
       button.setAttribute("aria-current",active?"page":"false");
     });
   }
+  function refreshWorkspaceOverview(){
+    const period=activePeriod();
+    $("workspacePeriod").innerHTML='<option value="">Seleccionar período</option>'+periods.map(p=>`<option value="${esc(p.id)}" ${String(p.id)===String(activePeriodId)?"selected":""}>${esc(p.label||formatPeriod(p.period))} · ${esc(mapPeriodType(p.payroll_type))}</option>`).join("");
+    $("workCurrentStatus").textContent=period?mapPeriodStatus(period.status):"Sin período";
+    $("homeFirmCount").textContent=(session?.companies||[]).length;
+    $("homeEmployeeCount").textContent=employees.filter(e=>e.status==="active").length;
+    $("homeNoveltyCount").textContent=novelties.length;
+    $("homePayrollCount").textContent=payrolls.length;
+  }
   function setWorkspaceModule(module){
     workspaceModule=module||"overview";
     try{localStorage.setItem(WORKSPACE_MODULE_KEY,workspaceModule)}catch(_){}
     applyWorkspaceNavigation();
+    if(workspaceModule==="salary")loadSalaryHistory();if(workspaceModule==="employees")baseEmployees();if(workspaceModule==="commercial")loadCentralRules();
     window.scrollTo({top:0,behavior:"smooth"});
   }
   function setCompanyFormSection(section){
@@ -5780,20 +5850,74 @@
       button.tabIndex=active?0:-1;
     });
   }
+  let switchingCompany=false;
   async function switchCompany(companyId){
-    if(!companyId||(!creatingCompany&&String(companyId)===String(activeCompany()?.id||"")))return;
+    if(switchingCompany||!companyId||(!creatingCompany&&String(companyId)===String(activeCompany()?.id||"")))return;
     creatingCompany=false;
     $("companyCancelCreateBtn").classList.add("hidden");
     $("companySaveBtn").textContent="Guardar empresa";
+    switchingCompany=true;
+    $("companySelect").disabled=true;
+    $("workspacePeriod").disabled=true;
+    stopPayrollJobPolling();employees=[];periods=[];novelties=[];payrolls=[];customConcepts=[];activePayrollJob=null;payrollJobItems=[];teamMembers=[];auditItems=[];arcaConcepts=[];
+    salaryGroups=[];salaryRequest++;$("salaryAgreement").innerHTML="";$("salaryReview").innerHTML="";$("salarySave").disabled=true;$("salaryHistory").innerHTML="";$("baselineEmployee").innerHTML="";$("baselinePeriod").value="";$("baselineAmount").value="";
     setAuth(token(),companyId);activePeriodId="";arcaLiquidationValidation=null;
-    renderSession();renderCompanyForm();
-    await loadSubscription();await loadEmployees();await loadCustomConcepts();await loadPeriods();await loadArcaConcepts();await loadSecurity();if(pilotAccess){await loadPilotData();await loadIncomeTaxData();}
+    try{
+      renderSession();renderCompanyForm();renderEmployees();renderPeriods();renderNovelties();renderPayrolls();renderTeam();
+      await loadSubscription();await loadEmployees();await loadCustomConcepts();await loadPeriods();await loadSecurity();if(pilotAccess){await loadPilotData();await loadIncomeTaxData();}
+      if(workspaceModule==="salary")await loadSalaryHistory();
+    }finally{switchingCompany=false;$("companySelect").disabled=false;$("workspacePeriod").disabled=false;}
   }
   function mapStatus(status){return ({trial:"Prueba",active:"Activo",paused:"Pausado",closed:"Cerrado",expired:"Vencido"})[status]||status||"";}
   function mapPlan(plan){return ({starter:"Inicial",professional:"Profesional",studio:"Estudio"})[plan]||plan||"Sin plan";}
   function mapRole(role){return ({owner:"Titular",admin:"Administrador",payroll:"Liquidador",viewer:"Consulta"})[role]||role||"";}
   function mapEmployeeStatus(status){return ({active:"Activo",paused:"Pausado",terminated:"Desvinculado"})[status]||status||"";}
   function mapPeriodStatus(status){return ({draft:"Borrador",open:"Abierto",closed:"Cerrado",cancelled:"Cancelado"})[status]||status||"";}
+  let salaryGroups=[],salaryRequest=0;
+  function baseEmployees(){
+    $("baselineEmployee").innerHTML=employees.filter(e=>e.status==="active"&&(e.profile?.payroll_scheme||"cct")==="cct").map(e=>`<option value="${esc(e.id)}">${esc(e.file_number||"")} · ${esc(e.full_name)}</option>`).join("");
+    $("baselineSave").disabled=!["owner","admin","payroll"].includes(activeCompany()?.role)||!employees.length;
+  }
+  async function saveBaseline(){
+    const c=activeCompany(),eid=$("baselineEmployee").value,period=$("baselinePeriod").value,amount=Number($("baselineAmount").value);
+    if(!c||!eid||!period||!(amount>0))return setStatus("baselineStatus","Completá legajo, vigencia y básico real.");
+    try{await api("professional-salaries",{method:"POST",body:{company_id:c.id,employee_id:eid,effective_period:period,method:"fixed",real_basic:amount,agreement_reference:"Básico real informado en legajo",confirmed:true}});$("baselineAmount").value="";setStatus("baselineStatus","Básico inicial registrado.",true);}catch(e){setStatus("baselineStatus",e.message);}
+  }
+  async function loadCentralRules(){
+    if(!session?.is_platform_admin)return;
+    fillPayrollSelect("centralRama",payrollMeta?.ramas||["GENERAL"],"Seleccionar rama",$("centralRama").value||"GENERAL");
+    try{const d=await api("professional-agreements");$("centralRows").innerHTML=(d.items||[]).map(r=>`<tr><td>${esc(r.rama)}</td><td>${esc(r.agreement_reference)}</td><td>${esc(formatPeriod(r.reference_period))}</td><td>${esc(formatPeriod(r.effective_period))}</td><td>${esc(r.percent)}%</td></tr>`).join("");setStatus("centralStatus","");}catch(e){setStatus("centralStatus",e.message);}
+  }
+  async function publishCentral(){
+    if(!session?.is_platform_admin||!$("centralConfirm").checked)return setStatus("centralStatus","Confirmá el acuerdo firmado y sus escalas.");
+    try{await api("professional-agreements",{method:"POST",body:{rama:$("centralRama").value,agreement_reference:$("centralReference").value.trim(),reference_period:$("centralBasePeriod").value,effective_period:$("centralEffectivePeriod").value,percent:$("centralPct").value,include_nr:$("centralNR").value==="1",confirmed:true}});$("centralConfirm").checked=false;await loadCentralRules();setStatus("centralStatus","Tramo publicado en el catálogo central.",true);}catch(e){setStatus("centralStatus",e.message);}
+  }
+  function salarySelection(){
+    const g=salaryGroups[Number($("salaryAgreement").value)];return $("salaryAgreement").value!==""&&g?{rama:g.rama,agreement_reference:g.agreement_reference,method:$("salaryMethod").value}:null;
+  }
+  async function renderSalaryPreview(){
+    const req=++salaryRequest,c=activeCompany(),sel=salarySelection();$("salaryReview").innerHTML="";$("salarySave").disabled=true;
+    if(!c||!sel||!["owner","admin","payroll"].includes(c.role))return;
+    const g=salaryGroups[Number($("salaryAgreement").value)];$("salaryAgreementInfo").textContent=g.tranches.map(t=>formatPeriod(t.effective_period)+": "+t.percent+"%").join(" · ");
+    setStatus("salaryStatus","Calculando desde las escalas oficiales y el histórico de legajos...");
+    try{const d=await api("professional-agreement-apply",{params:{company_id:c.id,...sel}});if(req!==salaryRequest||activeCompany()?.id!==c.id)return;const rows=d.items||[];$("salaryReview").innerHTML=rows.map(x=>`<tr><td>${esc(x.full_name)}</td><td>${esc(formatPeriod(x.effective_period))}</td><td>${money(x.calc.real_basic)}</td><td>${money(x.calc.scale_result)}</td><td>${money(x.calc.real_result)}</td><td><strong>${money(x.calc.result)}</strong></td></tr>`).join("");$("salarySave").disabled=!rows.length;setStatus("salaryStatus",rows.length?rows.length+" actualizaciones calculadas. Revisá los resultados y aplicá el acuerdo.":"No hay básicos superiores pendientes para este acuerdo. La escala convencional se aplica automáticamente.",true);}catch(e){if(req===salaryRequest)setStatus("salaryStatus",e.message);}
+  }
+  async function loadSalaryHistory(){
+    const c=activeCompany(),can=["owner","admin","payroll"].includes(c?.role);const req=++salaryRequest;
+    $("salarySave").disabled=true;$("salaryReview").innerHTML="";$("salaryAgreementInfo").textContent="";$("salaryHistory").innerHTML="";salaryGroups=[];$("salaryAgreement").innerHTML="";
+    if(!c||!can){setStatus("salaryStatus","Acceso reservado a usuarios autorizados para liquidar.");return;}
+    try{const [catalog,data]=await Promise.all([api("professional-agreements"),api("professional-salaries",{params:{company_id:c.id}})]);if(req!==salaryRequest||activeCompany()?.id!==c.id)return;
+    const byKey=new Map(),ramas=new Set(employees.map(e=>e.profile?.rama||"GENERAL"));for(const r of catalog.items||[]){if(!ramas.has(r.rama))continue;const k=r.rama+"|"+r.agreement_reference;if(!byKey.has(k))byKey.set(k,{...r,tranches:[]});byKey.get(k).tranches.push(r);}salaryGroups=[...byKey.values()];
+    $("salaryAgreement").innerHTML=salaryGroups.length?salaryGroups.map((g,i)=>`<option value="${i}">${esc(g.agreement_reference)} · ${esc(g.rama)}</option>`).join(""):'<option value="">Sin acuerdos centrales publicados para esta nómina</option>';
+    $("salaryHistory").innerHTML=(data.items||[]).map(i=>`<tr><td>${esc(i.full_name)}</td><td>${esc(formatPeriod(i.effective_period))}</td><td>${esc(i.agreement_reference)}</td><td>${esc(({fixed:"Básico inicial",scale:"Sobre convenio",real:"Sobre básico real"})[i.details?.method]||"")}</td><td>${money(i.basic_amount)}</td></tr>`).join("");
+    if(salaryGroups.length)await renderSalaryPreview();else setStatus("salaryStatus","No hay acuerdos nuevos publicados. No ingreses porcentajes: los carga la administración.");
+    }catch(e){if(req===salaryRequest)setStatus("salaryStatus",e.message);}
+  }
+  async function saveSalary(){
+    const c=activeCompany(),sel=salarySelection();if(!c||!sel||$("salarySave").disabled)return;
+    $("salarySave").disabled=true;
+    try{const d=await api("professional-agreement-apply",{method:"POST",body:{company_id:c.id,...sel,confirmed:true}});await loadSalaryHistory();setStatus("salaryStatus",d.applied+" vigencias guardadas. Se usarán al liquidar.",true);}catch(e){setStatus("salaryStatus",e.message);}
+  }
   function mapPeriodType(type){return ({monthly:"Mensual",sac:"SAC",vacation:"Vacaciones",final:"Liquidación final",other:"Otro"})[type]||type||"";}
   function formatPeriod(period){const value=String(period||"");return value.length===6?`${value.slice(4,6)}/${value.slice(0,4)}`:value;}
   function formatDate(value){if(!value)return"";const raw=String(value).slice(0,10),parts=raw.split("-");return parts.length===3?`${parts[2]}/${parts[1]}/${parts[0]}`:raw;}
@@ -5830,6 +5954,7 @@
   function applyRolePermissions(company){
     const role=company?.role||"",canAdmin=["owner","admin"].includes(role),canPayroll=canAdmin||role==="payroll";
     $("companySaveBtn").disabled=!canAdmin;
+    ["companySignerName","companySignerRole","companySignatureFile","companySignatureEnabled","companySignatureRemoveBtn"].forEach(id=>$(id).disabled=role!=="owner");
     ["employeeSaveBtn","employeeImportPreviewBtn","employeeImportStartBtn","customConceptSaveBtn","periodSaveBtn","noveltySaveBtn","batchCalculateBtn","arcaSaveBtn","arcaExportBtn","arcaPendingExportBtn"].forEach(id=>$(id).disabled=!canPayroll);
     if(role==="viewer")setStatus("employeeStatus","Tu rol es de consulta: podés revisar información, pero no modificarla.");
   }
@@ -5840,14 +5965,14 @@
     const companies=session.companies||[];const current=activeCompany();
     $("companySelect").innerHTML=companies.map(item=>`<option value="${esc(item.id)}">${esc(item.legal_name)}</option>`).join("");
     $("companyTabs").innerHTML=companies.map(item=>`<button type="button" role="tab" class="company-tab ${String(item.id)===String(current?.id)?"active":""}" data-company-tab="${esc(item.id)}" aria-selected="${String(item.id)===String(current?.id)?"true":"false"}"><strong>${esc(item.legal_name)}</strong><span>${item.cuit?`CUIT ${esc(item.cuit)} · `:""}${esc(mapStatus(item.status))} · ${esc(mapRole(item.role))}</span></button>`).join("");
-    if(current){$("companySelect").value=current.id;setAuth(token(),current.id);$("planPill").textContent=`Plan ${mapPlan(current.plan_code)}`;$("companyStatusPill").textContent=mapStatus(current.status);$("companyStatusPill").className=`pill ${esc(current.status)}`;$("companyDetail").innerHTML=`<strong>${esc(current.legal_name)}</strong>${current.cuit?` · CUIT ${esc(current.cuit)}`:""}<br>Tu acceso está en estado <strong>${esc(mapStatus(current.status))}</strong>.`;$("currentRolePill").textContent=mapRole(current.role);const canManage=["owner","admin"].includes(current.role);$("teamAdminSection").classList.toggle("hidden",!canManage);$("teamRole").querySelector('option[value="admin"]').disabled=current.role!=="owner";applyRolePermissions(current);}
+    if(current){$("companySelect").value=current.id;setAuth(token(),current.id);$("planPill").textContent=`Plan ${mapPlan(current.plan_code)}`;$("companyStatusPill").textContent=mapStatus(current.status);$("companyStatusPill").className=`pill ${esc(current.status)}`;$("companyDetail").innerHTML=`<strong>${esc(current.legal_name)}</strong>${current.cuit?` · CUIT ${esc(current.cuit)}`:""}<br>Tu acceso está en estado <strong>${esc(mapStatus(current.status))}</strong>.`;$("currentRolePill").textContent=mapRole(current.role);const canManage=current.role==="owner";$("teamAdminSection").classList.toggle("hidden",!canManage);$("teamRole").querySelector('option[value="admin"]').disabled=current.role!=="owner";applyRolePermissions(current);}
     else{$("companyDetail").textContent="La cuenta todavía no tiene una empresa vinculada.";}
     applyWorkspaceNavigation();
   }
 
   async function loadSession(){
     if(!token()){session=null;renderSession();return;}
-    try{session=await api("me");const access=await api("pilot-access");pilotAccess=access.enabled===true;await loadCompanies();const current=activeCompany();if(current&&!selectedCompanyId())setAuth(token(),current.id);renderSession();renderCompanyForm();applyWorkspaceNavigation();await loadSubscription();await loadEmployees();await loadCustomConcepts();await loadPeriods();await loadArcaConcepts();await loadSecurity();if(pilotAccess){await loadPilotData();await loadIncomeTaxData();}if(session.is_platform_admin)await loadAdminCompanies();}
+    try{session=await api("me");const access=await api("pilot-access");pilotAccess=access.enabled===true;await loadCompanies();const current=activeCompany();if(current&&!selectedCompanyId())setAuth(token(),current.id);renderSession();renderCompanyForm();applyWorkspaceNavigation();await loadSubscription();await loadEmployees();await loadCustomConcepts();await loadPeriods();await loadSecurity();if(pilotAccess){await loadPilotData();await loadIncomeTaxData();}if(session.is_platform_admin)await loadAdminCompanies();if(workspaceModule==="salary")await loadSalaryHistory();}
     catch(err){setAuth("");session=null;renderSession();setStatus("loginStatus",err.message);}
   }
 
@@ -5901,7 +6026,7 @@
   function renderCompanyForm(){
     if(creatingCompany)return;
     const company=activeCompany();if(!company)return;const address=company.address||{},settings=company.settings||{};
-    const values={companyLegalName:company.legal_name,companyCuit:company.cuit,companyEmail:company.email,companyPhone:company.phone,companyStreet:address.street,companyNumber:address.number,companyFloor:address.floor,companyPostal:address.postal_code,companyCity:address.city,companyProvince:address.province,companyActivityCode:settings.activity_code,companyActivity:settings.activity,companyAgreement:settings.agreement||"CCT 130/75",companyArcaEmployerType:settings.arca_employer_type||"",companyArtInsurer:settings.art_insurer,companyArtCode:settings.art_code||"",companyArtRate:settings.art_rate||0,companyArtContractFixed:settings.art_contract_fixed||0,companyHealthType:settings.health_insurance_type||"osecac",companyHealthName:settings.health_insurance_name,companyHealthCode:settings.health_insurance_code,companyRegionalUnionName:settings.regional_union_contribution_name||"Resolución 3/76 - Sindicato Zona Norte",companyRegionalUnionPct:settings.regional_union_contribution_pct||1,companyPaymentPlace:settings.payment_place,companyEstablishment:settings.establishment,companyEmployerRegistration:settings.employer_registration,companyReceiptLegend:settings.receipt_legend};
+    const values={companyLegalName:company.legal_name,companyCuit:company.cuit,companyEmail:company.email,companyPhone:company.phone,companyStreet:address.street,companyNumber:address.number,companyFloor:address.floor,companyPostal:address.postal_code,companyCity:address.city,companyProvince:address.province,companyActivityCode:settings.activity_code,companyActivity:settings.activity,companyAgreement:settings.agreement||"CCT 130/75",companyArcaEmployerType:settings.arca_employer_type||"",companyArtInsurer:settings.art_insurer,companyArtCode:settings.art_code||"",companyArtRate:settings.art_rate||0,companyArtContractFixed:settings.art_contract_fixed||0,companyHealthType:settings.health_insurance_type||"osecac",companyHealthName:settings.health_insurance_name,companyHealthCode:settings.health_insurance_code,companyRegionalUnionName:settings.regional_union_contribution_name||"Resolución 3/76 - Sindicato Zona Norte",companyRegionalUnionPct:settings.regional_union_contribution_pct||1,companyPaymentPlace:settings.payment_place,companyEstablishment:settings.establishment,companyEmployerRegistration:settings.employer_registration,companyReceiptLegend:settings.receipt_legend,companySignerName:settings.signer_name,companySignerRole:settings.signer_role};
     Object.entries(values).forEach(([id,value])=>$(id).value=value||"");
     $("companyHealthOnNonRem").checked=settings.health_contribution_on_non_remunerative===true||String(settings.health_contribution_on_non_remunerative)==="1";
     $("companyRegionalUnionEnabled").checked=settings.regional_union_contribution_enabled===true||String(settings.regional_union_contribution_enabled)==="1";
@@ -5916,7 +6041,7 @@
   }
 
   function clearCompanyForm(){
-    ["companyLegalName","companyCuit","companyEmail","companyPhone","companyStreet","companyNumber","companyFloor","companyPostal","companyCity","companyProvince","companyActivityCode","companyActivity","companyArtInsurer","companyArtCode","companyHealthName","companyHealthCode","companyPaymentPlace","companyEstablishment","companyEmployerRegistration","companyReceiptLegend"].forEach(id=>$(id).value="");
+    ["companyLegalName","companyCuit","companyEmail","companyPhone","companyStreet","companyNumber","companyFloor","companyPostal","companyCity","companyProvince","companyActivityCode","companyActivity","companyArtInsurer","companyArtCode","companyHealthName","companyHealthCode","companyPaymentPlace","companyEstablishment","companyEmployerRegistration","companyReceiptLegend","companySignerName","companySignerRole"].forEach(id=>$(id).value="");
     $("companyAgreement").value="CCT 130/75";
     $("companyArcaEmployerType").value="1";
     $("companyArtRate").value="0";
@@ -5937,6 +6062,7 @@
 
   function startNewCompany(){
     creatingCompany=true;
+    ["companySignerName","companySignerRole","companySignatureFile","companySignatureEnabled","companySignatureRemoveBtn"].forEach(id=>$(id).disabled=false);
     clearCompanyForm();
     setWorkspaceModule("company");
     setCompanyFormSection("identity");
@@ -5965,7 +6091,7 @@
   function renderCompanySignature(source=""){
     $("companySignaturePreview").src=source||"";
     $("companySignaturePreviewWrap").classList.toggle("hidden",!source);
-    $("companySignatureEnabled").disabled=!source;
+    $("companySignatureEnabled").disabled=!source||(!creatingCompany&&activeCompany()?.role!=="owner");
     if(!source)$("companySignatureEnabled").checked=false;
   }
 
@@ -5999,14 +6125,15 @@
 
   async function saveCompany(){
     const company=activeCompany();if(!company&&!creatingCompany)return setStatus("companySaveStatus","No hay una empresa activa.");
-    const body={...(creatingCompany?{}:{id:company.id}),legal_name:$("companyLegalName").value.trim(),cuit:digits($("companyCuit").value),email:$("companyEmail").value.trim(),phone:$("companyPhone").value.trim(),address:{street:$("companyStreet").value.trim(),number:$("companyNumber").value.trim(),floor:$("companyFloor").value.trim(),postal_code:$("companyPostal").value.trim(),city:$("companyCity").value.trim(),province:$("companyProvince").value.trim()},settings:{activity_code:normalizedCode($("companyActivityCode").value,3),activity:$("companyActivity").value.trim(),agreement:$("companyAgreement").value.trim(),arca_employer_type:$("companyArcaEmployerType").value,art_insurer:$("companyArtInsurer").value.trim(),art_code:digits($("companyArtCode").value),art_rate:Number($("companyArtRate").value||0),art_contract_fixed:Number($("companyArtContractFixed").value||0),health_insurance_type:$("companyHealthType").value,health_insurance_name:$("companyHealthName").value.trim(),health_insurance_code:digits($("companyHealthCode").value),health_contribution_on_non_remunerative:$("companyHealthOnNonRem").checked,regional_union_contribution_enabled:$("companyRegionalUnionEnabled").checked,regional_union_contribution_name:$("companyRegionalUnionName").value.trim(),regional_union_contribution_pct:Number($("companyRegionalUnionPct").value||0),payment_place:$("companyPaymentPlace").value.trim(),establishment:$("companyEstablishment").value.trim(),employer_registration:$("companyEmployerRegistration").value.trim(),logo_image:companyLogoImage,logo_url:companyLogoImage?"":String(company?.settings?.logo_url||""),signature_image:companySignatureImage,signature_enabled:!!companySignatureImage&&$("companySignatureEnabled").checked,receipt_legend:$("companyReceiptLegend").value.trim()}};
+    const body={...(creatingCompany?{}:{id:company.id}),legal_name:$("companyLegalName").value.trim(),cuit:digits($("companyCuit").value),email:$("companyEmail").value.trim(),phone:$("companyPhone").value.trim(),address:{street:$("companyStreet").value.trim(),number:$("companyNumber").value.trim(),floor:$("companyFloor").value.trim(),postal_code:$("companyPostal").value.trim(),city:$("companyCity").value.trim(),province:$("companyProvince").value.trim()},settings:{activity_code:normalizedCode($("companyActivityCode").value,3),activity:$("companyActivity").value.trim(),agreement:$("companyAgreement").value.trim(),arca_employer_type:$("companyArcaEmployerType").value,art_insurer:$("companyArtInsurer").value.trim(),art_code:digits($("companyArtCode").value),art_rate:Number($("companyArtRate").value||0),art_contract_fixed:Number($("companyArtContractFixed").value||0),health_insurance_type:$("companyHealthType").value,health_insurance_name:$("companyHealthName").value.trim(),health_insurance_code:digits($("companyHealthCode").value),health_contribution_on_non_remunerative:$("companyHealthOnNonRem").checked,regional_union_contribution_enabled:$("companyRegionalUnionEnabled").checked,regional_union_contribution_name:$("companyRegionalUnionName").value.trim(),regional_union_contribution_pct:Number($("companyRegionalUnionPct").value||0),payment_place:$("companyPaymentPlace").value.trim(),establishment:$("companyEstablishment").value.trim(),employer_registration:$("companyEmployerRegistration").value.trim(),logo_image:companyLogoImage,logo_url:companyLogoImage?"":String(company?.settings?.logo_url||""),signer_name:$("companySignerName").value.trim(),signer_role:$("companySignerRole").value.trim(),signature_image:companySignatureImage,signature_enabled:!!companySignatureImage&&$("companySignatureEnabled").checked,receipt_legend:$("companyReceiptLegend").value.trim()}};
+    if(body.settings.signature_enabled&&(!body.settings.signer_name||!body.settings.signer_role))return setStatus("companySaveStatus","Completá el nombre y cargo del firmante autorizado antes de activar la firma.");
     if(!body.legal_name||!validTaxId(body.cuit))return setStatus("companySaveStatus","Completá razón social y un CUIT válido, incluido su dígito verificador.");
     if(officialCatalogs.tipos_empleador.length&&!officialCatalogs.tipos_empleador.some(item=>item.codigo===body.settings.arca_employer_type))return setStatus("companySaveStatus","Seleccioná y confirmá el código y descripción del tipo de empleador ARCA.");
     if(body.settings.activity_code&&officialCatalogs.actividades.length&&!officialCatalogs.actividades.some(item=>item.codigo===body.settings.activity_code))return setStatus("companySaveStatus","El código de actividad no figura vigente en el catálogo ARCA cargado.");
     if(body.settings.art_rate<0||body.settings.art_contract_fixed<0)return setStatus("companySaveStatus","La alícuota y el fijo contractual de ART no pueden ser negativos.");
-    if(body.settings.health_insurance_name&&!/^\d{6}$/.test(body.settings.health_insurance_code))return setStatus("companySaveStatus","La cobertura médica habitual debe tener un código ARCA/LSD de 6 dígitos.");
+    if(body.settings.health_insurance_name&&!/^\d{6}$/.test(body.settings.health_insurance_code))return setStatus("companySaveStatus","La cobertura médica habitual debe tener un código de obra social de 6 dígitos.");
     if(body.settings.regional_union_contribution_enabled&&(!body.settings.regional_union_contribution_name||body.settings.regional_union_contribution_pct<=0))return setStatus("companySaveStatus","Completá el nombre y un porcentaje mayor a cero para el aporte sindical zonal.");
-    setStatus("companySaveStatus",creatingCompany?"Creando empresa...":"Guardando...");try{const saved=await api("companies",{method:"POST",body});if(creatingCompany&&saved.id)setAuth(token(),saved.id);creatingCompany=false;$("companyCancelCreateBtn").classList.add("hidden");$("companySaveBtn").textContent="Guardar empresa";await loadCompanies();renderSession();renderCompanyForm();await loadSubscription();await loadEmployees();await loadPeriods();await loadCustomConcepts();await loadArcaConcepts();await loadSecurity();$("companyDetailsCard").open=true;setStatus("companySaveStatus","Datos de la empresa guardados.",true);}catch(err){setStatus("companySaveStatus",err.message);}
+    setStatus("companySaveStatus",creatingCompany?"Creando empresa...":"Guardando...");try{const saved=await api("companies",{method:"POST",body});if(creatingCompany&&saved.id)setAuth(token(),saved.id);creatingCompany=false;$("companyCancelCreateBtn").classList.add("hidden");$("companySaveBtn").textContent="Guardar empresa";await loadCompanies();renderSession();renderCompanyForm();await loadSubscription();await loadEmployees();await loadPeriods();await loadCustomConcepts();await loadSecurity();$("companyDetailsCard").open=true;setStatus("companySaveStatus","Datos de la empresa guardados.",true);}catch(err){setStatus("companySaveStatus",err.message);}
   }
 
   async function loadEmployees(){
@@ -6014,11 +6141,15 @@
     try{const data=await api("employees",{params:{company_id:company.id}});employees=data.items||[];renderEmployees();}catch(err){employees=[];renderEmployees();setStatus("employeeStatus",err.message);}
   }
 
-  function renderEmployees(){
+  function renderEmployees(){baseEmployees();
+    refreshWorkspaceOverview();
     const canPayroll=["owner","admin","payroll"].includes(activeCompany()?.role||"");
     $("employeeCount").textContent=`${employees.length} empleado${employees.length===1?"":"s"}`;$("employeesEmpty").classList.toggle("hidden",employees.length>0);$("employeesTableWrap").classList.toggle("hidden",employees.length===0);
     $("employeesTbody").innerHTML=employees.map(item=>`<tr><td>${esc(item.file_number)}</td><td><strong>${esc(item.full_name)}</strong><span class="subtext">CUIL ${esc(item.cuil)}${item.profile?.dni?` · DNI ${esc(item.profile.dni)}`:""}</span></td><td>${esc(item.category)}</td><td>${esc(item.profile?.health_insurance_name||"Sin informar")}${item.arca_profile?.health_insurance_code?`<span class="subtext">Código ${esc(item.arca_profile.health_insurance_code)}</span>`:""}</td><td>${esc(item.start_date)}</td><td><span class="pill ${esc(item.status)}">${esc(mapEmployeeStatus(item.status))}</span></td><td>${canPayroll?`<button class="secondary small-button" type="button" data-edit-employee="${esc(item.id)}">Editar</button>`:""}</td></tr>`).join("");
+    const currentNoveltyEmployee=$("noveltyEmployee").value;
     $("noveltyEmployee").innerHTML=employees.filter(item=>item.status!=="terminated").map(item=>`<option value="${esc(item.id)}">${esc(item.full_name)}${item.file_number?` · Legajo ${esc(item.file_number)}`:""}</option>`).join("");
+    if(employees.some(item=>String(item.id)===String(currentNoveltyEmployee)&&item.status!=="terminated"))$("noveltyEmployee").value=currentNoveltyEmployee;
+    refreshNoveltyTypes(undefined,true);
     $("periodEmployee").innerHTML=employees.filter(item=>item.status==="active").map(item=>`<option value="${esc(item.id)}">${esc(item.full_name)}${item.file_number?` · Legajo ${esc(item.file_number)}`:""}</option>`).join("");
   }
 
@@ -6193,6 +6324,7 @@
   }
 
   function renderPeriods(){
+    refreshWorkspaceOverview();
     const role=activeCompany()?.role||"",canPayroll=["owner","admin","payroll"].includes(role),canAdmin=["owner","admin"].includes(role);
     $("periodsEmpty").classList.toggle("hidden",periods.length>0);$("periodsTableWrap").classList.toggle("hidden",periods.length===0);
     $("periodsTbody").innerHTML=periods.map(item=>`<tr class="${String(item.id)===String(activePeriodId)?"selected-row":""}"><td><strong>${esc(item.label||formatPeriod(item.period))}</strong><span class="subtext">${esc(formatPeriod(item.period))}</span></td><td>${esc(mapPeriodType(item.payroll_type))}</td><td>${esc(item.payment_date||"")}</td><td><span class="pill ${esc(item.status)}">${esc(mapPeriodStatus(item.status))}</span></td><td>${esc(item.novelty_count||0)}</td><td>${esc(item.payroll_count||0)}</td><td><div class="actions"><button class="small-button" type="button" data-select-period="${esc(item.id)}">Ver</button>${canPayroll&&item.status!=="closed"?`<button class="secondary small-button" type="button" data-edit-period="${esc(item.id)}">Editar</button>`:""}${canPayroll&&!["closed","cancelled"].includes(item.status)?`<button class="secondary small-button" type="button" data-close-period="${esc(item.id)}">Cerrar</button>`:""}${canAdmin&&item.status==="closed"?`<button class="secondary small-button" type="button" data-reopen-period="${esc(item.id)}">Reabrir</button>`:""}</div></td></tr>`).join("");
@@ -6231,7 +6363,7 @@
     try{await api("period-reopen",{method:"POST",body:{company_id:company.id,period_id:item.id}});await loadPeriods();setStatus("periodSaveStatus","Período reabierto. La próxima liquidación conservará la versión anterior y generará una rectificación.",true);}catch(err){setStatus("periodSaveStatus",err.message);}
   }
 
-  async function selectPeriod(id){stopPayrollJobPolling();activePayrollJob=null;payrollJobItems=[];arcaLiquidationValidation=null;activePeriodId=id;renderPeriods();await loadNovelties();await loadPayrolls();await loadPayrollJob();$("noveltiesCard").scrollIntoView({behavior:"smooth",block:"start"});}
+  async function selectPeriod(id){stopPayrollJobPolling();activePayrollJob=null;payrollJobItems=[];arcaLiquidationValidation=null;activePeriodId=id;renderPeriods();await loadNovelties();await loadPayrolls();await loadPayrollJob();refreshWorkspaceOverview();}
 
   async function loadNovelties(){
     const company=activeCompany(),period=activePeriod();if(!company||!period){novelties=[];renderNovelties();return;}
@@ -6239,24 +6371,60 @@
   }
 
   function renderNovelties(){
+    refreshWorkspaceOverview();
     const period=activePeriod(),canPayroll=["owner","admin","payroll"].includes(activeCompany()?.role||""),acceptsNovelties=period?.payroll_type==="monthly",canEdit=canPayroll&&period&&acceptsNovelties&&!["closed","cancelled"].includes(period.status);$("noveltyForm").classList.toggle("hidden",!canEdit);$("noveltiesEmpty").classList.toggle("hidden",!!period&&novelties.length>0);$("noveltiesEmpty").textContent=!period?"Seleccioná un período abierto o en borrador.":!acceptsNovelties?"El SAC no usa novedades nuevas: toma los importes reales de las liquidaciones mensuales guardadas.":novelties.length?"":"Todavía no hay novedades cargadas para este período.";$("noveltiesTableWrap").classList.toggle("hidden",!period||novelties.length===0);
     $("noveltiesTbody").innerHTML=novelties.map(item=>`<tr><td><strong>${esc(item.full_name)}</strong><span class="subtext">${esc(item.file_number)}</span></td><td>${esc(item.concept_name)}<span class="subtext">${esc(mapNoveltyType(item.concept_type))}</span></td><td>${esc(item.quantity)}</td><td class="amount">${item.metadata?.calculation_mode==="percentage"?`${esc(item.amount)}%`:money(item.amount)}</td><td>${esc(item.notes)}</td><td>${canEdit?`<div class="actions"><button class="secondary small-button" type="button" data-edit-novelty="${esc(item.id)}">Editar</button><button class="danger small-button" type="button" data-delete-novelty="${esc(item.id)}">Quitar</button></div>`:""}</td></tr>`).join("");
   }
 
+
+  // Novedades comunes o convencionales, segun la ficha del legajo.
+  function noveltyBranch(item){
+    const p=item?.profile||{};
+    if((p.payroll_scheme||"cct")!=="cct")return "MANUAL";
+    const rama=String(p.rama||"GENERAL").normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim().toUpperCase().replace(/\s+/g," ");
+    if(["FUNEBRE","SERVICIOS FUNEBRES"].includes(rama))return "FUNEBRES";
+    if(["AGUA","AGUAPOTABLE"].includes(rama))return "AGUA POTABLE";
+    return rama;
+  }
+  function noveltyAllowedForEmployee(type,item){
+    if(!item||!type)return false;
+    const branch=noveltyBranch(item);
+    if(type==="water_connections")return branch==="AGUA POTABLE";
+    if(type.startsWith("funeral_"))return branch==="FUNEBRES";
+    if(type.startsWith("tourism_title_")||type.startsWith("tourism_km_"))return branch==="TURISMO";
+    if(type.startsWith("cash_")||type==="window_dressing"||type.startsWith("km_driver_")||type.startsWith("km_helper_"))return ["GENERAL","CEREALES"].includes(branch);
+    if(type==="zone_percentage")return branch!=="MANUAL";
+    return true;
+  }
+  function noveltyTargets(){
+    return $("noveltyAllEmployees").checked&&!$("noveltyId").value
+      ? employees.filter(item=>item.status==="active")
+      : employees.filter(item=>String(item.id)===String($("noveltyEmployee").value));
+  }
+  function noveltyOptionsFor(targets,catalog){
+    return targets.length?catalog.filter(o=>targets.every(item=>noveltyAllowedForEmployee(o.value,item))):[];
+  }
+  function refreshNoveltyTypes(preferred,reset=false){
+    const select=$("noveltyType"),previous=preferred===undefined?select.value:preferred,targets=noveltyTargets(),allowed=noveltyOptionsFor(targets,noveltyTypeCatalog);
+    select.innerHTML='<option value="">Seleccionar novedad</option>'+allowed.map(o=>'<option value="'+esc(o.value)+'">'+esc(o.label)+'</option>').join("");
+    select.disabled=!targets.length;
+    select.value=allowed.some(o=>o.value===previous)?previous:"";
+    const scope=$("noveltyBranchHint");
+    if(scope)scope.textContent=!targets.length?"Seleccioná un empleado.":$("noveltyAllEmployees").checked?"Solo novedades aplicables a toda la nómina activa.":"Rama: "+noveltyBranch(targets[0])+". Se muestran únicamente novedades aplicables.";
+    if(reset&&select.value!==previous){$("noveltyName").value="";$("noveltyQuantity").value="";$("noveltyAmount").value="";}
+    if(reset)syncNoveltyCustomConcept();
+  }
   function mapNoveltyType(type){return ({overtime_50:"Horas extra 50%",overtime_100:"Horas extra 100%",night_hours:"Horas nocturnas",holiday:"Feriado trabajado",holiday_not_worked:"Feriado no trabajado",absence:"Ausencia injustificada",vacation_days:"Vacaciones gozadas",license:"Licencia sin goce / suspensión",commission:"Comisión",viaticos_nr:"Viáticos no remunerativos",zone_percentage:"Zona desfavorable (%)",water_connections:"Agua Potable: cantidad de conexiones",funeral_general:"Fúnebres: manipulación de cadáveres",funeral_other:"Fúnebres: resto del personal",funeral_driver:"Fúnebres: chofer / furgonero",funeral_clothing:"Fúnebres: indumentaria",tourism_title_tertiary:"Turismo: título terciario 2,5%",tourism_title_degree:"Turismo: licenciatura 5%",tourism_km_c4_under100:"Turismo C4: primeros 100 km",tourism_km_c4_over100:"Turismo C4: excedente de 100 km",tourism_km_c5_under100:"Turismo C5: primeros 100 km",tourism_km_c5_over100:"Turismo C5: excedente de 100 km",km_driver_under100:"KM chofer: primeros 100",km_driver_over100:"KM chofer: excedente de 100 km",km_helper_under100:"KM ayudante: primeros 100",km_helper_over100:"KM ayudante: excedente de 100 km",cash_handling_a:"Manejo de caja A",cash_handling_b:"Manejo de caja B",cash_handling_c:"Manejo de caja C",cash_shortage:"Faltante de caja",window_dressing:"Armado de vidriera",attendance:"Presentismo (registro anterior; no se suma)",advance:"Adelanto de sueldo",garnishment:"Embargo",bonus:"Premio / adicional",custom_concept:"Concepto del catálogo",other:"Otro concepto"})[type]||type||"";}
-  function clearNoveltyForm(){["noveltyId","noveltyName","noveltyQuantity","noveltyAmount","noveltyNotes"].forEach(id=>$(id).value="");if($("noveltyCustomConcept"))$("noveltyCustomConcept").value="";$("noveltyType").value="overtime_50";$("noveltyName").value=mapNoveltyType("overtime_50");$("noveltyAllEmployees").checked=false;$("noveltyAllEmployees").disabled=false;$("noveltyEmployee").disabled=false;$("noveltySaveBtn").textContent="Agregar novedad";$("noveltyCancelBtn").classList.add("hidden");syncNoveltyCustomConcept();}
-  function editNovelty(id){const item=novelties.find(row=>String(row.id)===String(id));if(!item)return;$("noveltyId").value=item.id;$("noveltyEmployee").value=item.employee_id;$("noveltyType").value=item.concept_type;$("noveltyName").value=item.concept_name;$("noveltyQuantity").value=item.quantity;$("noveltyAmount").value=item.amount;$("noveltyNotes").value=item.notes||"";if($("noveltyCustomConcept"))$("noveltyCustomConcept").value=item.metadata?.custom_concept_id||"";syncNoveltyCustomConcept();$("noveltyAllEmployees").checked=false;$("noveltyAllEmployees").disabled=true;$("noveltyEmployee").disabled=false;$("noveltySaveBtn").textContent="Guardar novedad";$("noveltyCancelBtn").classList.remove("hidden");}
+  function clearNoveltyForm(){["noveltyId","noveltyName","noveltyQuantity","noveltyAmount","noveltyNotes"].forEach(id=>$(id).value="");if($("noveltyCustomConcept"))$("noveltyCustomConcept").value="";$("noveltyAllEmployees").checked=false;$("noveltyAllEmployees").disabled=false;$("noveltyEmployee").disabled=false;refreshNoveltyTypes("overtime_50");$("noveltyName").value=mapNoveltyType($("noveltyType").value);$("noveltySaveBtn").textContent="Agregar novedad";$("noveltyCancelBtn").classList.add("hidden");syncNoveltyCustomConcept();}
+  function editNovelty(id){const item=novelties.find(row=>String(row.id)===String(id));if(!item)return;$("noveltyId").value=item.id;$("noveltyEmployee").value=item.employee_id;$("noveltyAllEmployees").checked=false;refreshNoveltyTypes(item.concept_type);$("noveltyName").value=item.concept_name;$("noveltyQuantity").value=item.quantity;$("noveltyAmount").value=item.amount;$("noveltyNotes").value=item.notes||"";if($("noveltyCustomConcept"))$("noveltyCustomConcept").value=item.metadata?.custom_concept_id||"";syncNoveltyCustomConcept();$("noveltyAllEmployees").checked=false;$("noveltyAllEmployees").disabled=true;$("noveltyEmployee").disabled=false;$("noveltySaveBtn").textContent="Guardar novedad";$("noveltyCancelBtn").classList.remove("hidden");}
   async function saveNovelty(){
     const company=activeCompany(),period=activePeriod();if(!company||!period)return setStatus("noveltySaveStatus","Seleccioná un período.");
     const allActive=$("noveltyAllEmployees").checked&&!$("noveltyId").value;
     const body={id:$("noveltyId").value||undefined,company_id:company.id,period_id:period.id,employee_id:$("noveltyEmployee").value,concept_type:$("noveltyType").value,concept_name:$("noveltyName").value.trim(),quantity:$("noveltyQuantity").value||0,amount:$("noveltyAmount").value||0,notes:$("noveltyNotes").value.trim()};
     if(body.concept_type==="custom_concept"){body.custom_concept_id=$("noveltyCustomConcept").value;body.metadata={custom_concept_id:body.custom_concept_id};if(!body.custom_concept_id)return setStatus("noveltySaveStatus","Seleccioná un concepto del catálogo.");const ownConcept=customConcepts.find(item=>String(item.id)===String(body.custom_concept_id));if(ownConcept?.calculation_mode==="percentage"&&(Number(body.amount)<=0||Number(body.amount)>100))return setStatus("noveltySaveStatus","El porcentaje debe ser mayor a 0 y no superar 100.");}
     if((!body.employee_id&&!allActive)||!body.concept_name)return setStatus("noveltySaveStatus","Seleccioná empleado y completá el concepto.");
-    const targetEmployees=allActive?employees.filter(item=>item.status==="active"):[employees.find(item=>String(item.id)===String(body.employee_id))].filter(Boolean);
-    const type=body.concept_type,branchOf=item=>String(item?.profile?.rama||"GENERAL").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
-    const allowed=type==="water_connections"?["AGUA POTABLE"]:type.startsWith("funeral_")?["FUNEBRES"]:(type.startsWith("tourism_title_")||type.startsWith("tourism_km_"))?["TURISMO"]:(type.startsWith("cash_")||type==="window_dressing"||type.startsWith("km_driver_")||type.startsWith("km_helper_"))?["GENERAL","CEREALES"]:[];
-    const invalidTarget=allowed.length&&targetEmployees.find(item=>!allowed.includes(branchOf(item)));
-    if(invalidTarget)return setStatus("noveltySaveStatus",`Esta novedad corresponde únicamente a ${allowed.join(" o ")}. ${invalidTarget.full_name} pertenece a otra rama.`);
+    const targetEmployees=noveltyTargets();
+    if(!body.concept_type||!noveltyTypeCatalog.some(o=>o.value===body.concept_type)||!targetEmployees.length||!targetEmployees.every(item=>noveltyAllowedForEmployee(body.concept_type,item)))return setStatus("noveltySaveStatus","Seleccioná una novedad aplicable a los empleados seleccionados.");
     if(body.concept_type==="water_connections"&&Number(body.quantity||0)<=0)return setStatus("noveltySaveStatus","Informá la cantidad de conexiones en Cantidad / unidades.");
     if(body.concept_type==="zone_percentage"&&(Number(body.quantity||0)<=0||Number(body.quantity||0)>100))return setStatus("noveltySaveStatus","Informá un porcentaje de Zona desfavorable mayor a 0 y hasta 100 en Cantidad / unidades / porcentaje.");
     if(body.concept_type.startsWith("tourism_km_")&&Number(body.quantity||0)<=0)return setStatus("noveltySaveStatus","Informá los kilómetros en Cantidad / unidades / porcentaje.");
@@ -6288,6 +6456,7 @@
   }
 
   function renderPayrolls(){
+    refreshWorkspaceOverview();
     const period=activePeriod(),canPayroll=["owner","admin","payroll"].includes(activeCompany()?.role||""),supported=["monthly","sac","vacation","final"].includes(period?.payroll_type||""),canCalculate=canPayroll&&period&&supported&&!["closed","cancelled"].includes(period.status),jobRunning=["pending","processing","retrying"].includes(activePayrollJob?.status||""),labels={monthly:"Liquidar nómina",sac:"Liquidar SAC desde recibos guardados",vacation:"Liquidar vacaciones",final:"Calcular liquidación final"};$("batchCalculateBtn").disabled=!canCalculate||jobRunning||employees.filter(item=>item.status==="active").length===0;$("batchCalculateBtn").textContent=labels[period?.payroll_type]||"Liquidar";$("batchPrintAllBtn").disabled=payrolls.length===0;$("batchExcelBtn").disabled=payrolls.length===0;$("batchPeriodText").textContent=period?`${period.label||formatPeriod(period.period)} · ${mapPeriodType(period.payroll_type)} · ${mapPeriodStatus(period.status)}${period.payroll_type==="monthly"?" · Concilia automáticamente los adelantos de vacaciones guardados":period.payroll_type==="sac"?" · Base: mejor liquidación mensual guardada del semestre":period.payroll_type==="vacation"?" · Base: último recibo mensual guardado":period.payroll_type==="final"?" · Base y SAC proporcional: liquidaciones guardadas":""}`:"Seleccioná un período.";$("batchEmpty").classList.toggle("hidden",payrolls.length>0);$("batchTableWrap").classList.toggle("hidden",payrolls.length===0);
     $("batchTbody").innerHTML=payrolls.map(item=>{const indemnity=Number(item?.result?.totales?.ind||0),version=Math.max(1,Number(item.version||1)),versionText=version>1?` · Rectificada v${version}`:` · v${version}`;return `<tr><td><strong>${esc(item.full_name)}</strong><span class="subtext">CUIL ${esc(item.cuil)}${esc(versionText)}</span></td><td class="amount">${money(item.remunerative)}</td><td class="amount">${money(item.non_remunerative)}</td><td class="amount">${money(indemnity)}</td><td class="amount">${money(item.deductions)}</td><td class="amount"><strong>${money(item.net_amount)}</strong></td><td><button class="secondary small-button" type="button" data-print-payroll="${esc(item.id)}">PDF individual</button></td></tr>`;}).join("");
   }
@@ -6312,7 +6481,7 @@
       const data=await api("job-status",{params:{company_id:company.id,period_id:period.id,job_id:jobId}});
       activePayrollJob=data.job||null;payrollJobItems=data.items||[];payrollQueueRunning=payrollJobRunning();renderPayrollJob();
       if(payrollQueueRunning)payrollJobPollTimer=setTimeout(()=>loadPayrollJob(activePayrollJob?.id||""),2500);
-      else if(activePayrollJob){await loadPayrolls();await loadSubscription();await loadArcaConcepts();await validateArcaLiquidation(false);}
+      else if(activePayrollJob){await loadPayrolls();await loadSubscription();}
     }catch(err){activePayrollJob=null;payrollJobItems=[];payrollQueueRunning=false;renderPayrollJob();if(!/inexistente/i.test(err.message))setStatus("batchStatus",err.message);}
   }
 
@@ -6336,9 +6505,17 @@
   function payrollGroupKey(label){const value=String(label||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();if(/INSSJP|PAMI/.test(value))return "pami";if(/OBRA SOCIAL|OSECAC/.test(value))return "obra";if(/SCVO|SEGURO DE VIDA OBLIGATORIO|DEC 1567|SEGURO VIDA ART\.?\s*97|CCT 130\/75/.test(value))return "scvo";if(/FAECYS|SIND|INACAP|INCATUR|INCAGRO|ESTRELLA/.test(value))return "sindical";if(/ART VARIABLE|FFEP|ART FIJO/.test(value))return "art";return "seguridad";}
   function employerContributions(data){const src=data?.contribuciones_empleador||data?.contribuciones||{},items=Array.isArray(src.items)?src.items:[],total=Number(src.total??data?.totales?.contribuciones_empleador??0)||0,rem=Number(data?.totales?.rem||0),nr=Number(data?.totales?.nr||0),cost=Number(src.costo_laboral_total??data?.totales?.costo_laboral_total??0)||(rem+nr+total);return {items,total,cost};}
   function payrollAnexoModel(data){const totals=data?.totales||{},contrib=employerContributions(data),rem=Number(totals.rem||0),nr=Number(totals.nr||0),ind=Number(totals.ind||0),ded=Number(totals.ded||0),net=Number(totals.neto??(rem+nr+ind-ded)),groups={sindical:{employer:0,worker:0},seguridad:{employer:0,worker:0},obra:{employer:0,worker:0},pami:{employer:0,worker:0},art:{employer:0,worker:0},scvo:{employer:0,worker:0}};(Array.isArray(data?.items)?data.items:[]).forEach(item=>{const amount=Number(item?.d||0);if(amount)groups[payrollGroupKey(item?.concepto||"")].worker+=amount;});contrib.items.forEach(item=>{const amount=Number(item?.importe??item?.monto??item?.total??0);if(amount)groups[payrollGroupKey(item?.concepto||item?.label||"")].employer+=amount;});Object.values(groups).forEach(group=>{group.employer=Math.round(group.employer*100)/100;group.worker=Math.round(group.worker*100)/100;});return {rem,nr,ind,ded,net,cost:contrib.cost,groups,contrib};}
-  function payrollReceiptSubtitle(record){const period=activePeriod(),base=record?.result?.base_sac;if(period?.payroll_type==="sac"&&base)return `SAC calculado sobre la liquidación guardada ${formatPeriod(base.periodo)} · Mejor remuneración: ${money(base.total)} · Proporción: ${(Number(base.factor||0)*100).toFixed(2)}%`;if(period?.payroll_type==="vacation")return `Vacaciones calculadas con divisor 25 sobre el último recibo mensual guardado`;if(period?.payroll_type==="final"){const cause=String(period?.parameters?.termination_cause||record?.result?.tipo||""),causeLabel={RENUNCIA:"Renuncia",DESPIDO_SIN_CAUSA:"Despido sin causa",FALLECIMIENTO:"Fallecimiento"}[cause]||cause;return `Liquidación final · Causa: ${causeLabel} · SAC proporcional calculado desde remuneraciones guardadas`;}return `Detalle de costos y composición salarial vigente · ${period?.label||formatPeriod(period?.period)}`;}
-  function buildReceiptIdentity(record){const company=activeCompany()||{},employee=employees.find(item=>String(item.id)===String(record.employee_id))||{},period=activePeriod()||{},version=Math.max(1,Number(record?.version||1)),address=company.address||{},settings=company.settings||{},profile=employee.profile||{},addressLine=[address.street,address.number,address.floor,address.postal_code].filter(Boolean).join(" "),locationLine=[address.city,address.province].filter(Boolean).join(" · "),logoSource=settings.logo_image||settings.logo_url||"",logo=logoSource?`<img class="receipt-company-logo" src="${esc(logoSource)}" alt="Logo de ${esc(company.legal_name||"la empresa")}">`:"",documentTitle=({sac:"RECIBO DE SUELDO ANUAL COMPLEMENTARIO",vacation:"RECIBO DE VACACIONES",final:"RECIBO DE LIQUIDACIÓN FINAL"})[period.payroll_type]||"RECIBO DE HABERES";return `<div class="receipt-identity"><div class="receipt-head"><div class="receipt-company-logo-wrap">${logo}</div><div class="receipt-company-center"><div class="receipt-document-title">${documentTitle}</div><div class="receipt-company-name">${esc(company.legal_name||"Empresa")}</div>${addressLine?`<div>${esc(addressLine)}</div>`:""}${locationLine?`<div>${esc(locationLine)}</div>`:""}${settings.activity?`<div>${esc(settings.activity)}</div>`:""}</div><div class="receipt-company-meta"><div><strong>CUIT:</strong> ${esc(company.cuit||"")}</div>${settings.employer_registration?`<div><strong>Inscripción:</strong> ${esc(settings.employer_registration)}</div>`:""}${settings.establishment?`<div><strong>Establecimiento:</strong> ${esc(settings.establishment)}</div>`:""}<div><strong>Versión:</strong> v${version}${version>1?" · RECTIFICADA":""}</div></div></div><div class="receipt-period-grid"><div><span>PERÍODO ABONADO</span><strong>${esc(formatPeriod(period.period))}</strong></div><div><span>DESCRIPCIÓN DEL PAGO</span><strong>${esc(period.label||formatPeriod(period.period))}</strong></div><div><span>FECHA DE PAGO</span><strong>${esc(period.payment_date||"")}</strong></div><div><span>LUGAR DE PAGO</span><strong>${esc(period.payment_place||settings.payment_place||"")}</strong></div></div><div class="receipt-employee-grid"><div><span>LEGAJO</span><strong>${esc(employee.file_number||"")}</strong></div><div class="employee-name"><span>APELLIDO Y NOMBRE DEL EMPLEADO</span><strong>${esc(employee.full_name||record.full_name||"")}</strong></div><div><span>CUIL</span><strong>${esc(employee.cuil||record.cuil||"")}</strong></div><div><span>FECHA DE INGRESO</span><strong>${esc(employee.start_date||"")}</strong></div></div><div class="receipt-labor-grid"><div><span>CATEGORÍA</span><strong>${esc(employee.category||"")}</strong></div><div><span>CONVENIO</span><strong>${esc(profile.agreement||settings.agreement||"")}</strong></div><div><span>OBRA SOCIAL</span><strong>${esc(profile.health_insurance_name||"No informada")}</strong></div></div></div>`;}
-  function buildReceiptSignatures(record){const company=activeCompany()||{},employee=employees.find(item=>String(item.id)===String(record.employee_id))||{},period=activePeriod()||{},settings=company.settings||{},signature=settings.signature_enabled&&settings.signature_image?`<img class="receipt-employer-signature" src="${esc(settings.signature_image)}" alt="Firma del empleador">`:"";return `<div class="receipt-ack">Recibí conforme la liquidación correspondiente al período indicado y su detalle de haberes, descuentos y composición del costo laboral.</div><div class="receipt-signatures"><div><div class="receipt-signature-image-slot"></div><div class="receipt-sign-line"></div><strong>Firma del empleado</strong><span>${esc(employee.full_name||record.full_name||"")}</span><span>CUIL ${esc(employee.cuil||record.cuil||"")}</span></div><div><div class="receipt-signature-image-slot">${signature}</div><div class="receipt-sign-line"></div><strong>Firma del empleador</strong><span>${esc(company.legal_name||"")}</span><span>CUIT ${esc(company.cuit||"")}</span></div></div>${settings.receipt_legend?`<div class="receipt-legend">${esc(settings.receipt_legend)}</div>`:""}<div class="receipt-place-date">Lugar y fecha: ${esc(period.payment_place||settings.payment_place||"")} · ${esc(period.payment_date||"")}</div>`;}
+  function payrollReceiptSubtitle(record){const {period}=receiptSnapshot(record),base=record?.result?.base_sac;if(period?.payroll_type==="sac"&&base)return `SAC calculado sobre la liquidación guardada ${formatPeriod(base.periodo)} · Mejor remuneración: ${money(base.total)} · Proporción: ${(Number(base.factor||0)*100).toFixed(2)}%`;if(period?.payroll_type==="vacation")return `Vacaciones calculadas con divisor 25 sobre el último recibo mensual guardado`;if(period?.payroll_type==="final"){const cause=String(period?.parameters?.termination_cause||record?.result?.tipo||""),causeLabel={RENUNCIA:"Renuncia",DESPIDO_SIN_CAUSA:"Despido sin causa",FALLECIMIENTO:"Fallecimiento"}[cause]||cause;return `Liquidación final · Causa: ${causeLabel} · SAC proporcional calculado desde remuneraciones guardadas`;}return `Detalle de costos y composición salarial vigente · ${period?.label||formatPeriod(period?.period)}`;}
+  function receiptSnapshot(record){
+    const inputs=record?.inputs||{}, historical=!!(inputs.company_snapshot&&inputs.employee_snapshot&&inputs.period_snapshot);
+    const decode=(value)=>{try{return typeof value==="string"?JSON.parse(value)||{}:value||{}}catch(_){return {}}};
+    const company=historical?{...inputs.company_snapshot,address:decode(inputs.company_snapshot.address??inputs.company_snapshot.address_json),settings:decode(inputs.company_snapshot.settings??inputs.company_snapshot.settings_json)}:{...(activeCompany()||{}),settings:{...((activeCompany()||{}).settings||{}),signature_enabled:false}};
+    const employee=historical?{...inputs.employee_snapshot,profile:decode(inputs.employee_snapshot.profile??inputs.employee_snapshot.profile_json)}:(employees.find(item=>String(item.id)===String(record.employee_id))||{});
+    const period=historical?inputs.period_snapshot:{...(activePeriod()||{}),period:record.period||activePeriod()?.period,payroll_type:record.payroll_type||activePeriod()?.payroll_type};
+    return {company,employee,period,historical};
+  }
+  function buildReceiptIdentity(record){const {company,employee,period,historical}=receiptSnapshot(record),version=Math.max(1,Number(record?.version||1)),address=company.address||{},settings=company.settings||{},profile=employee.profile||{},addressLine=[address.street,address.number,address.floor,address.postal_code].filter(Boolean).join(" "),locationLine=[address.city,address.province].filter(Boolean).join(" · "),logoSource=settings.logo_image||settings.logo_url||"",logo=logoSource?`<img class="receipt-company-logo" src="${esc(logoSource)}" alt="Logo de ${esc(company.legal_name||"la empresa")}">`:"",documentTitle=({sac:"RECIBO DE SUELDO ANUAL COMPLEMENTARIO",vacation:"RECIBO DE VACACIONES",final:"RECIBO DE LIQUIDACIÓN FINAL"})[period.payroll_type]||"RECIBO DE HABERES";return `<div class="receipt-identity">${historical?"":`<div style="padding:2mm;font-size:8px;color:#92400e">Antecedente sin copia histórica de los datos del recibo. Verificar antes de emitir; no se inserta firma actual.</div>`}<div class="receipt-head"><div class="receipt-company-logo-wrap">${logo}</div><div class="receipt-company-center"><div class="receipt-document-title">${documentTitle}</div><div class="receipt-company-name">${esc(company.legal_name||"Empresa")}</div>${addressLine?`<div>${esc(addressLine)}</div>`:""}${locationLine?`<div>${esc(locationLine)}</div>`:""}${settings.activity?`<div>${esc(settings.activity)}</div>`:""}</div><div class="receipt-company-meta"><div><strong>CUIT:</strong> ${esc(company.cuit||"")}</div>${settings.employer_registration?`<div><strong>Inscripción:</strong> ${esc(settings.employer_registration)}</div>`:""}${settings.establishment?`<div><strong>Establecimiento:</strong> ${esc(settings.establishment)}</div>`:""}</div></div><div class="receipt-period-grid"><div><span>PERÍODO ABONADO</span><strong>${esc(formatPeriod(period.period))}</strong></div><div><span>DESCRIPCIÓN DEL PAGO</span><strong>${esc(period.label||formatPeriod(period.period))}</strong></div><div><span>FECHA DE PAGO</span><strong>${esc(period.payment_date||"")}</strong></div><div><span>LUGAR DE PAGO</span><strong>${esc(period.payment_place||settings.payment_place||"")}</strong></div></div><div class="receipt-employee-grid"><div><span>LEGAJO</span><strong>${esc(employee.file_number||"")}</strong></div><div class="employee-name"><span>APELLIDO Y NOMBRE DEL EMPLEADO</span><strong>${esc(employee.full_name||record.full_name||"")}</strong></div><div><span>CUIL</span><strong>${esc(employee.cuil||record.cuil||"")}</strong></div><div><span>FECHA DE INGRESO</span><strong>${esc(employee.start_date||"")}</strong></div></div><div class="receipt-labor-grid"><div><span>CATEGORÍA / JORNADA</span><strong>${esc(employee.category||"")}${profile.weekly_hours?" · "+esc(profile.weekly_hours)+" h/sem":""}</strong></div><div><span>CONVENIO</span><strong>${esc(profile.agreement||settings.agreement||"")}</strong></div><div><span>OBRA SOCIAL</span><strong>${esc(profile.health_insurance_name||"No informada")}</strong></div></div></div>`;}
+  function buildReceiptSignatures(record){const {company,employee,period,historical}=receiptSnapshot(record),settings=company.settings||{},signature=settings.signature_enabled&&settings.signature_image?`<img class="receipt-employer-signature" src="${esc(settings.signature_image)}" alt="Firma del empleador">`:"";return `<div class="receipt-ack">Recibí conforme la liquidación correspondiente al período indicado y su detalle de haberes, descuentos y composición del costo laboral.</div><div class="receipt-signatures"><div><div class="receipt-signature-image-slot"></div><div class="receipt-sign-line"></div><strong>Firma del empleado</strong><span>${esc(employee.full_name||record.full_name||"")}</span><span>CUIL ${esc(employee.cuil||record.cuil||"")}</span></div><div><div class="receipt-signature-image-slot">${signature}</div><div class="receipt-sign-line"></div><strong>Firma del empleador</strong>${settings.signer_name?`<span>${esc(settings.signer_name)} · ${esc(settings.signer_role||"")}</span>`:""}<span>${esc(company.legal_name||"")}</span><span>CUIT ${esc(company.cuit||"")}</span></div></div>${settings.receipt_legend?`<div class="receipt-legend">${esc(settings.receipt_legend)}</div>`:""}<div class="receipt-place-date">Lugar y fecha: ${esc(period.payment_place||settings.payment_place||"")} · ${esc(period.payment_date||"")}</div>`;}
   function buildCurrentReceiptModel(record){const data=record.result||{},model=payrollAnexoModel(data),total=group=>Number(group?.employer||0)+Number(group?.worker||0),amount=item=>Number(item?.importe??item?.monto??item?.total??0),earning=item=>Number(item?.r||0)+Number(item?.n||0)+Number(item?.i||0),deduction=item=>Number(item?.d||0),concept=item=>normalizeFAECYSConcept(item?.concepto||item?.label||""),unit=item=>{const match=concept(item).match(/\(([\d.,]+)%\)/);return match?`${match[1]}%`:item?.unidad??item?.cantidad??"";},base=item=>{const value=item?.base_num??item?.base??"";return typeof value==="number"?money(value):esc(value);},rows=(items,getAmount)=>{const clean=(items||[]).filter(item=>concept(item)||getAmount(item));return clean.length?clean.map(item=>`<tr><td>${esc(concept(item)||"Etc..")}</td><td>${esc(unit(item))}</td><td>${base(item)}</td><td>${money(getAmount(item))}</td></tr>`).join(""):`<tr><td>Etc..</td><td></td><td></td><td>${money(0)}</td></tr>`;},items=Array.isArray(data.items)?data.items:[],block=(label,group,showWorker=true)=>`<div class="anexo-cost-block"><div><strong>${esc(label)}</strong><strong>${money(total(group))}</strong></div><div><span>Empleador</span><span>${money(group?.employer||0)}</span></div>${showWorker?`<div><span>Trabajador</span><span>${money(group?.worker||0)}</span></div>`:""}</div>`,chartValues=[{label:"Sueldo Neto",color:"#4f81bd",amount:model.net},{label:"Seguridad Social",color:"#c0504d",amount:total(model.groups.seguridad)},{label:"Costo Sindical",color:"#9bbb59",amount:total(model.groups.sindical)},{label:"Obra Social",color:"#8064a2",amount:total(model.groups.obra)},{label:"PAMI",color:"#4bacc6",amount:total(model.groups.pami)},{label:"ART",color:"#f79646",amount:total(model.groups.art)}],chartBase=chartValues.reduce((sum,item)=>sum+Math.max(0,item.amount),0)||chartValues.length,polar=(cx,cy,radius,degrees)=>{const angle=(degrees-90)*Math.PI/180;return {x:cx+radius*Math.cos(angle),y:cy+radius*Math.sin(angle)};};let accumulated=0;const slices=chartValues.map(item=>{const draw=chartValues.reduce((sum,row)=>sum+Math.max(0,row.amount),0)?Math.max(0,item.amount):1,degrees=draw/chartBase*360,start=accumulated,end=accumulated+degrees,mid=start+degrees/2;accumulated=end;const offset=polar(0,0,7,mid),cx=80+offset.x,cy=86+offset.y,p1=polar(cx,cy,54,start),p2=polar(cx,cy,54,end),pos=polar(cx,cy,34,mid),large=degrees>180?1:0,pct=Math.round(draw/chartBase*100);return `<g><path d="M ${cx.toFixed(2)} ${cy.toFixed(2)} L ${p1.x.toFixed(2)} ${p1.y.toFixed(2)} A 54 54 0 ${large} 1 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)} Z" fill="${item.color}" stroke="#fff" stroke-width="3"/><text x="${pos.x.toFixed(2)}" y="${pos.y.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="10" font-weight="700">${pct}%</text></g>`;}).join(""),legend=chartValues.map(item=>`<span><i style="background:${item.color}"></i>${esc(item.label)}</span>`).join("");return `<section class="sheet"><div class="admin-sheet anexo-cost-sheet">${buildReceiptIdentity(record)}<div class="anexo-desc">${esc(payrollReceiptSubtitle(record))}</div><div class="anexo-table-title"><span>COSTO TOTAL EMPLEADOR</span><strong>${money(model.cost)}</strong></div><table class="anexo-main-table"><thead><tr><th>CONCEPTO</th><th>UNIDAD</th><th>BASE</th><th>MONTO</th></tr></thead><tbody>${rows(model.contrib.items,amount)}</tbody></table><div class="anexo-table-title"><span>SUB TOTAL CONTRIBUCIONES EMPLEADOR</span><strong>${money(model.contrib.total)}</strong></div><div class="anexo-table-title"><span>${model.ind?"TOTAL HABERES E INDEMNIZACIONES":"SUELDO BRUTO"}</span><strong>${money(model.rem+model.nr+model.ind)}</strong></div><table class="anexo-main-table anexo-bruto-table"><thead><tr><th>CONCEPTO</th><th>UNIDAD</th><th>BASE</th><th>MONTO</th></tr></thead><tbody>${rows(items.filter(item=>earning(item)),earning)}${rows(items.filter(item=>deduction(item)),deduction)}</tbody></table><div class="anexo-band"><span>COMPOSICIÓN SALARIAL:</span><span>Remunerativo: ${money(model.rem)}</span><span>No Remunerativo: ${money(model.nr)}</span><span>Indemnizatorio: ${money(model.ind)}</span><span>Descuentos: ${money(model.ded)}</span></div><div class="anexo-neto"><span>SUELDO NETO $</span><strong>${money(model.net)}</strong></div><div class="anexo-main"><div><div class="anexo-detail-title">Detalle de la composición salarial</div><div class="anexo-cost-grid"><div>${block("Total Costo Sindical",model.groups.sindical)}${block("Total Seguridad Social",model.groups.seguridad)}${block("Total Obra Social:",model.groups.obra)}</div><div>${block("Total costo INSSJP:",model.groups.pami)}${block("Total costo ART:",model.groups.art,false)}${block("Total Costo SCVO:",model.groups.scvo)}</div></div><div class="anexo-note">Nota: Seguridad social del empleador incluye SIPA, Fondo Nacional de Empleo y Asignaciones Familiares.</div></div><div class="anexo-chart-card"><div class="anexo-chart-title">Costo total empleador</div><div class="anexo-legend">${legend}</div><svg class="anexo-pie-svg" viewBox="0 0 160 160" aria-hidden="true">${slices}</svg></div></div>${buildReceiptSignatures(record)}</div></section>`;}
   function printPayrolls(id=""){const selected=id?payrolls.filter(item=>String(item.id)===String(id)):payrolls;if(!selected.length)return setStatus("batchStatus","No hay recibos para imprimir.");const period=activePeriod();if(String(period?.period||"")<"202606")return setStatus("batchStatus","El modelo reglamentario se aplica desde junio de 2026.");const popup=window.open("","_blank");if(!popup)return setStatus("batchStatus","El navegador bloqueó la ventana de impresión.");popup.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Recibos ${esc(period?.label||formatPeriod(period?.period))}</title><style>@page{size:A4;margin:6mm}*{box-sizing:border-box}body{margin:0;background:#fff;color:#111}.sheet{width:198mm;min-height:272mm;margin:0 auto;break-after:page}.sheet:last-child{break-after:auto}.admin-sheet{font:11px/1.28 Arial,Helvetica,sans-serif;color:#111827}.anexo-cost-sheet{width:198mm;border:.5mm solid #4b4b4b;background:#fff;font-family:Arial,Helvetica,sans-serif;color:#111;padding:0}.receipt-head{display:grid;grid-template-columns:25mm 1fr 48mm;gap:3mm;align-items:center;padding:2mm 2.5mm;border-bottom:.35mm solid #555;min-height:20mm}.receipt-company-logo-wrap{display:flex;align-items:center;justify-content:center;min-height:16mm}.receipt-company-logo{display:block;max-width:24mm;max-height:16mm;object-fit:contain}.receipt-company-center{text-align:center;font-size:7px;line-height:1.28}.receipt-document-title{font-size:15px;font-weight:900;margin-bottom:.7mm}.receipt-company-name{font-size:11px;font-weight:900;margin-bottom:.5mm}.receipt-company-meta{text-align:right;font-size:7px;line-height:1.45}.receipt-period-grid{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;border-bottom:.35mm solid #555}.receipt-employee-grid{display:grid;grid-template-columns:.7fr 2.1fr 1.15fr 1fr;border-bottom:.35mm solid #555}.receipt-labor-grid{display:grid;grid-template-columns:1fr 1fr 1.45fr;border-bottom:.35mm solid #555}.receipt-period-grid>div,.receipt-employee-grid>div,.receipt-labor-grid>div{padding:1mm 1.2mm;text-align:center;border-right:.25mm solid #777;min-height:8mm}.receipt-period-grid>div:last-child,.receipt-employee-grid>div:last-child,.receipt-labor-grid>div:last-child{border-right:0}.receipt-identity span{display:block;font-size:5.5px;font-weight:800;margin-bottom:.6mm}.receipt-identity strong{display:block;font-size:7.2px}.anexo-desc{font-size:7px;font-weight:700;padding:.9mm 1.5mm;border-bottom:.45mm solid #555}.anexo-table-title{display:grid;grid-template-columns:1fr 32mm;align-items:center;background:#d9d9d9;border-bottom:.45mm solid #555;font-size:9px;font-weight:900;text-align:center}.anexo-table-title span,.anexo-table-title strong{padding:.75mm 1.5mm}.anexo-table-title strong{text-align:right;border-left:.25mm solid #777}.anexo-main-table{width:100%;border-collapse:collapse;table-layout:fixed;border-bottom:.45mm solid #555}.anexo-main-table th,.anexo-main-table td{padding:.55mm 1mm;font-size:6.6px;line-height:1.12;border-right:.25mm solid #777}.anexo-main-table th{background:#d9d9d9;border-bottom:.25mm solid #777;text-align:center;font-size:5.3px;font-weight:900}.anexo-main-table th:nth-child(1),.anexo-main-table td:nth-child(1){width:34%;text-align:left}.anexo-main-table th:nth-child(2),.anexo-main-table td:nth-child(2){width:12%;text-align:right}.anexo-main-table th:nth-child(3),.anexo-main-table td:nth-child(3){width:24%;text-align:right}.anexo-main-table th:nth-child(4),.anexo-main-table td:nth-child(4){width:30%;text-align:right;border-right:0}.anexo-main-table tbody{height:27mm}.anexo-main-table tbody tr:last-child td{padding-bottom:1.2mm}.anexo-bruto-table tbody{height:31mm}.anexo-band{display:grid;grid-template-columns:1.1fr 1fr 1.2fr 1.1fr 1fr;align-items:center;background:#d9d9d9;border-bottom:.45mm solid #555;font-size:9px;font-weight:800}.anexo-band span{padding:.8mm 1.2mm;border-right:.25mm solid #777;text-align:right}.anexo-band span:first-child{text-align:left}.anexo-band span:last-child{border-right:0}.anexo-neto{display:grid;grid-template-columns:1fr 38mm;align-items:center;background:#d9d9d9;border-bottom:.45mm solid #555;font-size:11px;font-weight:900}.anexo-neto span{text-align:center}.anexo-neto span,.anexo-neto strong{padding:1mm 1.5mm}.anexo-neto strong{text-align:right}.anexo-main{display:grid;grid-template-columns:1fr 52mm;gap:2.5mm;padding:1.4mm 2mm 1mm}.anexo-detail-title{text-align:center;text-decoration:underline;font-size:9px;font-weight:900;margin-bottom:1mm}.anexo-cost-grid{display:grid;grid-template-columns:1fr 1fr;gap:6mm}.anexo-cost-block{font-size:7.2px;margin-bottom:1.7mm}.anexo-cost-block div{display:grid;grid-template-columns:1fr 20mm;gap:1mm;margin:.25mm 0}.anexo-cost-block div:first-child{font-weight:900}.anexo-cost-block strong:last-child,.anexo-cost-block span:last-child{text-align:right}.anexo-note{font-size:6.5px;margin-top:.5mm}.anexo-chart-card{min-height:36mm;border:.25mm solid #d9d9d9;border-radius:2mm;padding:1.2mm}.anexo-chart-title{text-align:center;font-size:10px;margin-bottom:.5mm}.anexo-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:.6mm 1mm;font-size:5px;margin-bottom:.5mm}.anexo-legend span{display:inline-flex;align-items:center;gap:.4mm}.anexo-legend i{display:inline-block;width:1.3mm;height:1.3mm}.anexo-pie-svg{display:block;width:28mm;height:28mm;margin:.5mm auto 0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}.receipt-ack{border-top:.35mm solid #555;padding:1.2mm 2.5mm .8mm;font-size:6.2px;text-align:center}.receipt-signatures{display:grid;grid-template-columns:1fr 1fr;gap:25mm;padding:2mm 14mm 1.5mm;text-align:center}.receipt-signatures>div{display:grid;gap:.3mm;font-size:6.2px}.receipt-signature-image-slot{height:12mm;display:flex;align-items:flex-end;justify-content:center}.receipt-employer-signature{display:block;max-width:44mm;max-height:12mm;object-fit:contain}.receipt-sign-line{border-top:.3mm solid #111;margin-bottom:.8mm}.receipt-signatures strong{font-size:7px}.receipt-signatures span{font-size:5.8px}.receipt-legend{text-align:center;font-size:5.8px;padding:0 3mm .8mm}.receipt-place-date{text-align:center;font-size:5.8px;padding-bottom:.8mm}.anexo-brand-footer{text-align:center;font-size:8px;font-weight:800;margin:.6mm 0 1mm}@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body>${selected.map(buildCurrentReceiptModel).join("")}<script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script></body></html>`);popup.document.close();}
 
@@ -6367,7 +6544,33 @@
     if(!session?.is_platform_admin)return;try{const data=await api("admin-companies");renderAdminCompanies(data.items||[]);}catch(err){setStatus("adminStatus",err.message);}
   }
 
+  let adminProjectionRows=[];
+  function projectionModel(items,rate,type="",now=new Date()){
+    const groups=new Map(),seen=new Set(),activeAccounts=new Set();
+    let firms=0,workers=0,currentFirms=0,currentWorkers=0,expired=0;
+    for(const row of items){
+      const key=String(row.cuit||row.id||"").replace(/[^a-zA-Z0-9]/g,""),kind=["empresa","estudio","empleado","sindicato"].includes(row.owner_account_type)?row.owner_account_type:"sin_perfil";
+      if(!key||seen.has(key)||kind==="sindicato"||(type&&kind!==type))continue;
+      seen.add(key);
+      const n=Math.max(0,Math.trunc(Number(row.active_employee_count)||0)),owner=String(row.owner_user_id||row.owner_email||row.id);
+      if(row.status==="active"){if(!row.subscription_ends_at||new Date(String(row.subscription_ends_at).replace(" ","T")+(String(row.subscription_ends_at).includes("Z")?"":"Z"))>=now){currentFirms++;currentWorkers+=n;}continue;}
+      if(row.status!=="trial")continue;
+      const end=row.trial_ends_at?new Date(String(row.trial_ends_at).replace(" ","T")+(String(row.trial_ends_at).includes("Z")?"":"Z")):null;
+      if(!end||!Number.isFinite(end.getTime())||end<now){expired++;continue;}
+      firms++;workers+=n;activeAccounts.add(owner);
+      const g=groups.get(kind)||{kind,clients:new Set(),firms:0,workers:0};
+      g.clients.add(owner);g.firms++;g.workers+=n;groups.set(kind,g);
+    }
+    return {groups:[...groups.values()],clients:activeAccounts.size,firms,workers,currentFirms,currentWorkers,expired,potential:workers*rate};
+  }
+  function renderProjection(){
+    const raw=$("projectionRate").value,r=Number(raw),valid=raw!==""&&Number.isFinite(r)&&r>=0,m=projectionModel(adminProjectionRows,valid?r:0,$("projectionType").value),labels={empresa:"Empresa",estudio:"Estudio contable",empleado:"Profesional / empleado",sin_perfil:"Sin clasificar"};
+    $("projectionSummary").textContent=`${m.clients} clientes en prueba · ${m.firms} empresas únicas · ${m.workers} legajos activos · Potencial mensual: ${valid?money(m.potential):"Ingresar tarifa"} · ${m.expired} pruebas vencidas/sin fecha. Activos: ${m.currentFirms} empresas, ${m.currentWorkers} legajos (sin inferir cobros).`;
+    $("projectionGroups").innerHTML=m.groups.map(g=>`<tr><td>${esc(labels[g.kind]||g.kind)}</td><td>${g.clients.size}</td><td>${g.firms}</td><td>${g.workers}</td><td>${valid?money(g.workers*r):"—"}</td></tr>`).join("");
+    $("projectionScenarios").textContent=valid?[.25,.5,.75,1].map(x=>`${x*100}% de conversión: ${money(m.potential*x)}/mes · ${money(m.potential*x*12)}/año`).join(" | "):"Escenarios ponderados por legajos, a precio constante.";
+  }
   function renderAdminCompanies(items){
+    adminProjectionRows=items;renderProjection();
     $("adminCompaniesEmpty").classList.toggle("hidden",items.length>0);$("adminCompaniesWrap").classList.toggle("hidden",items.length===0);
     $("adminCompaniesTbody").innerHTML=items.map(item=>{const expiry=String((item.status==="trial"?item.trial_ends_at:item.subscription_ends_at)||"").slice(0,10),selectedPlan=["starter","professional","studio"].includes(item.plan_code)?item.plan_code:"starter";return `<tr data-company="${esc(item.id)}"><td><strong>${esc(item.legal_name)}</strong><br>${esc(item.cuit)}</td><td>${esc(item.owner_name)}<br>${esc(item.owner_email)}</td><td>${esc(item.employee_count)}</td><td>${esc(item.payroll_count)}</td><td>${item.requested_plan?`<span class="pill">${esc(mapPlan(item.requested_plan))}</span>`:"—"}</td><td><select data-field="plan"><option value="starter" ${selectedPlan==="starter"?"selected":""}>Inicial</option><option value="professional" ${selectedPlan==="professional"?"selected":""}>Profesional</option><option value="studio" ${selectedPlan==="studio"?"selected":""}>Estudio</option></select></td><td><select data-field="status"><option value="trial" ${item.status==="trial"?"selected":""}>Prueba</option><option value="active" ${item.status==="active"?"selected":""}>Activo</option><option value="paused" ${item.status==="paused"?"selected":""}>Pausado</option><option value="closed" ${item.status==="closed"?"selected":""}>Cerrado</option></select></td><td><input data-field="expiry" type="date" value="${esc(expiry)}"></td><td><button type="button" data-save-plan="${esc(item.id)}">Guardar</button></td></tr>`}).join("");
   }
@@ -6401,7 +6604,7 @@
 
   function renderTeam(){
     const company=activeCompany();$("teamTableWrap").classList.toggle("hidden",teamMembers.length===0);
-    $("teamTbody").innerHTML=teamMembers.map(item=>`<tr><td><strong>${esc(item.name)}</strong><span class="subtext">${esc(item.email)}</span></td><td>${esc(mapRole(item.role))}</td><td><span class="pill ${esc(item.status)}">${esc(item.status==="active"?"Activo":item.status==="pending"?"Invitación pendiente":"Bloqueado")}</span></td><td>${esc(formatDateTime(item.created_at))}</td><td>${item.role!=="owner"&&String(item.id)!==String(session?.user?.id)?`<button class="danger small-button" type="button" data-remove-member="${esc(item.id)}">Quitar</button>`:""}</td></tr>`).join("");
+    $("teamTbody").innerHTML=teamMembers.map(item=>`<tr><td><strong>${esc(item.name)}</strong><span class="subtext">${esc(item.email)}</span></td><td>${esc(mapRole(item.role))}</td><td><span class="pill ${esc(item.status)}">${esc(item.status==="active"?"Activo":item.status==="pending"?"Invitación pendiente":"Bloqueado")}</span></td><td>${esc(formatDateTime(item.created_at))}</td><td>${company?.role==="owner"&&item.role!=="owner"&&String(item.id)!==String(session?.user?.id)?`<button class="danger small-button" type="button" data-remove-member="${esc(item.id)}">Quitar</button>`:""}</td></tr>`).join("");
     if(company?.role!=="owner"&&$("teamRole").value==="admin")$("teamRole").value="payroll";
   }
 
@@ -6480,7 +6683,7 @@
     });
   }
 
-  async function loadArcaConcepts(){
+  async function loadArcaConcepts(){if(!LSD_ENABLED)return;
     const company=activeCompany();arcaValidation=null;renderArcaValidation();
     if(!company){arcaConcepts=[];renderArcaConcepts();return;}
     setStatus("arcaStatus","Leyendo conceptos liquidados...");
@@ -6490,7 +6693,7 @@
     }catch(err){arcaConcepts=[];renderArcaConcepts();setStatus("arcaStatus",err.message);}
   }
 
-  async function saveArcaMappings(){
+  async function saveArcaMappings(){if(!LSD_ENABLED)return;
     const company=activeCompany(),mappings=readArcaMappings();if(!company)return;
     if(!mappings.length)return setStatus("arcaStatus","No hay conceptos para guardar.");
     setStatus("arcaStatus","Guardando parametrización...");
@@ -6512,7 +6715,7 @@
       ${warnings.length?`<div style="margin-top:8px"><strong>Advertencias:</strong></div><ul>${warnings.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>`:""}`;
   }
 
-  async function validateArcaConcepts(showStatus=true){
+  async function validateArcaConcepts(showStatus=true){if(!LSD_ENABLED)return;
     const company=activeCompany();if(!company)return false;
     if(showStatus)setStatus("arcaStatus","Validando formato ARCA...");
     try{
@@ -6523,7 +6726,7 @@
     }catch(err){arcaValidation=null;renderArcaValidation();setStatus("arcaStatus",err.message);return false;}
   }
 
-  async function downloadArcaConcepts(scope="all"){
+  async function downloadArcaConcepts(scope="all"){if(!LSD_ENABLED)return;
     const company=activeCompany();if(!company)return;
     setStatus("arcaStatus","Validando y generando TXT...");
     try{
@@ -6557,7 +6760,7 @@
       ${warnings.length?`<div style="margin-top:8px"><strong>Advertencias:</strong></div><ul>${warnings.map(item=>`<li>${esc(item)}</li>`).join("")}</ul>`:""}`;
   }
 
-  async function validateArcaLiquidation(showStatus=true){
+  async function validateArcaLiquidation(showStatus=true){if(!LSD_ENABLED)return;
     const company=activeCompany(),period=activePeriod();if(!company||!period)return false;
     if(showStatus)setStatus("arcaLiquidationStatus","Validando recibos, conceptos y bases imponibles...");
     try{
@@ -6568,7 +6771,7 @@
     }catch(err){arcaLiquidationValidation=null;renderArcaLiquidation();setStatus("arcaLiquidationStatus",err.message);return false;}
   }
 
-  async function downloadArcaLiquidation(){
+  async function downloadArcaLiquidation(){if(!LSD_ENABLED)return;
     const company=activeCompany(),period=activePeriod();if(!company||!period)return;
     setStatus("arcaLiquidationStatus","Validando y generando TXT de liquidación...");
     try{
@@ -6736,6 +6939,7 @@
   }
 
   $("noveltyType").insertAdjacentHTML("beforeend",'<option value="custom_concept">Concepto del catálogo</option>');
+  const noveltyTypeCatalog=Array.from($("noveltyType").options,o=>({value:o.value,label:o.textContent}));
   const noveltyCustomField=document.createElement("div");
   noveltyCustomField.id="noveltyCustomConceptField";noveltyCustomField.className="hidden";
   noveltyCustomField.innerHTML='<label for="noveltyCustomConcept">Concepto *</label><select id="noveltyCustomConcept"><option value="">Seleccionar concepto</option></select>';
@@ -6763,7 +6967,7 @@
   $("companyActivityCode").addEventListener("change",syncActivityDescription);$("companyHealthCode").addEventListener("change",()=>syncHealthDescription("companyHealthCode","companyHealthName"));$("companyHealthName").addEventListener("blur",()=>{if(/\bOSDE\b/i.test($("companyHealthName").value)){$("companyHealthType").value="prepaid";if(!digits($("companyHealthCode").value))$("companyHealthCode").value="400800";$("companyHealthOnNonRem").checked=false;}});
   $("companySelect").addEventListener("change",ev=>switchCompany(ev.target.value));
   $("companyTabs").addEventListener("click",ev=>{const companyId=ev.target.closest("[data-company-tab]")?.dataset?.companyTab;if(companyId)switchCompany(companyId);});
-  $("workspaceNav").addEventListener("click",ev=>{const module=ev.target.closest("[data-workspace-target]")?.dataset?.workspaceTarget;if(module)setWorkspaceModule(module);});
+  $("workspaceNav").addEventListener("click",ev=>{const module=ev.target.closest("[data-workspace-target]")?.dataset?.workspaceTarget;if(module)setWorkspaceModule(module);});$("professionalHome").addEventListener("click",ev=>{const module=ev.target.closest("[data-workspace-target]")?.dataset?.workspaceTarget;if(module)setWorkspaceModule(module);});$("workspacePeriod").addEventListener("change",async ev=>{if(ev.target.value)await selectPeriod(ev.target.value);});
   $("companyFormTabs").addEventListener("click",ev=>{const section=ev.target.closest("[data-company-form-target]")?.dataset?.companyFormTarget;if(section)setCompanyFormSection(section);});
   $("employeeRama").addEventListener("change",()=>refreshEmployeeAgrups());
   $("employeeAgrup").addEventListener("change",()=>refreshEmployeeCategories());
@@ -6783,15 +6987,18 @@
   $("customConceptCancelBtn").addEventListener("click",()=>{clearCustomConceptForm();setStatus("customConceptStatus","");});
   $("pilotAgreementSaveBtn").addEventListener("click",savePilotAgreement);$("pilotCategorySaveBtn").addEventListener("click",savePilotCategory);$("pilotPdfPreviewBtn").addEventListener("click",previewPilotPdf);$("pilotPdfImportBtn").addEventListener("click",importPilotPdf);$("pilotNoveltyTemplateBtn").addEventListener("click",async()=>{try{await downloadPilotBlob("/pilot/plantilla-novedades.xlsx","plantilla_novedades_masivas.xlsx");}catch(err){setStatus("pilotNoveltyStatus",err.message);}});$("pilotNoveltyPreviewBtn").addEventListener("click",previewPilotNovelties);$("pilotNoveltyImportBtn").addEventListener("click",importPilotNovelties);$("pilotNetLoadBtn").addEventListener("click",loadPilotNetReport);$("pilotConceptLoadBtn").addEventListener("click",loadPilotConceptReport);$("pilotNetExportBtn").addEventListener("click",()=>exportPilotApi("pilot-net-report-export",`reporte_netos_${pilotMonthValue()||"todos"}.csv`));$("pilotConceptExportBtn").addEventListener("click",()=>exportPilotApi("pilot-concept-report-export",`conceptos_liquidados_${pilotMonthValue()||"todos"}.csv`));
   $("incomeTaxEmployee").addEventListener("change",loadIncomeTaxProfile);$("incomeTaxProfileSaveBtn").addEventListener("click",saveIncomeTaxProfile);$("incomeTaxSiradigPreviewBtn").addEventListener("click",previewIncomeTaxSiradig);$("incomeTaxSiradigImportBtn").addEventListener("click",importIncomeTaxSiradig);$("incomeTaxAdjustmentSaveBtn").addEventListener("click",saveIncomeTaxAdjustment);$("incomeTaxCalculateBtn").addEventListener("click",calculateIncomeTax);$("incomeTaxApplyBtn").addEventListener("click",applyIncomeTax);$("incomeTaxWorkpaperBtn").addEventListener("click",downloadIncomeTaxWorkpaper);$("incomeTaxF1359Btn").addEventListener("click",()=>downloadIncomeTaxControlDraft("f1359"));$("incomeTaxSicoreBtn").addEventListener("click",()=>downloadIncomeTaxControlDraft("sicore"));
-  $("noveltyAllEmployees").addEventListener("change",ev=>{$("noveltyEmployee").disabled=ev.target.checked;});
+  $("noveltyEmployee").addEventListener("change",()=>refreshNoveltyTypes(undefined,true));
+  $("noveltyAllEmployees").addEventListener("change",ev=>{$("noveltyEmployee").disabled=ev.target.checked;refreshNoveltyTypes(undefined,true);});
   $("logoutBtn").addEventListener("click",async()=>{stopPayrollJobPolling();try{await api("logout",{method:"POST"})}catch(_){}setAuth("");session=null;employees=[];periods=[];novelties=[];payrolls=[];customConcepts=[];arcaConcepts=[];arcaValidation=null;arcaLiquidationValidation=null;activePayrollJob=null;payrollJobItems=[];subscriptionSummary=null;activePeriodId="";renderSession();});
+  ["salaryMethod","salaryAgreement"].forEach(id=>$(id).addEventListener("change",renderSalaryPreview));$("salarySave").addEventListener("click",saveSalary);$("salaryRefresh").addEventListener("click",loadSalaryHistory);$("baselineSave").addEventListener("click",saveBaseline);$("centralPublish").addEventListener("click",publishCentral);$("centralReload").addEventListener("click",loadCentralRules);
+  $("projectionRate").addEventListener("input",renderProjection);$("projectionType").addEventListener("change",renderProjection);
   $("adminCompaniesTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.savePlan;if(id)savePlan(id);});
   $("planCatalog").addEventListener("click",ev=>{const plan=ev.target?.dataset?.requestPlan;if(plan)requestPlan(plan);});
   $("teamTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.removeMember;if(id)removeTeamMember(id);});
   $("sessionsTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.revokeSession;if(id)revokeSessions(id,false);});
   $("employeesTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.editEmployee;if(id)editEmployee(id);});
   $("customConceptsTbody").addEventListener("click",ev=>{const editId=ev.target?.dataset?.editCustomConcept,disableId=ev.target?.dataset?.disableCustomConcept;if(editId)editCustomConcept(editId);if(disableId)disableCustomConcept(disableId);});
-  $("periodsTbody").addEventListener("click",ev=>{const selectId=ev.target?.dataset?.selectPeriod,editId=ev.target?.dataset?.editPeriod,closeId=ev.target?.dataset?.closePeriod,reopenId=ev.target?.dataset?.reopenPeriod;if(selectId)selectPeriod(selectId);if(editId)editPeriod(editId);if(closeId)closePeriod(closeId);if(reopenId)reopenPeriod(reopenId);});
+  $("periodsTbody").addEventListener("click",ev=>{const selectId=ev.target?.dataset?.selectPeriod,editId=ev.target?.dataset?.editPeriod,closeId=ev.target?.dataset?.closePeriod,reopenId=ev.target?.dataset?.reopenPeriod;if(selectId)selectPeriod(selectId).then(()=>setWorkspaceModule(activePeriod()?.payroll_type==="monthly"?"novelties":"payroll"));if(editId)editPeriod(editId);if(closeId)closePeriod(closeId);if(reopenId)reopenPeriod(reopenId);});
   $("noveltiesTbody").addEventListener("click",ev=>{const editId=ev.target?.dataset?.editNovelty,deleteId=ev.target?.dataset?.deleteNovelty;if(editId)editNovelty(editId);if(deleteId)deleteNovelty(deleteId);});
   $("batchTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.printPayroll;if(id)printPayrolls(id);});
   clearNoveltyForm();

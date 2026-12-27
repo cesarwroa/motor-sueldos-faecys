@@ -144,6 +144,11 @@ def _require_calculator_session(authorization: str) -> Dict[str, Any]:
     token = token.strip()
     if scheme.lower() != "bearer" or not token:
         raise HTTPException(status_code=401, detail="Ingresá o registrate para usar la calculadora. El uso sigue siendo gratuito.")
+    # Acceso de servicio para el liquidador de empresas. Solo token secreto
+    # configurado en ambos servidores; nunca se entrega al navegador ni cuenta como usuario.
+    worker_token = os.getenv("CALC_PAYROLL_WORKER_TOKEN", "").strip()
+    if len(worker_token.encode("utf-8")) >= 32 and hmac.compare_digest(token.encode("utf-8"), worker_token.encode("utf-8")):
+        return {"service": "payroll_worker"}
     # Conservar el acceso administrativo existente, validando su firma y vencimiento.
     if len(ADMIN_ACCESS_SECRET.encode("utf-8")) >= 32:
         try:
@@ -2224,6 +2229,7 @@ def calcular(
     dias_liquidar: int = Query(0, ge=0, le=30),
     jornada: float = 48.0,
     basico_manual: float = 0,
+    basico_cct_superior: float = Query(0, ge=0),
     fuera_convenio: bool = False,
     anios_antig: float = 0,
     osecac: bool = True,
@@ -2299,6 +2305,7 @@ def calcular(
         dias_liquidar=dias_liquidar,
         jornada=jornada,
         basico_manual=basico_manual,
+        basico_cct_superior=basico_cct_superior,
         fuera_convenio=fuera_convenio,
         anios_antig=anios_antig,
         osecac=osecac,
@@ -2469,6 +2476,7 @@ def calcular_final(
     la_estrella: bool = True,
     instituto_capacitacion: bool = True,
     basico_manual: float = 0,
+    basico_cct_superior: float = Query(0, ge=0),
     fuera_convenio: bool = False,
     authorization: Optional[str] = Header(default=None),
 ):
@@ -2531,6 +2539,7 @@ def calcular_final(
         la_estrella=la_estrella,
         instituto_capacitacion=instituto_capacitacion,
         basico_manual=basico_manual,
+        basico_cct_superior=basico_cct_superior,
         fuera_convenio=fuera_convenio,
     )
 # ========= FUNEBRES =========

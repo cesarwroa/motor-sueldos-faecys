@@ -825,6 +825,7 @@ def calcular_payload(
     fecha_alta: str = "",
     jornada: float = 48,
     basico_manual: float = 0,
+    basico_cct_superior: float = 0,
     fuera_convenio: bool = False,
     anios_antig: float = 0,
     osecac: bool = True,
@@ -999,6 +1000,8 @@ def calcular_payload(
     basico_manual_val = _positive_float(basico_manual)
     if basico_manual_val > 0:
         bas_base = basico_manual_val
+    if not bool(fuera_convenio):
+        bas_base = max(bas_base, _positive_float(basico_cct_superior))
 
     bas_mes_completo = bas_base * factor
     nr_mes_completo = nr_base * factor
@@ -2763,6 +2766,7 @@ def calcular_final_payload(
     la_estrella: bool = True,
     instituto_capacitacion: bool = True,
     basico_manual: float = 0.0,
+    basico_cct_superior: float = 0.0,
     fuera_convenio: bool = False,
     _os_48_simulation: bool = False,
 ) -> Dict[str, Any]:
@@ -3155,6 +3159,7 @@ def calcular_final_payload(
             jornada=jornada,
             _os_48_simulation=_os_48_simulation,
             basico_manual=basico_manual,
+            basico_cct_superior=basico_cct_superior,
             fuera_convenio=fuera_convenio,
             anios_antig=anios_antig,
             osecac=osecac,
