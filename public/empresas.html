@@ -5972,6 +5972,33 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     const response=await fetch(url,{method,headers:{"Content-Type":"application/json",Authorization:"Bearer "+token()},...(body?{body:JSON.stringify(body)}:{})});let d={};try{d=await response.json()}catch(_){}
     if(!response.ok||d.ok===false)throw new Error(d.message||"No se pudo consultar Mercado Pago.");return d;
   }
+
+  let fiscalState=null,fiscalCompany="";
+  const FISCAL_API="https://calculadoradecomercio.com.ar/api/fiscal.php";
+  async function fiscalApi(action,company,body=null,params={}){
+    const url=new URL(FISCAL_API);url.searchParams.set("action",action);url.searchParams.set("company_id",company);
+    for(const [k,v] of Object.entries(params))url.searchParams.set(k,String(v));
+    if(!token())throw new Error("Iniciá sesión.");
+    const res=await fetch(url,{method:body?"POST":"GET",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token()},...(body?{body:JSON.stringify({...body,company_id:company})}:{})});
+    if(action==="download"&&res.ok&&res.headers.get("Content-Type")?.includes("application/pdf"))return res.blob();
+    const value=await res.json();if(!res.ok||!value.ok)throw new Error(value.message||"No se pudo consultar la facturación.");return value;
+  }
+  async function fiscalLoad(id){
+    try{const d=await fiscalApi("profile",id);if(String(activeCompany()?.id)!==id)return;fiscalState=d;fiscalCompany=id;}catch(_){fiscalState=null;fiscalCompany=id;}
+  }
+  function fiscalDraw(){
+    const el=$("fiscalPanel"),c=activeCompany();if(!el||!c||c.role!=="owner")return;
+    const d=fiscalCompany===String(c.id)?fiscalState:null;if(!d){el.innerHTML='<p class="muted">No se pudieron consultar los datos fiscales.</p>';return;}
+    const p=d.profile||{};const opts=Object.entries(d.conditions||{}).map(([id,label])=>'<option value="'+esc(id)+'"'+(String(p.iva_id)===id?' selected':'')+'>'+esc(label)+'</option>').join("");
+    el.innerHTML='<h3>Datos de facturación</h3><p>La factura se emite al titular del abono, no a las empresas de tu cartera.</p><form id="fiscalProfileForm"><div class="form-grid">'+
+    [['legal_name','Razón social o nombre completo',150],['cuit','CUIT',13],['address','Domicilio fiscal',250]].map(([k,l,max])=>'<label>'+l+'<input name="'+k+'" required maxlength="'+max+'" value="'+esc(p[k]||"")+'"></label>').join("")+
+    '<label>Condición frente al IVA<select name="iva_id" required><option value="">Seleccioná</option>'+opts+'</select></label></div><p>Correo del titular: '+esc(d.email||"")+'</p>'+
+    '<label><input type="checkbox" name="confirmed" required> Confirmo los datos fiscales del titular.</label> <button type="submit">Guardar datos fiscales</button><p id="fiscalStatus" role="status"></p></form><h3>Facturas y comprobantes</h3>'+
+    (d.invoices?.length?'<div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Importe</th><th>Factura</th><th>Descargas</th></tr></thead><tbody>'+d.invoices.map(r=>'<tr><td>'+esc(formatDate(r.approved_at))+'</td><td>'+esc(mpMoney(r.amount_ars))+'</td><td>'+esc(r.reserved_n?"00003-"+String(r.reserved_n).padStart(8,"0"):"Pendiente")+'</td><td>'+['invoice','receipt'].map(k=>Number(r["has_"+k])?'<button type="button" data-fiscal-kind="'+k+'" data-fiscal-payment="'+esc(r.payment_id)+'">'+(k==="invoice"?"Factura C":"Comprobante de pago")+'</button> ':'').join("")+'</td></tr>').join("")+'</tbody></table></div>':'<p class="muted">Todavía no hay facturas emitidas.</p>');
+  }
+  document.addEventListener("submit",async e=>{if(e.target.id!=="fiscalProfileForm")return;e.preventDefault();const form=e.target,id=String(activeCompany()?.id||"");if(!id||!form.reportValidity())return;const f=new FormData(form),out=$("fiscalStatus");try{out.textContent="Guardando...";await fiscalApi("profile",id,{legal_name:f.get("legal_name"),cuit:f.get("cuit"),address:f.get("address"),iva_id:Number(f.get("iva_id")),confirmed:f.get("confirmed")==="on"});await fiscalLoad(id);fiscalDraw();if($("fiscalStatus"))$("fiscalStatus").textContent="Datos fiscales guardados.";}catch(err){out.textContent=err.message;}});
+  document.addEventListener("click",async e=>{const b=e.target.closest("[data-fiscal-kind]");if(!b)return;b.disabled=true;try{const blob=await fiscalApi("download",String(activeCompany()?.id||""),null,{kind:b.dataset.fiscalKind,payment_id:b.dataset.fiscalPayment});const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=(b.dataset.fiscalKind==="invoice"?"Factura-C-":"Comprobante-MP-")+b.dataset.fiscalPayment+".pdf";a.click();setTimeout(()=>URL.revokeObjectURL(u),30000);}catch(err){if($("fiscalStatus"))$("fiscalStatus").textContent=err.message;}finally{b.disabled=false;}});
+
   function mpDraw(){
     const node=$("mpBillingPanel"),c=activeCompany();if(!node)return;
     if(!c||c.role!=="owner"){node.innerHTML='<p class="muted">Solo el titular puede contratar o cancelar un abono.</p>';return;}
@@ -5989,19 +6016,19 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     else if(!d.quotes?.length)html+='<p>Tu cartera necesita un plan a medida. Contactá al administrador.</p>';
     else html+='<p>El importe mensual incluye los adicionales cotizados.</p><div class="plan-grid">'+d.quotes.map(q=>'<div class="plan-box"><h3>'+esc(q.plan)+'</h3><strong class="plan-price">'+esc(mpMoney(q.amount_ars))+' / mes</strong><p>'+q.company_limit+' empresas · '+q.leg_limit+' legajos · '+q.team_limit+' usuarios'+(q.extra_legs?' · '+q.extra_legs+' adicionales':'')+'</p><button type="button" data-mp-plan="'+esc(q.code)+'">Contratar con Mercado Pago</button></div>').join("")+'</div>';
     if(d.payments?.length)html+='<h3>Historial de pagos</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Importe</th><th>Estado</th><th>Vigencia</th></tr></thead><tbody>'+d.payments.map(p=>'<tr><td>'+esc(formatDate(p.approved_at))+'</td><td>'+esc(mpMoney(p.amount_ars))+'</td><td>'+esc(p.state==="approved"?"Aprobado":"Anulado")+'</td><td>'+esc(formatDate(p.period_end))+'</td></tr>').join("")+'</tbody></table></div><p class="muted">El comprobante de pago no reemplaza la factura fiscal.</p>';
-    node.innerHTML=html+'<p id="mpInlineStatus" role="status"></p></div>';
+    node.innerHTML=html+'<p id="mpInlineStatus" role="status"></p></div><div class="notice" id="fiscalPanel"></div>';fiscalDraw();
   }
   async function mpLoad(){
     const c=activeCompany();if(!c||c.role!=="owner"){mpBillingState=null;mpDraw();return;}
     const id=String(c.id);mpBillingCompany=id;
-    try{const d=await mpApi("status",{company:id});if(String(activeCompany()?.id)!==id)return;mpBillingState=d;mpDraw();}
+    try{const d=await mpApi("status",{company:id});if(String(activeCompany()?.id)!==id)return;mpBillingState=d;await fiscalLoad(id);if(String(activeCompany()?.id)!==id)return;mpDraw();}
     catch(err){if(String(activeCompany()?.id)!==id)return;mpBillingState=null;$("mpBillingPanel").innerHTML='<div class="notice">No se pudo consultar el cobro. Tu acceso no cambió.</div>';}
   }
   async function mpOperate(action,plan){
     if(mpBusy)return;const c=activeCompany(),d=mpBillingState;if(!c||c.role!=="owner"||!d?.enabled)return;
     let payload={company_id:String(c.id)},route=action;
     if(action==="checkout"||action==="resume"){
-      route="checkout";const q=action==="resume"?d.contract:d.quotes.find(x=>x.code===plan);if(!q)return;
+      if(!fiscalState?.profile||fiscalCompany!==String(c.id)){if($("fiscalStatus"))$("fiscalStatus").textContent="Completá tus datos fiscales antes de contratar."; $("fiscalPanel")?.scrollIntoView({behavior:"smooth"});return;} route="checkout";const q=action==="resume"?d.contract:d.quotes.find(x=>x.code===plan);if(!q)return;
       payload={company_id:String(c.id),plan_code:q.code||q.plan_code,amount_ars:Number(q.amount_ars),confirmed:true};
       if(!confirm("¿Continuar a Mercado Pago para contratar un abono mensual de "+mpMoney(payload.amount_ars)+"? El débito solo se autoriza en Mercado Pago. Podés cancelar la renovación cuando quieras."))return;
     }else if(action==="cancel"){if(!confirm("¿Cancelar la renovación automática? Conservás el acceso por el período abonado."))return;payload.confirmed=true;}
@@ -6010,9 +6037,26 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
       await loadSession();await mpLoad();if($("mpInlineStatus"))$("mpInlineStatus").textContent=action==="cancel"?"Renovación cancelada.":"Estado actualizado.";
     }catch(e){if($("mpInlineStatus"))$("mpInlineStatus").textContent=e.message;}finally{mpBusy=false;}
   }
+
+  async function fiscalAdminLoad(){
+    if(!session?.is_platform_admin||!$("mpAdminPanel"))return;
+    const root=$("mpAdminPanel");
+    try{
+      const d=await fiscalApi("admin",""),rows=d.items||[];
+      const labels={pending_profile:"Datos fiscales pendientes",issuing:"Solicitando CAE",authorized:"CAE autorizado",pdf_ready:"PDF disponible",sending:"Enviando",sent:"Enviado al correo",review:"Requiere revisión",void:"Pago anulado",refund_review:"Reembolso: revisar nota de crédito"};
+      const total=rows.filter(r=>r.reserved_n).length;
+      const issues=rows.filter(r=>["review","refund_review","pending_profile"].includes(r.status)).length;
+      const div=document.createElement("div");div.className="notice";
+      div.innerHTML='<h3>Facturación ARCA y comprobantes</h3><p>'+rows.length+' operaciones · '+total+' comprobantes numerados · '+issues+' requieren revisión. Emisión: '+(d.issue_enabled?'habilitada':'desactivada')+' · Correos: '+(d.email_enabled?'habilitados':'desactivados')+'</p>'+
+        (rows.length?'<div class="table-wrap"><table><thead><tr><th>Titular</th><th>Pago</th><th>Factura</th><th>Estado</th><th>Importe</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.owner_name||"")+'<br>'+esc(r.owner_email||"")+'</td><td>'+esc(r.payment_id)+'<br>'+esc(formatDate(r.approved_at))+'</td><td>'+esc(r.reserved_n?"00003-"+String(r.reserved_n).padStart(8,"0"):"Pendiente")+'</td><td>'+esc(labels[r.status]||r.status)+'</td><td>'+esc(mpMoney(r.amount_ars))+'</td></tr>').join("")+'</tbody></table></div>':'<p>Sin facturas ni pagos para procesar.</p>');
+      root.appendChild(div);
+    }catch(_){const p=document.createElement("p");p.className="muted";p.textContent="No se pudo consultar el estado de facturación ARCA.";root.appendChild(p);}
+  }
+
   async function mpAdminLoad(){
     if(!session?.is_platform_admin||!$("mpAdminPanel"))return;
     try{const d=await mpApi("admin");const rows=d.items||[];$("mpAdminPanel").innerHTML='<div class="notice"><h3>Abonos Mercado Pago</h3><p>'+rows.length+' contrataciones · cobros verificados '+esc(mpMoney(rows.reduce((n,r)=>n+Number(r.paid_ars||0),0)))+' (bruto histórico) · '+(d.enabled?'Cobro habilitado':'Cobro desactivado')+'</p><div class="table-wrap"><table><thead><tr><th>Titular</th><th>Plan</th><th>Abono</th><th>Estado</th><th>Vigencia</th><th>Pagos acumulados</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.owner_name||"")+'<br>'+esc(r.owner_email||"")+'</td><td>'+esc(mapPlan(r.plan_code))+' · '+Number(r.legs||0)+' legajos</td><td>'+esc(mpMoney(r.amount_ars))+'</td><td>'+esc(r.state)+'</td><td>'+esc(formatDate(r.paid_until))+'</td><td>'+Number(r.payments||0)+' · '+esc(mpMoney(r.paid_ars))+'</td></tr>').join("")+'</tbody></table></div></div>';}catch(e){$("mpAdminPanel").textContent="No se pudo consultar los abonos.";}
+    await fiscalAdminLoad();
   }
   function renderSubscription(){
     const company=activeCompany(),summary=subscriptionSummary,sub=summary?.subscription||company||{},effective=sub.effective_status||sub.status||"";
