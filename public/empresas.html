@@ -202,12 +202,15 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     </article>
     <article class="card">
       <h2>Comenzar prueba gratuita</h2><p class="muted">Probá el sistema durante 30 días con hasta 3 empresas, 30 empleados totales y liquidaciones sin límite. Después podés solicitar un plan pago.</p>
-      <label for="registerName">Nombre del responsable</label><input id="registerName" autocomplete="name">
-      <label for="registerCompany">Razón social</label><input id="registerCompany" autocomplete="organization">
-      <label for="registerCuit">CUIT</label><input id="registerCuit" inputmode="numeric" maxlength="13" placeholder="11 dígitos">
-      <label for="registerEmail">Email</label><input id="registerEmail" type="email" autocomplete="email">
-      <label for="registerPassword">Contraseña</label><input id="registerPassword" type="password" minlength="10" autocomplete="new-password" placeholder="10 caracteres, letras y números">
-      <div class="actions"><button id="registerBtn" type="button">Registrarme</button></div><div id="registerStatus" class="status"></div>
+      <label for="registerName">Nombre del responsable</label><input id="registerName" autocomplete="name" maxlength="120" required>
+      <p class="muted">Si ya usás la calculadora gratuita, podés registrarte con el mismo correo creando tu cuenta profesional. Si ya tenés una cuenta profesional, ingresá con ella.</p>
+      <label for="registerCompany">Razón social</label><input id="registerCompany" autocomplete="organization" maxlength="190" required>
+      <label for="registerCuit">CUIT</label><input id="registerCuit" inputmode="numeric" maxlength="13" placeholder="11 dígitos" required>
+      <label for="registerPhone">Teléfono de contacto</label><input id="registerPhone" type="tel" autocomplete="tel" maxlength="60" placeholder="Código de área y número" required>
+      <label for="registerEmployeeCount">Cantidad de empleados de la empresa</label><input id="registerEmployeeCount" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="Ej.: 15" required>
+      <label for="registerEmail">Email</label><input id="registerEmail" type="email" autocomplete="email" required>
+      <label for="registerPassword">Contraseña</label><input id="registerPassword" type="password" required minlength="10" autocomplete="new-password" placeholder="10 caracteres, letras y números">
+      <div class="actions"><button id="registerBtn" type="button">Registrarme</button></div><div id="registerStatus" class="status" role="status" aria-live="polite"></div>
     </article>
   </section>
 
@@ -6150,9 +6153,19 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   }
 
   async function register(){
-    const body={name:$("registerName").value.trim(),company_name:$("registerCompany").value.trim(),cuit:digits($("registerCuit").value),email:$("registerEmail").value.trim(),password:$("registerPassword").value};
+    const button=$("registerBtn");
+    if(button.disabled)return;
+    const employeeCount=$("registerEmployeeCount").value.trim();
+    const body={name:$("registerName").value.trim(),company_name:$("registerCompany").value.trim(),cuit:digits($("registerCuit").value),phone:$("registerPhone").value.trim(),employee_count:Number(employeeCount),email:$("registerEmail").value.trim(),password:$("registerPassword").value};
+    if(!body.name||!body.company_name)return setStatus("registerStatus","Completá el nombre del responsable y la razón social.");
+    if(body.cuit.length!==11)return setStatus("registerStatus","Ingresá un CUIT de 11 dígitos.");
+    if(!body.phone||digits(body.phone).length<6||body.phone.length>60)return setStatus("registerStatus","Ingresá un teléfono de contacto válido.");
+    if(!/^\d+$/.test(employeeCount)||!Number.isSafeInteger(body.employee_count)||body.employee_count<1||body.employee_count>100000)return setStatus("registerStatus","Ingresá una cantidad de empleados entre 1 y 100.000.");
+    if(!body.email||!$("registerEmail").checkValidity())return setStatus("registerStatus","Ingresá un email válido.");
+    if(body.password.length<10||!/[A-Za-z]/.test(body.password)||!/\d/.test(body.password))return setStatus("registerStatus","La contraseña debe tener al menos 10 caracteres, letras y números.");
+    button.disabled=true;
     setStatus("registerStatus","Creando la cuenta...");
-    try{await api("register",{method:"POST",auth:false,body});await login(body.email,body.password);$("registerPassword").value="";setStatus("registerStatus","Cuenta creada.",true);}catch(err){setStatus("registerStatus",err.message);}
+    try{await api("register",{method:"POST",auth:false,body});await login(body.email,body.password);$("registerPassword").value="";setStatus("registerStatus","Cuenta creada.",true);}catch(err){setStatus("registerStatus",err.message);}finally{button.disabled=false;}
   }
 
   async function loadCompanies(){
