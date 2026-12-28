@@ -257,11 +257,11 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
 
     <article id="subscriptionCard" class="card" data-workspace-module="billing">
       <div class="summary"><div><h2>Plan y consumo</h2><p id="subscriptionPeriodText" class="muted">Consultando vigencia y limites...</p></div><span id="subscriptionPlanPill" class="pill"></span></div>
-      <div id="subscriptionUsage" class="usage-grid"></div>
+      <div id="subscriptionUsage" class="usage-grid"></div><div id="mpBillingPanel" style="margin-top:16px"></div>
       <details>
         <summary>Ver planes disponibles</summary>
         <div class="detail-body">
-          <p class="section-note">Abonos mínimos de lanzamiento por cuenta titular. Podés solicitar el plan; no se cobra automáticamente.</p>
+          <p class="section-note">Abonos mensuales por cuenta titular. Contratación voluntaria al finalizar la prueba; Mercado Pago procesa los pagos.</p>
           <div id="planCatalog" class="plan-grid"></div>
           <div id="planRequestStatus" class="status"></div>
           <div id="planRequestHistory" class="plan-request"></div>
@@ -757,7 +757,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
       <label class="check-line"><input id="centralConfirm" type="checkbox"> Confirmo que la regla corresponde al acuerdo firmado, solo incrementa el básico remunerativo y sus escalas están actualizadas.</label><div class="actions"><button id="centralPublish" type="button">Publicar tramo para todas las empresas</button><button id="centralReload" type="button" class="secondary">Ver catálogo</button></div><div id="centralStatus" class="status"></div><div class="table-wrap"><table><thead><tr><th>Rama</th><th>Acuerdo</th><th>Base</th><th>Vigencia</th><th>Porcentaje</th></tr></thead><tbody id="centralRows"></tbody></table></div>
       </div></details>
         <section id="professionalProjection" style="margin:16px 0;padding:16px;background:#f3f7fc;border:1px solid #d7e2ef;border-radius:12px">
-    <div class="summary"><div><h3>Proyección comercial</h3><p class="muted">Con los planes aprobados, agrupados por titular.</p></div><a class="button secondary" href="/admin/estadisticas#professional-title">Ver proyección por plan</a></div>
+    <div id="mpAdminPanel" style="margin:16px 0"></div><div class="summary"><div><h3>Proyección comercial</h3><p class="muted">Con los planes aprobados, agrupados por titular.</p></div><a class="button secondary" href="/admin/estadisticas#professional-title">Ver proyección por plan</a></div>
     <div class="grid hidden"><div><label for="projectionRate">Tarifa mensual hipotética por legajo ($)</label><input id="projectionRate" type="number" min="0" step="0.01" placeholder="Ej.: 1000"></div><div><label for="projectionType">Tipo de cliente</label><select id="projectionType"><option value="">Todos</option><option value="empresa">Empresas</option><option value="estudio">Estudios contables</option><option value="empleado">Profesionales / empleados</option><option value="sin_perfil">Sin clasificar</option></select></div></div>
     <div id="projectionSummary" class="notice hidden">Ingresá una tarifa para obtener escenarios.</div><div class="table-wrap hidden"><table><thead><tr><th>Tipo</th><th>Clientes en prueba</th><th>Empresas</th><th>Legajos</th><th>Potencial mensual</th></tr></thead><tbody id="projectionGroups"></tbody></table></div>
     <div id="projectionScenarios" class="notice hidden"></div>
@@ -5963,6 +5963,57 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   function formatPeriod(period){const value=String(period||"");return value.length===6?`${value.slice(4,6)}/${value.slice(0,4)}`:value;}
   function formatDate(value){if(!value)return"";const raw=String(value).slice(0,10),parts=raw.split("-");return parts.length===3?`${parts[2]}/${parts[1]}/${parts[0]}`:raw;}
 
+  let mpBillingState=null,mpBillingCompany="",mpBusy=false;
+  const MP_API_URL="https://calculadoradecomercio.com.ar/api/billing.php";
+  const mpMoney=v=>"$"+Number(v||0).toLocaleString("es-AR");
+  async function mpApi(action,{method="GET",body=null,company=""}={}){
+    const url=new URL(MP_API_URL);url.searchParams.set("action",action);if(company)url.searchParams.set("company_id",company);
+    if(!token())throw new Error("Iniciá sesión.");
+    const response=await fetch(url,{method,headers:{"Content-Type":"application/json",Authorization:"Bearer "+token()},...(body?{body:JSON.stringify(body)}:{})});let d={};try{d=await response.json()}catch(_){}
+    if(!response.ok||d.ok===false)throw new Error(d.message||"No se pudo consultar Mercado Pago.");return d;
+  }
+  function mpDraw(){
+    const node=$("mpBillingPanel"),c=activeCompany();if(!node)return;
+    if(!c||c.role!=="owner"){node.innerHTML='<p class="muted">Solo el titular puede contratar o cancelar un abono.</p>';return;}
+    const d=mpBillingState;if(!d||mpBillingCompany!==String(c.id)){node.innerHTML='<p class="muted">Consultando opciones de contratación...</p>';return;}
+    if(!d.enabled){node.innerHTML='<div class="notice">Cobro en línea aún no habilitado. La prueba continúa normalmente.</div>';return;}
+    const b=d.contract;let html='<div class="notice"><strong>Mercado Pago · Abono mensual por titular</strong><p class="muted">No se cobra durante la prueba. El pago se realiza en Mercado Pago. No almacenamos tarjetas.</p>';
+    if(b){
+      const labels={creating:"Preparando checkout",pending:"Pendiente de autorización",authorized:"Suscripción autorizada",paused:"Renovación pausada",cancelled:"Cancelada",review:"Revisión pendiente"};
+      html+='<p><strong>'+esc(labels[b.state]||b.state)+'</strong> · '+esc(mapPlan(b.plan_code))+' · '+esc(mpMoney(b.amount_ars))+'/mes</p>';
+      html+=b.paid_until?'<p>Acceso abonado hasta '+esc(formatDate(b.paid_until))+'.</p>':'<p>Se habilita el acceso pago al acreditarse el primer pago.</p>';
+      if(b.can_resume)html+='<button type="button" data-mp-action="resume">Continuar al pago</button> ';
+      if(["pending","authorized","paused"].includes(b.state))html+='<button type="button" class="secondary" data-mp-action="cancel">Cancelar renovación</button> ';
+      if(["pending","authorized","paused","cancelled"].includes(b.state))html+='<button type="button" class="secondary" data-mp-action="sync">Actualizar estado</button>';
+    }else if(d.free_until)html+='<p>Tenés acceso vigente hasta '+esc(formatDate(d.free_until))+'. Podrás contratar cuando termine.</p>';
+    else if(!d.quotes?.length)html+='<p>Tu cartera necesita un plan a medida. Contactá al administrador.</p>';
+    else html+='<p>El importe mensual incluye los adicionales cotizados.</p><div class="plan-grid">'+d.quotes.map(q=>'<div class="plan-box"><h3>'+esc(q.plan)+'</h3><strong class="plan-price">'+esc(mpMoney(q.amount_ars))+' / mes</strong><p>'+q.company_limit+' empresas · '+q.leg_limit+' legajos · '+q.team_limit+' usuarios'+(q.extra_legs?' · '+q.extra_legs+' adicionales':'')+'</p><button type="button" data-mp-plan="'+esc(q.code)+'">Contratar con Mercado Pago</button></div>').join("")+'</div>';
+    if(d.payments?.length)html+='<h3>Historial de pagos</h3><div class="table-wrap"><table><thead><tr><th>Fecha</th><th>Importe</th><th>Estado</th><th>Vigencia</th></tr></thead><tbody>'+d.payments.map(p=>'<tr><td>'+esc(formatDate(p.approved_at))+'</td><td>'+esc(mpMoney(p.amount_ars))+'</td><td>'+esc(p.state==="approved"?"Aprobado":"Anulado")+'</td><td>'+esc(formatDate(p.period_end))+'</td></tr>').join("")+'</tbody></table></div><p class="muted">El comprobante de pago no reemplaza la factura fiscal.</p>';
+    node.innerHTML=html+'<p id="mpInlineStatus" role="status"></p></div>';
+  }
+  async function mpLoad(){
+    const c=activeCompany();if(!c||c.role!=="owner"){mpBillingState=null;mpDraw();return;}
+    const id=String(c.id);mpBillingCompany=id;
+    try{const d=await mpApi("status",{company:id});if(String(activeCompany()?.id)!==id)return;mpBillingState=d;mpDraw();}
+    catch(err){if(String(activeCompany()?.id)!==id)return;mpBillingState=null;$("mpBillingPanel").innerHTML='<div class="notice">No se pudo consultar el cobro. Tu acceso no cambió.</div>';}
+  }
+  async function mpOperate(action,plan){
+    if(mpBusy)return;const c=activeCompany(),d=mpBillingState;if(!c||c.role!=="owner"||!d?.enabled)return;
+    let payload={company_id:String(c.id)},route=action;
+    if(action==="checkout"||action==="resume"){
+      route="checkout";const q=action==="resume"?d.contract:d.quotes.find(x=>x.code===plan);if(!q)return;
+      payload={company_id:String(c.id),plan_code:q.code||q.plan_code,amount_ars:Number(q.amount_ars),confirmed:true};
+      if(!confirm("¿Continuar a Mercado Pago para contratar un abono mensual de "+mpMoney(payload.amount_ars)+"? El débito solo se autoriza en Mercado Pago. Podés cancelar la renovación cuando quieras."))return;
+    }else if(action==="cancel"){if(!confirm("¿Cancelar la renovación automática? Conservás el acceso por el período abonado."))return;payload.confirmed=true;}
+    mpBusy=true;if($("mpInlineStatus"))$("mpInlineStatus").textContent="Procesando...";
+    try{const r=await mpApi(route,{method:"POST",body:payload});if(r.checkout_url){const u=new URL(r.checkout_url);if(u.protocol!=="https:"||!["www.mercadopago.com.ar","mercadopago.com.ar","www.mercadopago.com"].includes(u.hostname)||!u.pathname.startsWith("/subscriptions/checkout"))throw new Error("Enlace inválido.");location.assign(u.href);return;}
+      await loadSession();await mpLoad();if($("mpInlineStatus"))$("mpInlineStatus").textContent=action==="cancel"?"Renovación cancelada.":"Estado actualizado.";
+    }catch(e){if($("mpInlineStatus"))$("mpInlineStatus").textContent=e.message;}finally{mpBusy=false;}
+  }
+  async function mpAdminLoad(){
+    if(!session?.is_platform_admin||!$("mpAdminPanel"))return;
+    try{const d=await mpApi("admin");const rows=d.items||[];$("mpAdminPanel").innerHTML='<div class="notice"><h3>Abonos Mercado Pago</h3><p>'+rows.length+' contrataciones · cobros verificados '+esc(mpMoney(rows.reduce((n,r)=>n+Number(r.paid_ars||0),0)))+' (bruto histórico) · '+(d.enabled?'Cobro habilitado':'Cobro desactivado')+'</p><div class="table-wrap"><table><thead><tr><th>Titular</th><th>Plan</th><th>Abono</th><th>Estado</th><th>Vigencia</th><th>Pagos acumulados</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+esc(r.owner_name||"")+'<br>'+esc(r.owner_email||"")+'</td><td>'+esc(mapPlan(r.plan_code))+' · '+Number(r.legs||0)+' legajos</td><td>'+esc(mpMoney(r.amount_ars))+'</td><td>'+esc(r.state)+'</td><td>'+esc(formatDate(r.paid_until))+'</td><td>'+Number(r.payments||0)+' · '+esc(mpMoney(r.paid_ars))+'</td></tr>').join("")+'</tbody></table></div></div>';}catch(e){$("mpAdminPanel").textContent="No se pudo consultar los abonos.";}
+  }
   function renderSubscription(){
     const company=activeCompany(),summary=subscriptionSummary,sub=summary?.subscription||company||{},effective=sub.effective_status||sub.status||"";
     $("subscriptionPlanPill").textContent=sub.status==="trial"?"Prueba gratuita":`Plan ${mapPlan(sub.plan_code)}`;
@@ -5971,17 +6022,17 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     $("subscriptionPeriodText").textContent=effective==="expired"?`La vigencia finalizo el ${formatDate(expiry)}. Solicita un plan para seguir operando.`:expiry?`Vigente hasta el ${formatDate(expiry)}.`:sub.status==="active"?"Plan activo sin vencimiento cargado.":"Periodo de prueba activo.";
     const labels={companies:"Empresas",employees:"Empleados activos totales",team_members:"Usuarios",monthly_payrolls:sub.status==="trial"?"Liquidaciones de la prueba":"Liquidaciones este mes"};
     $("subscriptionUsage").innerHTML=Object.keys(labels).map(key=>{const used=Number(summary?.usage?.[key]||0),limit=Number(summary?.limits?.[key]||0),unlimited=limit<1;return `<div class="usage-box"><span>${esc(labels[key])}</span><strong>${unlimited?`${used} / Sin límite`:`${used} / ${limit}`}</strong><span>${unlimited?"Uso sin tope":`${Math.max(0,limit-used)} disponibles`}</span></div>`}).join("");
-    const canRequest=["owner","admin"].includes(company?.role||"");
-    $("planCatalog").innerHTML=planCatalog.map(plan=>{const includedInTrial=false,current=String(plan.code)===String(sub.plan_code)&&sub.status!=="trial",selected=current||includedInTrial,features=(plan.features||[]).map(item=>`<li>${esc(item)}</li>`).join(""),limits=plan.included||plan.limits||{},price=Number(plan.price_ars||0).toLocaleString("es-AR"),extra=Number(plan.extra_employee_ars||0).toLocaleString("es-AR");return `<div class="plan-box ${selected?"current":""}"><h3>${esc(plan.name)}</h3><strong class="plan-price">$${price} / mes mínimo</strong><span class="subtext">${Number(limits.companies||0)} empresas · ${Number(limits.employees||0)} legajos activos incluidos · ${Number(limits.team_members||0)} usuarios · Extra por legajo: $${extra}/mes</span><ul>${features}</ul><button type="button" data-request-plan="${esc(plan.code)}" ${!canRequest||selected?"disabled":""}>${includedInTrial?"Incluido en la prueba":current?"Plan actual":"Solicitar plan"}</button></div>`}).join("");
+    const canRequest=false;
+    $("planCatalog").innerHTML=planCatalog.map(plan=>{const includedInTrial=false,current=String(plan.code)===String(sub.plan_code)&&sub.status!=="trial",selected=current||includedInTrial,features=(plan.features||[]).map(item=>`<li>${esc(item)}</li>`).join(""),limits=plan.included||plan.limits||{},price=Number(plan.price_ars||0).toLocaleString("es-AR"),extra=Number(plan.extra_employee_ars||0).toLocaleString("es-AR");return `<div class="plan-box ${selected?"current":""}"><h3>${esc(plan.name)}</h3><strong class="plan-price">$${price} / mes mínimo</strong><span class="subtext">${Number(limits.companies||0)} empresas · ${Number(limits.employees||0)} legajos activos incluidos · ${Number(limits.team_members||0)} usuarios · Extra por legajo: $${extra}/mes</span><ul>${features}</ul><button type="button" data-request-plan="${esc(plan.code)}" ${!canRequest||selected?"disabled":""}>${includedInTrial?"Incluido en la prueba":current?"Plan actual":"Ver contratación arriba"}</button></div>`}).join("");
     const requests=summary?.requests||[],pending=requests.find(item=>item.status==="pending");
     $("planRequestHistory").innerHTML=pending?`<div class="notice">Solicitud pendiente: <strong>${esc(mapPlan(pending.requested_plan))}</strong> · enviada el ${esc(formatDate(pending.created_at))}.</div>`:"";
   }
 
   async function loadSubscription(){
-    const company=activeCompany();if(!company){subscriptionSummary=null;renderSubscription();return;}
+    const company=activeCompany();if(!company){subscriptionSummary=null;renderSubscription();mpLoad();return;}
     try{
       if(!planCatalog.length){const catalog=await api("plan-catalog",{auth:false});planCatalog=catalog.plans||[];}
-      subscriptionSummary=await api("subscription-summary",{params:{company_id:company.id}});
+      subscriptionSummary=await api("subscription-summary",{params:{company_id:company.id}}); mpLoad();
       renderSubscription();
     }catch(err){subscriptionSummary={subscription:company,usage:{},limits:{},requests:[]};renderSubscription();setStatus("planRequestStatus",err.message);}
   }
@@ -6627,7 +6678,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     finally{zipExportBusy=false;zipCancelRequested=false;$("batchZipCancelBtn").classList.add("hidden");renderPayrolls();}
   }
 
-  async function loadAdminCompanies(){
+  async function loadAdminCompanies(){ mpAdminLoad();
     if(!session?.is_platform_admin)return;try{const data=await api("admin-companies");renderAdminCompanies(data.items||[]);}catch(err){setStatus("adminStatus",err.message);}
   }
 
@@ -7080,7 +7131,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   ["salaryMethod","salaryAgreement"].forEach(id=>$(id).addEventListener("change",renderSalaryPreview));$("salarySave").addEventListener("click",saveSalary);$("salaryRefresh").addEventListener("click",loadSalaryHistory);$("baselineSave").addEventListener("click",saveBaseline);$("centralPublish").addEventListener("click",publishCentral);$("centralReload").addEventListener("click",loadCentralRules);
   $("projectionRate").addEventListener("input",renderProjection);$("projectionType").addEventListener("change",renderProjection);
   $("adminCompaniesTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.savePlan;if(id)savePlan(id);});
-  $("planCatalog").addEventListener("click",ev=>{const plan=ev.target?.dataset?.requestPlan;if(plan)requestPlan(plan);});
+  $("mpBillingPanel").addEventListener("click",ev=>{const btn=ev.target.closest("button[data-mp-plan],button[data-mp-action]");if(!btn)return;if(btn.dataset.mpPlan)mpOperate("checkout",btn.dataset.mpPlan);else mpOperate(btn.dataset.mpAction);});
   $("teamTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.removeMember;if(id)removeTeamMember(id);});
   $("sessionsTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.revokeSession;if(id)revokeSessions(id,false);});
   $("employeesTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.editEmployee;if(id)editEmployee(id);});
