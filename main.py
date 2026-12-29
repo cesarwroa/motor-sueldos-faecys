@@ -1116,6 +1116,24 @@ def _catalog_value(value: Any, candidates: List[str]) -> str:
     return ""
 
 
+def _employee_import_valid_tax_id(cuil: str) -> bool:
+    if not re.fullmatch(r"[0-9]{11}", cuil):
+        return False
+    check = 11 - sum(int(digit) * weight for digit, weight in zip(cuil[:10], (5,4,3,2,7,6,5,4,3,2))) % 11
+    check = 0 if check == 11 else 9 if check == 10 else check
+    return check == int(cuil[-1])
+
+
+def _employee_import_valid_iso_date(value: str) -> bool:
+    if not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        return False
+    try:
+        datetime.strptime(value, "%Y-%m-%d")
+        return True
+    except ValueError:
+        return False
+
+
 def _parse_employee_import(contents: bytes) -> Dict[str, Any]:
     try:
         workbook = load_workbook(BytesIO(contents), read_only=True, data_only=True)
@@ -1171,6 +1189,8 @@ def _parse_employee_import(contents: bytes) -> Dict[str, Any]:
             row_errors.append("Falta apellido y nombre.")
         if len(cuil) != 11:
             row_errors.append("El CUIL debe tener 11 dígitos.")
+        elif not _employee_import_valid_tax_id(cuil):
+            row_errors.append("El CUIL no supera el control del digito verificador.")
         elif cuil in seen_cuils:
             row_errors.append("El CUIL está repetido dentro de la planilla.")
         if not rama:
@@ -1179,7 +1199,7 @@ def _parse_employee_import(contents: bytes) -> Dict[str, Any]:
             row_errors.append("El agrupamiento no corresponde a la rama.")
         if agrup and not category:
             row_errors.append("La categoría no corresponde al agrupamiento.")
-        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", start_date):
+        if not _employee_import_valid_iso_date(start_date):
             row_errors.append("La fecha de ingreso no es válida.")
         if not status:
             row_errors.append("El estado debe ser Activo, Pausado o Desvinculado.")
@@ -1187,17 +1207,27 @@ def _parse_employee_import(contents: bytes) -> Dict[str, Any]:
         if cbu and len(cbu) != 22:
             row_errors.append("El CBU debe tener 22 dígitos.")
 
+        weekly_hours_text = _employee_import_text(values.get("weekly_hours"))
+        weekly_hours = 48.0
+        if weekly_hours_text:
+            if not re.fullmatch(r"[0-9]+(?:[\.,][0-9]+)?", weekly_hours_text):
+                row_errors.append("Las horas semanales deben ser un numero mayor a 0 y hasta 48.")
+            else:
+                weekly_hours = float(weekly_hours_text.replace(",", "."))
+                if not 0 < weekly_hours <= 48:
+                    row_errors.append("Las horas semanales deben ser mayores a 0 y hasta 48.")
+        else:
+            warnings.append({"row": excel_row, "message": "No se informaron horas semanales; se utilizaran 48 horas. Revisar jornada antes de importar."})
+        for field, label in (("birth_date", "nacimiento"), ("end_date", "egreso"), ("health_insurance_start", "inicio de obra social")):
+            optional_date = _employee_import_date(values.get(field))
+            if optional_date and not _employee_import_valid_iso_date(optional_date):
+                row_errors.append(f"La fecha de {label} no es valida.")
+
         if cuil:
             seen_cuils.add(cuil)
         if row_errors:
             errors.append({"row": excel_row, "employee": full_name, "messages": row_errors})
             continue
-
-        weekly_hours_text = _employee_import_text(values.get("weekly_hours"))
-        weekly_hours = float(weekly_hours_text.replace(",", ".")) if re.fullmatch(r"\d+(?:[\.,]\d+)?", weekly_hours_text) else ""
-        if weekly_hours == "":
-            warnings.append({"row": excel_row, "message": "No se informaron horas semanales; se utilizarán 48 horas."})
-            weekly_hours = 48
 
         rows.append({
             "file_number": _employee_import_text(values.get("file_number")),
