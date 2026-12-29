@@ -648,6 +648,7 @@ def _calcular_contribuciones_empleador(
     bruto_trabajador: float = 0,
     basico_ref_fallback: float = 0,
     fuera_convenio: bool = False,
+    incatur_base_remuneraciones: Optional[float] = None,
 ) -> Dict[str, Any]:
     def contrib_item(concepto: str, importe: float, base_num: float = 0.0, unidad: Any = "") -> Dict[str, Any]:
         out = {
@@ -735,7 +736,7 @@ def _calcular_contribuciones_empleador(
             if inacap_base:
                 items.append(contrib_item("INACAP (0,5%)", inacap_base * 0.005, inacap_base))
         elif rama_norm == "TURISMO":
-            incatur_base = round2(_positive_float(bruto_trabajador))
+            incatur_base = round2(_positive_float(bruto_trabajador if incatur_base_remuneraciones is None else incatur_base_remuneraciones))
             if incatur_base:
                 items.append(contrib_item("INCATUR (1%)", incatur_base * 0.01, incatur_base))
         elif rama_norm == "CEREALES":
@@ -2956,12 +2957,6 @@ def calcular_final_payload(
     integ_total = round2(integ_r + integ_n)
 
     sac_integ_total = round2(integ_total / 12.0) if (sac_sobre_integracion and integ_total) else 0.0
-    if sac_integ_total and (integ_r + integ_n) > 0:
-        sac_integ_r = round2(sac_integ_total * (integ_r / (integ_r + integ_n)))
-        sac_integ_n = round2(sac_integ_total - sac_integ_r)
-    else:
-        sac_integ_r, sac_integ_n = 0.0, 0.0
-
     # Preaviso (art. 231/232) – indemnizatorio
     prev_dias = int(preaviso_dias or 0) if despido_sin_causa else 0
     prev_total = round2(base_total * (prev_dias / 30.0)) if prev_dias else 0.0
@@ -3113,18 +3108,15 @@ def calcular_final_payload(
         items.append(item("SAC proporcional", r=sac_prop_r, n=sac_prop_n, base_num=base_total, unidad=_fmt_unidad_num(dias_sem)))
 
     if integ_total:
-        suf_int = f"{dias_int} día{'s' if dias_int != 1 else ''}"
-        _prorratear_componentes(
-            dias_int,
-            integ_r,
-            integ_n,
-            f"Integración mes despido ({suf_int}) — Básico",
-            f"Integración mes despido ({suf_int})",
-            base_total,
-            incluir_presentismo=presentismo_habil_baja,
-        )
+        suf_int = f"{dias_int} d\u00eda{'s' if dias_int != 1 else ''}"
+        # LCT art. 233; Ley 24.241 art. 7. La integraci\u00f3n no es sueldo
+        # efectivamente trabajado: se liquida como indemnizaci\u00f3n, sin
+        # incorporarla a las bases de aportes ni contribuciones.
+        items.append(item(f"Integraci\u00f3n mes despido ({suf_int}) (Indem.)", i=integ_total,
+                          base_num=base_total, unidad=_fmt_unidad_num(dias_int)))
         if sac_integ_total:
-            items.append(item("SAC s/ integración", r=sac_integ_r, n=sac_integ_n, base_num=integ_total, unidad=_fmt_unidad_pct(100.0 / 12.0)))
+            items.append(item("SAC s/ integraci\u00f3n (Indem.)", i=sac_integ_total,
+                              base_num=integ_total, unidad=_fmt_unidad_pct(100.0 / 12.0)))
 
 
     if prev_total:
@@ -3394,6 +3386,7 @@ def calcular_final_payload(
         os_base=os_base,
         base_fs=base_fs,
         bruto_trabajador=bruto_trabajador_total,
+        incatur_base_remuneraciones=round2(rem_total + nr_total),
         basico_ref_fallback=bas_full_r,
         fuera_convenio=fuera_convenio,
     )
