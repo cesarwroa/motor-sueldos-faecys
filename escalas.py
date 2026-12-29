@@ -224,6 +224,11 @@ def _nr_labels(rama: str, mes: Any = "") -> dict:
     """Nombres oficiales de los NR según rama (criterio César)."""
     r = _norm(rama).upper()
     mes_k = _mes_to_key(mes)
+    if "2026-04" <= mes_k <= "2026-06" and norm_rama(r) == "CALL CENTER":
+        return {
+            "no_rem": "Aum. NR Suma Fija Acu. Abr 26",
+            "suma_fija": "Recomp. NR Acu. Abr 26",
+        }
     if mes_k >= "2026-07" and r in (
         "CALL CENTER",
         "CALLCENTER",
@@ -953,7 +958,13 @@ def calcular_payload(
     is_cereales = norm_rama(rama) in ("CEREALES", "CEREAL")
     acuerdo_cereales = is_cereales and mes_key in MESES_CEREALES_ACUERDO_NOVIEMBRE_2026
     suma_unica_cereales = acuerdo_cereales and mes_key in ("2026-11", "2026-12")
-    escala_cereales_6_horas = acuerdo_cereales and base.get("categoria", "").startswith("6 HS - MENOR")
+    # Las escalas oficiales de menores de seis horas ya contemplan 36 horas.
+    # No corresponde aplicarles nuevamente el factor 36/48.
+    categoria_norm = _norm_fold(base.get("categoria", ""))
+    escala_menor_6_horas = (
+        (is_cereales and categoria_norm.startswith("6 HS - MENOR"))
+        or (norm_rama(rama) == "GENERAL" and categoria_norm.startswith("MENORES") and "6 HS" in categoria_norm)
+    ) and not bool(fuera_convenio)
     adicionales_cereales = CEREALES_ADICIONALES_NOVIEMBRE_2026.get((mes_key, base.get("agrup"))) if acuerdo_cereales else None
     hs_cat = _extract_hs_from_categoria(categoria) if is_call else None
 
@@ -965,7 +976,7 @@ def calcular_payload(
             j = 48.0
     else:
         j = float(jornada or 48)
-        if escala_cereales_6_horas:
+        if escala_menor_6_horas:
             j = min(j, 36.0)
             factor = j / 36.0
         else:
@@ -1002,7 +1013,13 @@ def calcular_payload(
     if basico_manual_val > 0:
         bas_base = basico_manual_val
     if not bool(fuera_convenio):
-        bas_base = max(bas_base, _positive_float(basico_cct_superior))
+        superior = _positive_float(basico_cct_superior)
+        # El módulo profesional de las ramas no especiales expresa el básico
+        # superior como equivalente de 48 horas. Conservar ese contrato para
+        # las categorías recién corregidas; la escala mensual ya es de 36.
+        if escala_menor_6_horas and not acuerdo_cereales:
+            superior *= 36.0 / 48.0
+        bas_base = max(bas_base, superior)
 
     bas_mes_completo = bas_base * factor
     nr_mes_completo = nr_base * factor
@@ -1015,15 +1032,16 @@ def calcular_payload(
     # - proporcional a la jornada y a los días efectivamente cumplidos;
     # - no integra antigüedad, presentismo, SAC, aportes, contribuciones ni descuentos.
     aus_dias_extra = max(0, min(30, int(aus_inj or 0)))
-    factor_asistencia_extra = max(0.0, (30.0 - aus_dias_extra) / 30.0)
-    if suma_unica_cereales or (is_call and _es_revision_octubre_2026(rama, mes)) or _es_revision_turismo_noviembre_2026(rama, mes):
-        # En un período parcial, descontar las ausencias de los días del período.
-        factor_extraordinaria = j / 48.0 if suma_unica_cereales else factor
-        extraordinaria = round2(extraordinaria_base * factor_extraordinaria * max(0, dias_ingreso - aus_dias_extra) / 30.0)
-    else:
-        extraordinaria = round2(
-            extraordinaria_base * factor * factor_ingreso * factor_asistencia_extra
-        )
+    # La cuota cerealera se guarda como valor de 48 horas aun en menores.
+    # En General, julio/agosto ya trae $18.750 para menores; octubre/noviembre
+    # guarda $25.000 sin proporción. El básico/NR habitual usa siempre su escala.
+    factor_extraordinaria = factor
+    if escala_menor_6_horas and (is_cereales or _es_revision_octubre_2026(rama, mes)):
+        factor_extraordinaria = j / 48.0
+    # Descontar las ausencias de los días realmente comprendidos en el período.
+    extraordinaria = round2(
+        extraordinaria_base * factor_extraordinaria * max(0, dias_ingreso - aus_dias_extra) / 30.0
+    )
 
     # NR base total (sin derivados). Se usa también para valor-hora NR.
     nr_base_total = round2(nr + sf)
@@ -2336,6 +2354,7 @@ def calcular_payload(
         "no_rem_base": float(nr_base),
         "suma_fija_base": float(sf_base),
         "extraordinaria_base": float(extraordinaria_base),
+        "factor_extraordinaria": float(factor_extraordinaria),
 
         "basico": float(bas),
         "fuera_convenio": bool(fuera_convenio),
@@ -3204,11 +3223,9 @@ def calcular_final_payload(
             r = float(it.get("r", 0.0) or 0.0)
             n = float(it.get("n", 0.0) or 0.0)
             d = float(it.get("d", 0.0) or 0.0)
-            if con == SUMA_UNICA_CEREALES_NOVIEMBRE_2026:
+            if _es_suma_unica(con):
                 dias_cumplidos = max(0, dm_prorr - max(0, int(aus_inj or 0)))
-                n = round2(mensual["extraordinaria_base"] * (mensual["jornada"] / 48.0) * dias_cumplidos / 30.0)
-            elif _es_suma_unica(con):
-                n = round2(n * (float(dm_prorr) / 30.0))
+                n = round2(mensual["extraordinaria_base"] * mensual["factor_extraordinaria"] * dias_cumplidos / 30.0)
             if abs(r) + abs(n) + abs(d) <= 0:
                 continue
             # Preservar base numérica (ej. valor hora en horas extra) si viene del mensual
@@ -3442,6 +3459,11 @@ def _nr_labels(rama: str, mes: Any = "") -> dict:
     """Override final de etiquetas NR para usar nombres actualizados por rama/mes."""
     r = _norm(rama).upper()
     mes_k = _mes_to_key(mes)
+    if "2026-04" <= mes_k <= "2026-06" and norm_rama(r) == "CALL CENTER":
+        return {
+            "no_rem": "Aum. NR Suma Fija Acu. Abr 26",
+            "suma_fija": "Recomp. NR Acu. Abr 26",
+        }
     if mes_k >= "2026-07" and r in (
         "CALL CENTER",
         "CALLCENTER",
