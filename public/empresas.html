@@ -367,10 +367,23 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
           <p class="queue-note">La importación procesa lotes consecutivos de hasta 25 empleados para cuidar el rendimiento.</p>
         </div>
       </details>
+      <details id="altaMigrationPanel">
+        <summary>Importar altas tempranas de ARCA (PDF)</summary>
+        <div class="detail-body">
+          <p class="section-note">Descargá las constancias de alta de Simplificación Registral (originales, no escaneadas). Seleccioná uno o varios PDF. Se leen en tu navegador; sólo se envían los campos revisados al guardar.</p>
+          <p class="muted">Se valida el CUIT del empleador, CUIL, nombre y fecha de ingreso. Los legajos nuevos quedan <strong>pausados hasta completar y confirmar</strong> jornada, convenio, categoría y aportes. La retribución pactada se conserva como referencia, no como básico. Los CUIL existentes no se modifican.</p>
+          <label for="altaPdfFile">Constancias PDF</label><input id="altaPdfFile" type="file" accept=".pdf,application/pdf" multiple>
+          <div class="actions"><button id="altaPreviewBtn" type="button">Leer y revisar constancias</button><button id="altaImportBtn" type="button" class="secondary" disabled>Importar legajos pendientes</button></div>
+          <p id="altaMigrationStatus" class="status" role="status" aria-live="polite"></p>
+          <div id="altaPreviewWrap" class="table-wrap hidden"><table><thead><tr><th>CUIL</th><th>Nombre</th><th>Ingreso</th><th>Legajo</th><th>Convenio y categoría original</th><th>Contrato y obra social</th><th>Retribución declarada</th><th>Resultado</th></tr></thead><tbody id="altaPreviewBody"></tbody></table></div>
+        </div>
+      </details>
       <details><summary>Básico superior al convenio (opcional)</summary><div class="detail-body">
       <p class="muted">Registrá el básico remunerativo real inicial y su vigencia. Si cobra por escala, no hace falta. Podés informar directamente lo que cobra por su jornada pactada, aunque sea parcial, o el equivalente a la jornada completa de su categoría.</p>
       <div class="grid"><div><label for="baselineEmployee">Legajo existente</label><select id="baselineEmployee"></select></div><div><label for="baselinePeriod">Vigencia</label><input id="baselinePeriod" type="month"></div><div><label for="baselineBasis">¿Cómo informás el básico?</label><select id="baselineBasis"><option value="actual">Básico real por su jornada pactada</option><option value="equivalent">Equivalente a jornada completa de escala</option></select></div><div><label for="baselineAmount">Importe del básico ($)</label><input id="baselineAmount" type="number" min="0.01" step="0.01"><small class="muted">Ej.: 24 hs, cobra $650.000: elegí jornada pactada e ingresá $650.000.</small></div></div>
       <div class="actions"><button type="button" id="baselineSave">Guardar básico inicial</button></div><div id="baselineStatus" class="status"></div></div></details>
+      <div id="altaImportedReference" class="notice hidden"></div>
+      <label id="altaImportedReviewWrap" class="check-line hidden"><input type="checkbox" id="altaImportedReview"> Revisé y confirmé convenio, categoría, jornada, remuneración, obra social y aportes de este legajo antes de activarlo.</label>
       <input id="employeeId" type="hidden">
       <div class="employee-hidden-compat" aria-hidden="true">
         <input id="employeePayrollScheme" value="cct"><div id="employeeManualSalaryField"><input id="employeeManualSalary" value=""></div><div id="employeePositionField"><input id="employeePosition" value=""></div>
@@ -589,6 +602,23 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     </article>
 
     <article id="batchCard" class="card" data-workspace-module="payroll">
+      <details id="historyMigrationPanel">
+        <summary>Importar historial de liquidaciones mensuales</summary>
+        <div class="detail-body">
+          <p class="section-note">Importá los totales mensuales consolidados de liquidaciones anteriores desde Excel o CSV. Primero deben existir los legajos en esta empresa. Los antecedentes alimentan SAC, vacaciones y liquidación final; <strong>no recrean recibos ni declaraciones de ARCA</strong>.</p>
+          <p class="muted">Separá remunerativo, NR computable según acuerdo y NR no computable. Informá descuentos positivos y neto. Si existe una liquidación mensual propia, se conserva y prevalece. Para SAC importá todos los meses trabajados del semestre; para liquidación final, los últimos 12 meses disponibles. El sistema no inventa los meses faltantes.</p>
+          <div class="actions"><button id="historyTemplateBtn" type="button" class="secondary">Descargar plantilla Excel</button><button id="historyCsvBtn" type="button" class="secondary">Plantilla CSV</button></div>
+          <label for="historyFile">Archivo .xlsx o .csv</label><input id="historyFile" type="file" accept=".xlsx,.csv">
+          <label class="check-line"><input id="historyReplace" type="checkbox"> Autorizar corrección de antecedentes previamente importados (nunca de recibos propios)</label>
+          <div class="actions"><button id="historyPreviewBtn" type="button">Revisar y conciliar importes</button><button id="historyImportBtn" type="button" class="secondary" disabled>Importar antecedentes revisados</button></div>
+          <p id="historyMigrationStatus" class="status" role="status" aria-live="polite"></p>
+          <div id="historyPreviewWrap" class="table-wrap hidden"><table><thead><tr><th>CUIL</th><th>Empleado</th><th>Mes</th><th>Rem.</th><th>NR computable</th><th>NR excluido</th><th>Descuentos</th><th>Neto</th><th>Estado</th></tr></thead><tbody id="historyPreviewBody"></tbody></table></div>
+          <div class="actions"><button id="historySavedBtn" type="button" class="secondary">Ver antecedentes guardados</button></div>
+          <p id="historySavedStatus" class="status" role="status"></p>
+          <div id="historySavedWrap" class="table-wrap hidden"><table><thead><tr><th>CUIL</th><th>Empleado</th><th>Mes</th><th>Rem.</th><th>NR computable</th><th>NR excluido</th><th>Descuentos</th><th>Neto</th><th>Origen de cálculo</th></tr></thead><tbody id="historySavedBody"></tbody></table></div>
+        </div>
+      </details>
+
       <div class="summary"><div><h2>Liquidación de la nómina</h2><p id="batchPeriodText" class="muted">Seleccioná un período mensual o SAC.</p></div><span class="pill">Pasos 4 y 5</span></div>
       <div class="actions"><button id="batchCalculateBtn" type="button">Liquidar nómina</button><button id="batchRefreshBtn" class="secondary" type="button">Actualizar resultados</button><button id="batchCancelBtn" class="danger hidden" type="button">Cancelar trabajo</button><button id="batchRetryBtn" class="secondary hidden" type="button">Reintentar errores</button><button id="batchExcelBtn" class="secondary" type="button" disabled>Excel detallado</button><button id="batchPrintAllBtn" class="secondary" type="button" disabled>PDF conjunto</button><button id="batchZipBtn" class="secondary" type="button" disabled>Descargar ZIP (PDF por legajo)</button><button id="batchZipCancelBtn" class="secondary hidden" type="button">Cancelar descarga</button></div><div id="batchZipStatus" class="status" role="status" aria-live="polite"></div>
       <div id="batchProgress" class="progress hidden"><span></span></div>
@@ -6101,17 +6131,18 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     $("companySaveBtn").disabled=!canAdmin;
     ["companySignerName","companySignerRole","companySignatureFile","companySignatureEnabled","companySignatureRemoveBtn"].forEach(id=>$(id).disabled=role!=="owner");
     ["employeeSaveBtn","employeeImportPreviewBtn","employeeImportStartBtn","customConceptSaveBtn","periodSaveBtn","noveltySaveBtn","batchCalculateBtn","arcaSaveBtn","arcaExportBtn","arcaPendingExportBtn"].forEach(id=>$(id).disabled=!canPayroll);
+    migrationControls();
     if(role==="viewer")setStatus("employeeStatus","Tu rol es de consulta: podés revisar información, pero no modificarla.");
   }
 
   function renderSession(){
-    const connected=!!session?.user;$("authView").classList.toggle("hidden",connected);$("dashboardView").classList.toggle("hidden",!connected);if(!connected)return;
+    const connected=!!session?.user;$("authView").classList.toggle("hidden",connected);$("dashboardView").classList.toggle("hidden",!connected);if(!connected){migrationResetCompany();return;}
     $("welcomeText").textContent=`Hola, ${session.user.name||""}`;$("accountText").textContent=session.user.email||"";
     const companies=session.companies||[];const current=activeCompany();
     $("companySelect").innerHTML=companies.map(item=>`<option value="${esc(item.id)}">${esc(item.legal_name)}</option>`).join("");
     $("companyTabs").innerHTML=companies.map(item=>`<button type="button" role="tab" class="company-tab ${String(item.id)===String(current?.id)?"active":""}" data-company-tab="${esc(item.id)}" aria-selected="${String(item.id)===String(current?.id)?"true":"false"}"><strong>${esc(item.legal_name)}</strong><span>${item.cuit?`CUIT ${esc(item.cuit)} · `:""}${esc(mapStatus(item.status))} · ${esc(mapRole(item.role))}</span></button>`).join("");
     if(current){$("companySelect").value=current.id;setAuth(token(),current.id);$("planPill").textContent=`Plan ${mapPlan(current.plan_code)}`;$("companyStatusPill").textContent=mapStatus(current.status);$("companyStatusPill").className=`pill ${esc(current.status)}`;$("companyDetail").innerHTML=`<strong>${esc(current.legal_name)}</strong>${current.cuit?` · CUIT ${esc(current.cuit)}`:""}<br>Tu acceso está en estado <strong>${esc(mapStatus(current.status))}</strong>.`;$("currentRolePill").textContent=mapRole(current.role);const canManage=current.role==="owner";$("teamAdminSection").classList.toggle("hidden",!canManage);$("teamRole").querySelector('option[value="admin"]').disabled=current.role!=="owner";applyRolePermissions(current);}
-    else{$("companyDetail").textContent="La cuenta todavía no tiene una empresa vinculada.";}
+    else{$("companyDetail").textContent="La cuenta todavía no tiene una empresa vinculada.";migrationControls();}
     const legacy=!!current&&current.role==="owner"&&current.legacy_launch_available===true;
     $("legacyLaunchNotice").classList.toggle("hidden",!legacy);
     $("legacyLaunchStatus").textContent="";
@@ -6337,7 +6368,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     refreshWorkspaceOverview();
     const canPayroll=["owner","admin","payroll"].includes(activeCompany()?.role||"");
     $("employeeCount").textContent=`${employees.length} empleado${employees.length===1?"":"s"}`;$("employeesEmpty").classList.toggle("hidden",employees.length>0);$("employeesTableWrap").classList.toggle("hidden",employees.length===0);
-    $("employeesTbody").innerHTML=employees.map(item=>`<tr><td>${esc(item.file_number)}</td><td><strong>${esc(item.full_name)}</strong><span class="subtext">CUIL ${esc(item.cuil)}${item.profile?.dni?` · DNI ${esc(item.profile.dni)}`:""}</span></td><td>${esc(item.category)}</td><td>${esc(item.profile?.health_insurance_name||"Sin informar")}${item.arca_profile?.health_insurance_code?`<span class="subtext">Código ${esc(item.arca_profile.health_insurance_code)}</span>`:""}</td><td>${esc(item.start_date)}</td><td><span class="pill ${esc(item.status)}">${esc(mapEmployeeStatus(item.status))}</span></td><td>${canPayroll?`<button class="secondary small-button" type="button" data-edit-employee="${esc(item.id)}">Editar</button>`:""}</td></tr>`).join("");
+    $("employeesTbody").innerHTML=employees.map(item=>`<tr><td>${esc(item.file_number)}</td><td><strong>${esc(item.full_name)}</strong><span class="subtext">CUIL ${esc(item.cuil)}${item.profile?.dni?` · DNI ${esc(item.profile.dni)}`:""}</span></td><td>${esc(item.category)}</td><td>${esc(item.profile?.health_insurance_name||"Sin informar")}${item.arca_profile?.health_insurance_code?`<span class="subtext">Código ${esc(item.arca_profile.health_insurance_code)}</span>`:""}</td><td>${esc(item.start_date)}</td><td><span class="pill ${esc(item.status)}">${esc(mapEmployeeStatus(item.status))}</span>${item.profile?.arca_import&&item.status==="paused"?'<span class="subtext">Alta ARCA pendiente de completar</span>':""}</td><td>${canPayroll?`<button class="secondary small-button" type="button" data-edit-employee="${esc(item.id)}">Editar</button>`:""}</td></tr>`).join("");
     const currentNoveltyEmployee=$("noveltyEmployee").value;
     $("noveltyEmployee").innerHTML=employees.filter(item=>item.status!=="terminated").map(item=>`<option value="${esc(item.id)}">${esc(item.full_name)}${item.file_number?` · Legajo ${esc(item.file_number)}`:""}</option>`).join("");
     if(employees.some(item=>String(item.id)===String(currentNoveltyEmployee)&&item.status!=="terminated"))$("noveltyEmployee").value=currentNoveltyEmployee;
@@ -6418,6 +6449,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     else{$("employeeArcaCct").checked=true;if(!$('employeeAgreement').value||$('employeeAgreement').value==="Fuera de convenio")$("employeeAgreement").value=agreementForRama($("employeeRama").value);}
   }
   function clearEmployeeForm(){
+    $("altaImportedReference").classList.add("hidden");$("altaImportedReference").textContent="";$("altaImportedReviewWrap").classList.add("hidden");$("altaImportedReview").checked=false;
     $("employeePayrollScheme").value="cct";$("employeeManualSalary").value="";$("employeePosition").value="";$("employeeCustomAgreement").value="";refreshEmployeeCustomCategories();queueMicrotask(syncEmployeeScheme);
     employeeFields.forEach(id=>$(id).value="");
     const companySettings=activeCompany()?.settings||{};
@@ -6433,6 +6465,8 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   }
 
   function editEmployee(id){
+    const imported=employees.find(e=>String(e.id)===String(id))?.profile?.arca_import,ref=$("altaImportedReference");
+    ref.classList.toggle("hidden",!imported);$("altaImportedReviewWrap").classList.toggle("hidden",!imported||employees.find(e=>String(e.id)===String(id))?.status!=="paused");$("altaImportedReview").checked=false;ref.textContent=imported?("Alta ARCA importada: "+(imported.original_agreement||"convenio a confirmar")+" · "+(imported.original_category||"categoría a confirmar")+" · "+(imported.original_task||"puesto a confirmar")+" · retribución pactada: "+(imported.declared_pay||"no informada")+". Revisá jornada, básico y aportes antes de activar."):"";
     const item=employees.find(row=>String(row.id)===String(id));if(!item)return;const p=item.profile||{},a=item.arca_profile||{};
     $("employeePayrollScheme").value=p.payroll_scheme==="custom_agreement"&&pilotAccess?"custom_agreement":p.payroll_scheme||"cct";$("employeeManualSalary").value=p.manual_salary||"";$("employeePosition").value=p.position_name||item.category||"";$("employeeCustomAgreement").value=p.custom_agreement_id||"";refreshEmployeeCustomCategories(p.custom_category_id||"");queueMicrotask(syncEmployeeScheme);
     const rama=p.rama||"GENERAL",agrup=p.agrup||"GENERAL";$("employeeRama").value=payrollMeta?.ramas?.includes(rama)?rama:"GENERAL";refreshEmployeeAgrups(agrup,item.category);
@@ -6444,6 +6478,11 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     const company=activeCompany();if(!company)return setStatus("employeeStatus","No hay una empresa activa.");
     const unionAffiliated=$("employeeUnionAffiliated").checked;
     const body={id:$("employeeId").value||undefined,company_id:company.id,file_number:$("employeeFile").value.trim(),full_name:$("employeeName").value.trim(),cuil:digits($("employeeCuil").value),category:$("employeeCategory").value.trim(),task_name:"",start_date:$("employeeStart").value,status:$("employeeStatusSelect").value,profile:{dni:digits($("employeeDni").value),birth_date:$("employeeBirth").value,address:$("employeeAddress").value.trim(),locality:$("employeeLocality").value.trim(),province:$("employeeProvince").value.trim(),phone:$("employeePhone").value.trim(),email:$("employeeEmail").value.trim(),end_date:$("employeeEnd").value,rama:$("employeeRama").value,agrup:$("employeeAgrup").value,agreement:$("employeeAgreement").value.trim(),workday:$("employeeWorkday").value,weekly_hours:$("employeeWeeklyHours").value,contract_modality:$("employeeContract").value.trim(),health_insurance_name:$("employeeHealthName").value.trim(),health_insurance_member:"",health_insurance_start:$("employeeHealthStart").value,health_contribution_on_non_remunerative:false,union_name:$("employeeUnionName").value.trim(),union_member:"",union_affiliated:unionAffiliated,union_contribution_pct:0,union_contribution_fixed:0,bank_code:normalizedCode($("employeeBankCode").value,3),bank_name:$("employeeBank").value.trim(),cbu:digits($("employeeCbu").value),bank_account:$("employeeCta").value.trim(),bank_alias:"",payment_method:$("employeePaymentMethod").value},arca_profile:{health_insurance_code:digits($("employeeHealthCode").value),contract_modality_code:digits($("employeeContractCode").value),union_code:"",spouse:$("employeeArcaSpouse").checked?"1":"0",children:Number($("employeeArcaChildren").value||0),cct:$("employeeArcaCct").checked?"1":"0",scvo:$("employeeArcaScvo").checked?"1":"0",reduction:$("employeeArcaReduction").checked?"1":"0",affects_ascii:$("employeeArcaAffectsAscii").checked?"1":"0",main_record:$("employeeArcaMainRecord").checked?"1":"0",differential_contribution:$("employeeArcaDifferentialContribution").checked?"1":"0",employer_type:$("employeeArcaEmployerType").value.trim(),operation_code:$("employeeArcaOperation").value,situation_code:digits($("employeeArcaSituation").value),condition_code:digits($("employeeArcaCondition").value),activity_code:digits($("employeeArcaActivity").value),sinister_code:digits($("employeeArcaSinister").value),locality_code:digits($("employeeArcaLocality").value),jurisdiction_code:digits($("employeeArcaJurisdiction").value),situation_1:digits($("employeeArcaSituation1").value),situation_day_1:Number($("employeeArcaSituationDay1").value||1),situation_2:digits($("employeeArcaSituation2").value),situation_day_2:Number($("employeeArcaSituationDay2").value||0),situation_3:digits($("employeeArcaSituation3").value),situation_day_3:Number($("employeeArcaSituationDay3").value||0),health_adherents:Number($("employeeArcaHealthAdherents").value||0),cap_days:Number($("employeeArcaCapDays").value||0),promotion_pct:Number($("employeeArcaPromotionPct").value||0),reduction_pct:Number($("employeeArcaReductionPct").value||0),lsd_observations:$("employeeArcaObservations").value.trim(),lrt_capital:Number($("employeeArcaLrtCapital").value||0),social_security_additional_pct:Number($("employeeArcaSsAdditionalPct").value||0),differential_contribution_pct:Number($("employeeArcaDifferentialPct").value||0),health_additional_employee:Number($("employeeArcaHealthAdditionalEmployee").value||0),health_additional_employer:Number($("employeeArcaHealthAdditionalEmployer").value||0),health_differential_employee_base:Number($("employeeArcaHealthDiffEmployee").value||0),health_differential_employer_base:Number($("employeeArcaHealthDiffEmployer").value||0),lrt_differential_base:Number($("employeeArcaLrtDiff").value||0),social_security_differential_employee_base:Number($("employeeArcaSsDiffEmployee").value||0),social_security_differential_employer_base:Number($("employeeArcaSsDiffEmployer").value||0),maternity_amount:Number($("employeeArcaMaternity").value||0),reviewed:$("employeeArcaReviewed").checked?"1":"0"}};
+    const previousEmployee=employees.find(e=>String(e.id)===String(body.id||""));
+    if(previousEmployee?.profile?.arca_import&&previousEmployee.status==="paused"&&body.status==="active"){
+      if(!$("altaImportedReview").checked||!(Number(body.profile.weekly_hours)>0)||Number(body.profile.weekly_hours)>48)return setStatus("employeeStatus","Confirmá los datos del alta importada e informá las horas semanales reales antes de activar el legajo.");
+      body.imported_review_confirmed=true;
+    }
     const outsideAgreement=$("employeePayrollScheme").value==="outside_agreement";
     const customAgreement=$("employeePayrollScheme").value==="custom_agreement"&&pilotAccess;
     const customCategory=pilotCategories.find(item=>String(item.id)===String($("employeeCustomCategory").value));
@@ -7193,6 +7232,152 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   $("newCompanyBtn").addEventListener("click",startNewCompany);
   $("companyCancelCreateBtn").addEventListener("click",cancelNewCompany);
   $("employeeUnionAffiliated").addEventListener("change",syncEmployeeUnionContribution);
+  // Los documentos se leen en el navegador; sólo se guardan filas revisadas.
+  let migrationState={company:null,alta:[],history:[],busy:false,revision:0};
+  const migrationCore=()=>import("/migration-assets/v1/migration-core.mjs");
+  const migrationAllowed=()=>["owner","admin","payroll"].includes(activeCompany()?.role||"");
+  function migrationResetCompany(){
+    const id=String(activeCompany()?.id||"");
+    if(migrationState.company===id)return;
+    migrationState={company:id,alta:[],history:[],busy:false,revision:migrationState.revision+1};
+    for(const field of ["altaPdfFile","historyFile"])$(field).value="";
+    for(const id of ["altaPreviewBody","historyPreviewBody","historySavedBody"])$(id).replaceChildren();
+    for(const id of ["altaPreviewWrap","historyPreviewWrap","historySavedWrap"])$(id).classList.add("hidden");
+    for(const id of ["altaMigrationStatus","historyMigrationStatus","historySavedStatus"])setStatus(id,"");
+    $("altaImportBtn").disabled=true;$("historyImportBtn").disabled=true;$("historyReplace").checked=false;
+  }
+  function migrationControls(){
+    migrationResetCompany();
+    const allowed=migrationAllowed()&&!migrationState.busy;
+    for(const id of ["altaPreviewBtn","historyPreviewBtn","altaPdfFile","historyFile","historyReplace"])$(id).disabled=!allowed;
+    $("altaImportBtn").disabled=!allowed||!migrationState.alta.some(r=>r.status==="new");
+    $("historyImportBtn").disabled=!allowed||!migrationState.history.some(r=>["new","replace"].includes(r.status))||migrationState.history.some(r=>r.status==="conflict");
+  }
+  function migrationBegin(){migrationResetCompany();if(!migrationAllowed()||migrationState.busy||!activeCompany())return null;const state=migrationState;state.busy=true;migrationControls();return state;}
+  function migrationCurrent(state){return state===migrationState&&String(activeCompany()?.id||"")===state.company;}
+  function migrationEnd(state){if(migrationCurrent(state)){state.busy=false;migrationControls();}}
+  function migrationChunks(rows,size){const out=[];for(let i=0;i<rows.length;i+=size)out.push(rows.slice(i,i+size));return out;}
+  function migrationError(id,errors){setStatus(id,errors.length?errors.slice(0,20).join(" | ")+(errors.length>20?" | "+(errors.length-20)+" errores más.":""):"");}
+  async function migrationPreviewServer(action,rows,state,chunkSize,extra={}){
+    let out=[],errors=[];
+    for(const batch of migrationChunks(rows,chunkSize)){
+      if(!migrationCurrent(state))throw Error("Cambiaste de empresa; revisá el archivo nuevamente.");
+      const data=await api(action,{method:"POST",body:{company_id:state.company,rows:batch,...extra}});
+      out.push(...(data.rows||[]));errors.push(...(data.errors||[]));
+    }
+    return {rows:out,errors};
+  }
+  function drawAltaPreview(rows){
+    $("altaPreviewBody").innerHTML=rows.map((r,i)=>`<tr><td>${esc(r.cuil)}</td><td><input aria-label="Nombre del trabajador ${i+1}" data-alta-field="full_name" data-alta-index="${i}" maxlength="190" value="${esc(r.full_name)}" ${r.status==="existing"?"disabled":""}></td><td><input aria-label="Fecha ingreso ${i+1}" type="date" data-alta-field="start_date" data-alta-index="${i}" value="${esc(r.start_date)}" ${r.status==="existing"?"disabled":""}></td><td><input aria-label="Legajo ${i+1}" data-alta-field="file_number" data-alta-index="${i}" maxlength="30" value="${esc(r.file_number||"")}" ${r.status==="existing"?"disabled":""}></td><td>${esc(r.agreement||"No informado")}<span class="subtext">${esc(r.category||"Categoría a confirmar")} · ${esc(r.task_name||"")}</span></td><td>${esc(r.modality||"")}<span class="subtext">${esc(r.health_name||"")} ${esc(r.health_code||"")}</span></td><td>${esc(r.declared_pay||"No informada")}<span class="subtext">No se toma como básico.</span></td><td>${r.status==="existing"?"Ya existe · no se modifica":"Pendiente de completar"}</td></tr>`).join("");
+    $("altaPreviewWrap").classList.toggle("hidden",!rows.length);
+  }
+  async function previewAltaFiles(){
+    const state=migrationBegin();if(!state)return;
+    state.alta=[];$("altaPreviewWrap").classList.add("hidden");
+    try{
+      const files=Array.from($("altaPdfFile").files||[]);
+      if(!files.length||files.length>20||files.reduce((n,f)=>n+f.size,0)>30*1024*1024)throw Error("Seleccioná hasta 20 PDF, 30 MB en total.");
+      const core=await migrationCore();let raw=[],errors=[];
+      for(let i=0;i<files.length;i++){
+        if(!migrationCurrent(state))return;
+        setStatus("altaMigrationStatus","Leyendo PDF "+(i+1)+" de "+files.length+" en tu navegador...");
+        const result=await core.readAltaPdf(files[i],activeCompany().cuit);
+        raw.push(...result.rows);errors.push(...result.errors.map(s=>"Archivo "+(i+1)+": "+s));
+      }
+      const dedup=core.uniqueAltas(raw);errors.push(...dedup.errors);
+      if(errors.length){migrationError("altaMigrationStatus",errors);return;}
+      if(!dedup.rows.length||dedup.rows.length>600)throw Error("No hay constancias válidas o se superó el máximo de 600 legajos.");
+      const result=await migrationPreviewServer("employee-alta-preview",dedup.rows,state,100);
+      if(!migrationCurrent(state))return;
+      if(result.errors.length){migrationError("altaMigrationStatus",result.errors);return;}
+      state.alta=result.rows;drawAltaPreview(state.alta);
+      setStatus("altaMigrationStatus",state.alta.filter(r=>r.status==="new").length+" legajos nuevos; "+state.alta.filter(r=>r.status==="existing").length+" ya existentes. Revisá los datos; los nuevos quedan pendientes (pausados) hasta completar la ficha.",true);
+    }catch(e){if(migrationCurrent(state))setStatus("altaMigrationStatus",e.message);}finally{migrationEnd(state);}
+  }
+  async function importAltaFiles(){
+    const state=migrationBegin();if(!state)return;
+    try{
+      const rows=state.alta.filter(r=>r.status==="new");
+      if(!rows.length)throw Error("Primero revisá las constancias.");
+      if(!confirm("¿Importar "+rows.length+" legajos pendientes a "+activeCompany().legal_name+"? No se modificará ningún trabajador existente. Luego completá jornada, categoría, aportes y activá cada legajo."))return;
+      // Revalidar todos los datos editados antes de escribir un solo registro.
+      const reviewed=await migrationPreviewServer("employee-alta-preview",rows,state,100);
+      if(reviewed.errors.length){migrationError("altaMigrationStatus",reviewed.errors);return;}
+      const files=new Set();for(const row of reviewed.rows){const key=(row.file_number||"").trim().toLowerCase();if(key&&files.has(key)){throw Error("Hay números de legajo repetidos entre lotes.");}if(key)files.add(key);}
+      let n=0,skip=0;
+      for(const batch of migrationChunks(reviewed.rows.filter(r=>r.status==="new"),100)){
+        if(!migrationCurrent(state))return;
+        const data=await api("employee-alta-import",{method:"POST",body:{company_id:state.company,rows:batch,confirmed:true}});
+        n+=Number(data.created||0);skip+=Number(data.skipped||0);setStatus("altaMigrationStatus","Importados: "+n+". Continuando...");
+      }
+      if(!migrationCurrent(state))return;
+      state.alta=[];drawAltaPreview([]);$("altaPdfFile").value="";await loadEmployees();await loadSubscription();setStatus("altaMigrationStatus",n+" legajos importados como pendientes. "+skip+" existentes omitidos. Completá los datos antes de activarlos.",true);
+    }catch(e){if(migrationCurrent(state))setStatus("altaMigrationStatus","Importación detenida: "+e.message+" Revisá de nuevo; los legajos ya importados no se duplican.");}finally{migrationEnd(state);}
+  }
+  const historyLabels={new:"Nuevo",same:"Ya coincide",replace:"Corregir",conflict:"Existe con importes diferentes",native:"Ya hay liquidación guardada · omitida"};
+  const histMoney=v=>Number(v||0).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2});
+  function drawHistoryPreview(rows){
+    $("historyPreviewBody").innerHTML=rows.slice(0,300).map(r=>`<tr><td>${esc(r.cuil)}</td><td>${esc(r.full_name)}</td><td>${esc(r.period)}</td><td>${histMoney(r.remunerative)}</td><td>${histMoney(r.nr_computable)}</td><td>${histMoney(r.nr_excluded)}</td><td>${histMoney(r.deductions)}</td><td>${histMoney(r.net_amount)}</td><td>${esc(historyLabels[r.status]||r.status)}</td></tr>`).join("");
+    $("historyPreviewWrap").classList.toggle("hidden",!rows.length);
+  }
+  async function previewHistoryFile(){
+    const state=migrationBegin();if(!state)return;
+    state.history=[];drawHistoryPreview([]);
+    try{
+      const file=$("historyFile").files?.[0];if(!file)throw Error("Seleccioná Excel o CSV.");
+      setStatus("historyMigrationStatus","Leyendo y conciliando importes...");
+      const core=await migrationCore(),parsed=await core.readHistoryFile(file,activeCompany().cuit);
+      if(!migrationCurrent(state))return;
+      if(parsed.errors.length){migrationError("historyMigrationStatus",parsed.errors);return;}
+      if(!parsed.rows.length)throw Error("No hay meses para importar.");
+      const result=await migrationPreviewServer("payroll-history-preview",parsed.rows,state,150,{replace_existing:$("historyReplace").checked});
+      if(!migrationCurrent(state))return;
+      if(result.errors.length){migrationError("historyMigrationStatus",result.errors);return;}
+      state.history=result.rows;drawHistoryPreview(state.history);
+      const counts=state.history.reduce((a,r)=>(a[r.status]=(a[r.status]||0)+1,a),{});
+      setStatus("historyMigrationStatus",Object.entries(counts).map(([k,v])=>historyLabels[k]+": "+v).join(" · ")+(state.history.length>300?" · Se muestran las primeras 300 de "+state.history.length+" filas. Todas se validaron.":""),!counts.conflict);
+    }catch(e){if(migrationCurrent(state))setStatus("historyMigrationStatus",e.message);}finally{migrationEnd(state);}
+  }
+  async function importHistoryFile(){
+    const state=migrationBegin();if(!state)return;
+    try{
+      const rows=state.history.filter(r=>["new","replace"].includes(r.status)),replace=$("historyReplace").checked;
+      if(!rows.length||state.history.some(r=>r.status==="conflict"))throw Error("Revisá primero el historial y resolvé las diferencias.");
+      if(!confirm("¿Guardar "+rows.length+" antecedentes mensuales revisados para "+activeCompany().legal_name+"? No son recibos nuevos ni se modifican las liquidaciones guardadas."))return;
+      let created=0,updated=0,skipped=0;
+      for(const batch of migrationChunks(rows,150)){
+        if(!migrationCurrent(state))return;
+        const result=await api("payroll-history-import",{method:"POST",body:{company_id:state.company,rows:batch,replace_existing:replace,confirmed:true}});
+        created+=Number(result.created||0);updated+=Number(result.updated||0);skipped+=Number(result.skipped||0);setStatus("historyMigrationStatus","Importados: "+(created+updated)+". Continuando...");
+      }
+      if(!migrationCurrent(state))return;
+      state.history=[];drawHistoryPreview([]);$("historyFile").value="";$("historyReplace").checked=false;
+      setStatus("historyMigrationStatus","Antecedentes guardados: "+created+" nuevos, "+updated+" corregidos, "+skipped+" omitidos. Se toman en SAC, vacaciones y liquidación final si no existe una liquidación mensual propia.",true);
+      await showSavedHistory();
+    }catch(e){if(migrationCurrent(state))setStatus("historyMigrationStatus","Importación detenida: "+e.message+" Podés revisar de nuevo sin duplicar meses.");}finally{migrationEnd(state);}
+  }
+  async function showSavedHistory(){
+    const company=activeCompany();if(!company)return;
+    const id=String(company.id);
+    try{
+      const result=await api("payroll-history",{params:{company_id:id}});
+      if(String(activeCompany()?.id||"")!==id)return;
+      const rows=result.items||[];
+      $("historySavedBody").innerHTML=rows.slice(0,300).map(r=>`<tr><td>${esc(r.cuil)}</td><td>${esc(r.full_name)}</td><td>${esc(r.period)}</td><td>${histMoney(r.remunerative)}</td><td>${histMoney(r.nr_computable)}</td><td>${histMoney(r.nr_excluded)}</td><td>${histMoney(r.deductions)}</td><td>${histMoney(r.net_amount)}</td><td>${Number(r.native_exists)?"Prevalece liquidación propia":"Antecedente computable"}</td></tr>`).join("");
+      $("historySavedWrap").classList.toggle("hidden",!rows.length);
+      setStatus("historySavedStatus",rows.length+" antecedentes"+(result.truncated?" o más":"")+" guardados."+(rows.length>300?" Se muestran los 300 más recientes.":""),true);
+    }catch(e){setStatus("historySavedStatus",e.message);}
+  }
+  $("altaPreviewBtn").addEventListener("click",previewAltaFiles);
+  $("altaImportBtn").addEventListener("click",importAltaFiles);
+  $("altaPdfFile").addEventListener("change",()=>{migrationState.alta=[];drawAltaPreview([]);migrationControls();});
+  $("altaPreviewBody").addEventListener("input",e=>{const i=Number(e.target.dataset.altaIndex),field=e.target.dataset.altaField;if(migrationState.alta[i]&&["full_name","start_date","file_number"].includes(field))migrationState.alta[i][field]=e.target.value;});
+  $("historyPreviewBtn").addEventListener("click",previewHistoryFile);$("historyImportBtn").addEventListener("click",importHistoryFile);
+  ["historyFile","historyReplace"].forEach(id=>$(id).addEventListener("change",()=>{migrationState.history=[];drawHistoryPreview([]);migrationControls();setStatus("historyMigrationStatus","Revisá el archivo con las opciones seleccionadas.");}));
+  $("historySavedBtn").addEventListener("click",showSavedHistory);
+  $("historyTemplateBtn").addEventListener("click",async()=>{try{const core=await migrationCore();await core.historyTemplate(activeCompany()?.cuit||"");}catch(e){setStatus("historyMigrationStatus",e.message);}});
+  $("historyCsvBtn").addEventListener("click",async()=>{const core=await migrationCore();core.downloadBlob(new Blob(["\uFEFF"+core.HISTORY_HEADERS.join(";")+"\r\n"],{type:"text/csv;charset=utf-8"}),"plantilla-historial-sueldos.csv");});
+
   $("legacyReviewBtn").addEventListener("click",reviewLegacyCompany);$("legacyLaunchBtn").addEventListener("click",activateLegacyCompany);
   $("registerBtn").addEventListener("click",register);$("companySaveBtn").addEventListener("click",saveCompany);$("employeeSaveBtn").addEventListener("click",saveEmployee);$("employeeCancelBtn").addEventListener("click",()=>{clearEmployeeForm();setStatus("employeeStatus","");});$("employeeImportPreviewBtn").addEventListener("click",previewEmployeeImport);$("employeeImportStartBtn").addEventListener("click",startEmployeeImportQueue);$("periodType").addEventListener("change",updatePeriodSpecialFields);$("periodMonth").addEventListener("change",()=>applyOfficialPeriodValues(true));$("periodSaveBtn").addEventListener("click",savePeriod);$("periodCancelBtn").addEventListener("click",()=>{clearPeriodForm();setStatus("periodSaveStatus","");});$("noveltySaveBtn").addEventListener("click",saveNovelty);$("noveltyCancelBtn").addEventListener("click",()=>{clearNoveltyForm();setStatus("noveltySaveStatus","");});$("batchCalculateBtn").addEventListener("click",calculateBatch);$("batchRefreshBtn").addEventListener("click",async()=>{await loadPayrolls();await loadPayrollJob(activePayrollJob?.id||"");});$("batchCancelBtn").addEventListener("click",cancelPayrollJob);$("batchRetryBtn").addEventListener("click",retryPayrollJob);$("batchExcelBtn").addEventListener("click",downloadPayrollExcel);$("batchPrintAllBtn").addEventListener("click",()=>printPayrolls());$("batchZipBtn").addEventListener("click",downloadPayrollZip);$("batchZipCancelBtn").addEventListener("click",()=>{zipCancelRequested=true;setStatus("batchZipStatus","Cancelando descarga…");});$("arcaSaveBtn").addEventListener("click",saveArcaMappings);$("arcaValidateBtn").addEventListener("click",()=>validateArcaConcepts(true));$("arcaExportBtn").addEventListener("click",()=>downloadArcaConcepts("all"));$("arcaPendingExportBtn").addEventListener("click",()=>downloadArcaConcepts("pending"));$("arcaRefreshBtn").addEventListener("click",loadArcaConcepts);$("teamInviteBtn").addEventListener("click",saveTeamMember);$("auditRefreshBtn").addEventListener("click",loadAudit);$("companyBackupBtn").addEventListener("click",downloadCompanyBackup);$("sessionsRefreshBtn").addEventListener("click",loadSessions);$("sessionsRevokeOthersBtn").addEventListener("click",()=>revokeSessions("",true));$("adminRefreshBtn").addEventListener("click",loadAdminCompanies);
   $("arcaLiquidationValidateBtn").addEventListener("click",()=>validateArcaLiquidation(true));$("arcaLiquidationExportBtn").addEventListener("click",downloadArcaLiquidation);

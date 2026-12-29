@@ -1307,6 +1307,38 @@ def receipt_export_asset(asset_name: str):
     })
 
 
+@app.get("/migration-assets/v1/fonts/{asset_name}", include_in_schema=False)
+def migration_font(asset_name: str):
+    allowed = {'LiberationSans-BoldItalic.ttf', 'FoxitSerifBoldItalic.pfb', 'LICENSE_LIBERATION', 'FoxitSerifItalic.pfb', 'FoxitFixedBoldItalic.pfb', 'FoxitFixedItalic.pfb', 'FoxitSymbol.pfb', 'LICENSE_FOXIT', 'FoxitDingbats.pfb', 'LiberationSans-Bold.ttf', 'FoxitFixedBold.pfb', 'FoxitFixed.pfb', 'LiberationSans-Italic.ttf', 'FoxitSerif.pfb', 'FoxitSerifBold.pfb', 'LiberationSans-Regular.ttf'}
+    if asset_name not in allowed:
+        raise HTTPException(status_code=404, detail="Archivo no encontrado.")
+    asset = BASE_DIR / "public" / "migration-assets" / "fonts" / asset_name
+    if not asset.is_file():
+        raise HTTPException(status_code=404, detail="Archivo no encontrado.")
+    return FileResponse(asset, headers={**NOINDEX_HEADERS, "Cache-Control": "public, max-age=31536000, immutable", "X-Content-Type-Options": "nosniff"})
+
+
+@app.get("/migration-assets/v1/{asset_name}", include_in_schema=False)
+def migration_asset(asset_name: str):
+    allowed = {
+        "migration-core.mjs": "application/javascript",
+        "pdf.min.mjs": "application/javascript",
+        "pdf.worker.min.mjs": "application/javascript",
+        "exceljs.min.js": "application/javascript",
+        "PDFJS-LICENSE.txt": "text/plain",
+        "EXCELJS-LICENSE.txt": "text/plain",
+    }
+    if asset_name not in allowed:
+        raise HTTPException(status_code=404, detail="Archivo no encontrado.")
+    asset = BASE_DIR / "public" / "migration-assets" / asset_name
+    if not asset.is_file():
+        raise HTTPException(status_code=404, detail="Archivo no encontrado.")
+    return FileResponse(asset, media_type=allowed[asset_name], headers={
+        **NOINDEX_HEADERS, "Cache-Control": "public, max-age=31536000, immutable",
+        "X-Content-Type-Options": "nosniff",
+    })
+
+
 @app.get("/plantilla-importacion-empleados.xlsx", include_in_schema=False)
 def employee_import_template():
     if EMPLOYEE_IMPORT_TEMPLATE_FILE.exists():
