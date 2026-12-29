@@ -243,6 +243,8 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
         <div class="work-nav-label">LIQUIDACIÓN</div><button type="button" data-workspace-target="concepts"><span aria-hidden="true">≡</span> Conceptos</button><button type="button" data-workspace-target="salary"><span aria-hidden="true">↗</span> Acuerdos y básicos</button><button type="button" data-workspace-target="periods"><span aria-hidden="true">▦</span> Períodos</button><button type="button" data-workspace-target="novelties"><span aria-hidden="true">＋</span> Novedades</button>
         <button type="button" data-workspace-target="payroll"><span aria-hidden="true">✓</span> Liquidaciones y recibos</button>
         <button id="lsdNavBtn" type="button" data-workspace-target="arca">Libro de Sueldos Digital · Beta</button>
+        <button id="exportsNavBtn" class="hidden" type="button" data-workspace-target="exports">↓ Exportaciones y aportes</button>
+<button id="accountingNavBtn" class="hidden" type="button" data-workspace-target="accounting">Asientos y centros de costo</button>
         <div class="work-nav-label">ADMINISTRACIÓN</div><button type="button" data-workspace-target="billing"><span aria-hidden="true">$</span> Mi plan y facturación</button><button id="commercialNav" class="hidden" type="button" data-workspace-target="commercial"><span aria-hidden="true">▥</span> Gestión comercial</button>
         <button id="incomeTaxNavBtn" class="hidden" type="button" data-workspace-target="income-tax" data-feature-disabled="income-tax">Ganancias 4ta.</button>
         <button id="pilotNavBtn" class="hidden" type="button" data-workspace-target="pilot">Piloto avanzado</button>
@@ -609,6 +611,29 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     </article>
 
     <article id="batchCard" class="card" data-workspace-module="payroll">
+      <details id="comparisonPanel">
+        <summary>Comparar liquidaciones entre meses</summary>
+        <div class="detail-body">
+          <p class="section-note">Compará dos meses del mismo tipo con recibos <strong>cerrados</strong>. Los antecedentes mensuales importados se identifican por separado; si existe un recibo propio, prevalece. Las alertas indican diferencias para revisar y no son conclusiones legales.</p>
+          <div class="grid">
+            <div><label for="comparisonBefore">Mes anterior</label><input id="comparisonBefore" type="month"></div>
+            <div><label for="comparisonAfter">Mes actual</label><input id="comparisonAfter" type="month"></div>
+            <div><label for="comparisonType">Tipo de liquidación</label><select id="comparisonType"><option value="monthly">Mensual</option><option value="sac">SAC</option><option value="vacation">Vacaciones</option><option value="final">Final</option></select></div>
+            <div><label for="comparisonThreshold">Alerta por variación superior a (%)</label><input id="comparisonThreshold" type="number" value="10" min="0" max="1000" step="0.01"></div>
+          </div>
+          <div class="actions"><button id="comparisonRun" type="button">Comparar meses</button><button id="comparisonDownload" type="button" class="secondary" disabled>Descargar comparativo CSV</button></div>
+          <p id="comparisonStatus" class="status" role="status" aria-live="polite"></p>
+          <div id="comparisonResults" class="hidden">
+            <p id="comparisonMeta" class="section-note"></p>
+            <div id="comparisonKpis" class="work-kpis"></div>
+            <div class="table-wrap"><table><thead><tr><th>Importe</th><th>Anterior</th><th>Actual</th><th>Diferencia</th><th>Variación</th></tr></thead><tbody id="comparisonTotals"></tbody></table></div>
+            <div class="actions"><label><input type="checkbox" id="comparisonOnlyAlerts"> Mostrar sólo legajos con alertas</label><label for="comparisonSearch">Buscar legajo o nombre</label><input id="comparisonSearch" type="search" placeholder="Nombre o legajo" maxlength="100"></div>
+            <div class="table-wrap"><table><thead><tr><th>Legajo</th><th>Origen / versión</th><th>Neto anterior</th><th>Neto actual</th><th>Diferencia</th><th>Variación</th><th>Estado</th><th>Detalle</th></tr></thead><tbody id="comparisonRows"></tbody></table></div>
+            <div id="comparisonDetail" class="hidden" aria-live="polite"></div>
+            <p class="section-note">Montos en pesos. "—" significa dato no disponible; el porcentaje no existe si la base anterior es cero. "Sólo en anterior/actual" no significa baja/alta laboral confirmada. Para antecedentes importados, no se inventan conceptos, indemnizaciones ni costo laboral. La exportación verifica nuevamente el mismo conjunto de versiones cerradas.</p>
+          </div>
+        </div>
+      </details>
       <details id="historyMigrationPanel">
         <summary>Importar historial de liquidaciones mensuales</summary>
         <div class="detail-body">
@@ -794,6 +819,126 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
       <div class="actions"><button id="arcaLiquidationValidateBtn" type="button">Validar liquidación</button><button id="arcaLiquidationExportBtn" class="secondary" type="button">Descargar TXT de liquidación</button><button id="arcaAcceptBtn" class="secondary" type="button" disabled>Confirmar aceptación en ARCA</button><a class="button" href="https://www.arca.gob.ar/" target="_blank" rel="noopener noreferrer">Ir a ARCA</a><a class="button" href="https://www.arca.gob.ar/LibrodeSueldosDigital/documentos/nuevos/G05_Liq_ingreso_LSD.pdf" target="_blank" rel="noopener noreferrer">Guía oficial de importación</a></div><p class="section-note">Versión beta: papel de trabajo interno; no es un F.931 oficial. Validá el TXT en ARCA y compará el borrador antes de confirmar. No se presenta nada automáticamente.</p><div id="f931Report" class="hidden"></div>
       <div id="arcaLiquidationStatus" class="status"></div>
       <div id="arcaLiquidationValidation" class="hidden"></div>
+    </article>
+
+    <!-- Insertar junto a módulos profesionales. Navegación: data-workspace-target="accounting"; habilitar sólo roles owner/admin/payroll. -->
+<article id="accountingPanel" class="card hidden" data-workspace-module="accounting">
+  <div class="summary">
+    <div><span class="pill">Contabilidad</span><h2>Asientos y centros de costo</h2>
+    <p class="muted">Borrador para revisar y descargar. No registra pagos ni asientos en otros sistemas.</p></div>
+    <button id="accountingRefresh" type="button" class="secondary">Actualizar período</button>
+  </div>
+  <div class="notice"><strong id="accountingContext">Elegí una empresa y un período cerrado.</strong>
+    <p id="accountingSnapshotStatus" class="section-note">Las asignaciones actuales no son un comprobante histórico. Confirmá el mapeo del período para guardar su revisión.</p>
+  </div>
+  <details id="accountingDefaults" open>
+    <summary>1. Centros y asignaciones actuales</summary>
+    <div class="grid">
+      <div><label for="accountingCenterId">Código del centro / sucursal</label><input id="accountingCenterId" maxlength="60" placeholder="Ej.: sucursal_norte"></div>
+      <div><label for="accountingCenterName">Nombre</label><input id="accountingCenterName" maxlength="120" placeholder="Ej.: Sucursal Norte"></div>
+    </div>
+    <div class="actions"><button id="accountingAddCenter" class="secondary" type="button">Agregar o renombrar centro</button></div>
+    <div class="table-wrap"><table><thead><tr><th>Legajo</th><th>Empleado</th><th>Centro vigente</th></tr></thead><tbody id="accountingDefaultRows"></tbody></table></div>
+    <label><input id="accountingDefaultsConfirmed" type="checkbox"> Confirmo las asignaciones actuales de esta empresa.</label>
+    <div class="actions"><button id="accountingSaveDefaults" type="button">Guardar asignaciones actuales</button></div>
+  </details>
+  <details open>
+    <summary>2. Confirmación por período</summary>
+    <p class="section-note">El listado corresponde a los recibos del período activo. Si se corrigen recibos, confirmá una nueva revisión; la anterior se conserva.</p>
+    <div class="table-wrap"><table><thead><tr><th>Legajo</th><th>Empleado</th><th>Centro para este período</th></tr></thead><tbody id="accountingPeriodRows"></tbody></table></div>
+    <label><input id="accountingPeriodConfirmed" type="checkbox"> Revisé la asignación de todos los legajos, incluso los que quedan sin asignar.</label>
+    <div class="actions"><button id="accountingConfirmPeriod" type="button">Confirmar y guardar revisión</button>
+      <label><input id="accountingUseSnapshot" type="checkbox" checked> Usar la última revisión confirmada</label></div>
+    <p class="section-note">Si desmarcás esta opción, el reporte utiliza únicamente la asignación que confirmás para la presente exportación. No guarda historial.</p>
+  </details>
+  <details>
+    <summary>3. Plan de cuentas sugerido y editable</summary>
+    <p class="section-note">Revisá los códigos y nombres con el plan de cuentas contable de la empresa. Las sugerencias son genéricas.</p>
+    <div class="table-wrap"><table><thead><tr><th>Concepto</th><th>Código contable</th><th>Cuenta</th></tr></thead><tbody id="accountingAccountRows"></tbody></table></div>
+  </details>
+  <div class="actions"><button id="accountingPreview" type="button">Generar vista previa</button></div>
+  <div id="accountingStatus" class="notice" role="status" aria-live="polite"></div>
+  <div id="accountingReport" hidden>
+    <h3>Resumen contable</h3><p id="accountingTotals" class="notice"></p>
+    <ul id="accountingWarnings"></ul>
+    <div class="table-wrap"><table><thead><tr><th>Centro</th><th>Cuenta</th><th>Debe</th><th>Haber</th></tr></thead><tbody id="accountingSummaryRows"></tbody></table></div>
+    <h3>Costos por centro</h3><div class="table-wrap"><table><thead><tr><th>Centro</th><th>Recibos</th><th>Gasto salarial</th><th>Contribuciones</th><th>Neto</th><th>Anticipo emitido</th><th>Anticipo recuperado</th></tr></thead><tbody id="accountingCenterRows"></tbody></table></div>
+    <label><input id="accountingExportConfirmed" type="checkbox"> Revisé el borrador, sus cuentas y asignaciones contables.</label>
+    <div class="actions">
+      <button type="button" data-accounting-export="summary" disabled>CSV asiento resumido</button>
+      <button type="button" data-accounting-export="detail" disabled>CSV detalle por legajo</button>
+      <button type="button" data-accounting-export="centers" disabled>CSV centros de costo</button>
+    </div>
+  </div>
+</article>
+
+<article id="exportsBankCard" class="card hidden" data-workspace-module="exports">
+      <div class="summary"><div><span class="pill">Acreditación bancaria</span><h2 style="margin-top:8px">Archivos para pago de haberes</h2><p class="muted">Desde recibos cerrados. No se realiza ni registra ningún pago automáticamente.</p></div><span id="exportsBankPill" class="pill">Sin revisar</span></div>
+      <div class="notice"><strong>Empresa y período:</strong> <span id="exportsContext">Seleccioná una empresa y un período cerrado.</span></div>
+      <p class="section-note">CSV de control no homologado. Los excluidos conservan su importe y motivo en la planilla. Confirmá los datos de cuenta vigentes.</p>
+      <div class="actions"><button id="exportsBankRefreshBtn" type="button" disabled>Actualizar control bancario</button><button id="exportsBankCsvBtn" class="secondary" type="button" disabled>Descargar control CSV</button></div>
+      <div id="exportsBankStatus" class="status" role="status" aria-live="polite"></div><div id="exportsBankSummary" class="hidden"></div>
+      <div id="exportsBankWrap" class="table-wrap hidden"><table style="min-width:960px"><thead><tr><th>Excluir de transferencia</th><th>Legajo / trabajador</th><th>CUIL (parcial)</th><th>CBU (parcial)</th><th>Banco / forma de pago</th><th>Neto</th><th>Estado</th></tr></thead><tbody id="exportsBankRows"></tbody></table></div>
+      <div class="grid" style="margin-top:16px"><div><label for="exportsBankFormat">Banco / formato de acreditación</label>
+        <select id="exportsBankFormat"><option value="control">Control CSV genérico</option><option value="bna">Banco Nación GT (beta)</option><option value="macro">Banco Macro PS.TXT (beta)</option><option value="provincia">Banco Provincia BIP (beta)</option><option value="ciudad">Banco Ciudad BEE (beta)</option><option value="patagonia">Banco Patagonia (control CSV)</option><option value="santander">Santander (control CSV)</option><option value="galicia">Galicia / ex HSBC (control CSV)</option><option value="bbva">BBVA / ex Francés (control CSV)</option><option value="other">Otro banco (control CSV)</option></select></div></div>
+      <p id="exportsBankGuide" class="section-note">El control CSV no es un archivo bancario homologado.</p>
+      <details id="exportsBnaDetails" class="hidden" style="margin-top:16px"><summary>Banco Nación · GT 200 posiciones (beta)</summary><div class="detail-body">
+        <p class="section-note">Diseño oficial GT en pesos. Su aceptación con un convenio/canal real sigue pendiente. Confirmá con BNA canal, convenio, fechas hábiles y orden del envío. Verificá titularidad, moneda y pagos previos. <a href="https://www.bna.com.ar/Downloads/pagosgt.pdf" target="_blank" rel="noopener noreferrer">Instructivo oficial BNA</a>.</p>
+        <div class="grid">
+          <div><label for="exportsBnaOrigin">CBU de origen BNA (011)</label><input id="exportsBnaOrigin" type="text" autocomplete="off" inputmode="numeric" maxlength="22" placeholder="22 dígitos"></div>
+          <div><label for="exportsBnaAgreement">Código de convenio GT</label><input id="exportsBnaAgreement" type="text" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="4 u 8 dígitos"></div>
+          <div><label for="exportsBnaNumber">Número de envío</label><input id="exportsBnaNumber" type="number" min="1" max="999999" step="1"></div>
+          <div><label for="exportsBnaDate">Fecha de compensación confirmada</label><input id="exportsBnaDate" type="date"></div>
+          <div><label for="exportsBnaKind">Tipo de haberes según convenio</label><select id="exportsBnaKind"><option value="">Seleccionar</option><option value="0000">Ordinarios</option><option value="0003">Extraordinarios</option></select></div>
+        </div>
+        <p><label class="check-line"><input id="exportsBnaAgreementOk" type="checkbox"> Confirmé con el banco el convenio, diseño GT, moneda, canal y fecha hábil.</label></p>
+        <p><label class="check-line"><input id="exportsBnaAccountsOk" type="checkbox"> Verifiqué titularidad, moneda y vigencia del CBU de origen y cada trabajador incluido.</label></p>
+        <p><label class="check-line"><input id="exportsBnaNoPriorOk" type="checkbox"> Confirmo que estos recibos no fueron acreditados ni incluidos en otro lote; revisé los excluidos.</label></p>
+        <div class="actions"><button id="exportsBnaBtn" class="secondary" type="button" disabled>Descargar TXT BNA GT</button></div>
+        <p class="section-note">No se almacenan estos datos bancarios en el navegador ni se envían al banco. La descarga no acredita sueldos. La empresa debe cargar y autorizar el archivo en su banca, y revisar la rendición.</p>
+      </div></details>
+      <details id="exportsMacroDetails" class="hidden" style="margin-top:16px"><summary>Banco Macro · PS.TXT (beta)</summary><div class="detail-body">
+        <p class="section-note">Archivo de pago de salarios por CBU (no abre cuentas). Confirmá que cada beneficiario ya esté vinculado a la nómina Macro, especialmente el primer pago a otros bancos. La cuenta de origen, acuerdo, moneda y fecha se seleccionan en la banca Macro. <a href="https://www.macro.com.ar/1517369618136/diseno-registro-alta-cuentas-pago-sueldos.pdf" target="_blank" rel="noopener noreferrer">Diseño oficial de registro</a>.</p>
+        <p><label class="check-line"><input id="exportsMacroAgreementOk" type="checkbox"> Confirmé que el convenio/canal Macro, la fecha y la moneda del pago son correctos.</label></p>
+        <p><label class="check-line"><input id="exportsMacroAccountsOk" type="checkbox"> Verifiqué titularidad, vigencia y moneda de las cuentas seleccionadas.</label></p>
+        <p><label class="check-line"><input id="exportsMacroRegisteredOk" type="checkbox"> Confirmo que todos los beneficiarios están vinculados en la nómina Macro.</label></p>
+        <p><label class="check-line"><input id="exportsMacroPriorOk" type="checkbox"> Confirmo que ninguno de estos recibos fue acreditado ni incluido en otro lote.</label></p>
+        <div class="actions"><button id="exportsMacroBtn" class="secondary" type="button" disabled>Descargar PS.TXT Macro</button></div><p class="section-note">No se presenta ni autoriza el pago desde nuestro sistema.</p>
+      </div></details>
+      <details id="exportsProvinciaDetails" class="hidden" style="margin-top:16px"><summary>Banco Provincia · BIP 100 posiciones (beta)</summary><div class="detail-body">
+        <p class="section-note">Diseño Anexo B BIP para mensual y aguinaldo. Confirmá canal, convenio, cuenta de débito y la compatibilidad de las cuentas de destino. La fecha/hora de generación se registran en horario argentino. <a href="https://www.bancoprovincia.com.ar/CDN/Get/PYR_PAGO_DE_HABERES#page=24" target="_blank" rel="noopener noreferrer">Diseño oficial Anexo B</a>.</p>
+        <div class="grid"><div><label for="exportsProvinciaOrigin">CBU de débito Provincia (014)</label><input id="exportsProvinciaOrigin" type="text" autocomplete="off" inputmode="numeric" maxlength="22"></div>
+        <div><label for="exportsProvinciaLabel">Rótulo asignado por Banco Provincia</label><input id="exportsProvinciaLabel" type="text" autocomplete="off" maxlength="8" placeholder="TRXXXXXX"></div>
+        <div><label for="exportsProvinciaName">Nombre de empresa según banco (máx. 16)</label><input id="exportsProvinciaName" type="text" autocomplete="off" maxlength="16"></div></div>
+        <div><label for="exportsProvinciaOverrides">Nombres bancarios confirmados (opcional, si un nombre supera 22 caracteres)</label><textarea id="exportsProvinciaOverrides" autocomplete="off" rows="3" placeholder="Legajo;Nombre verificado de hasta 22 caracteres"></textarea><p class="section-note">Una línea por legajo a corregir. El sistema no recorta silenciosamente nombres ni cuentas; el CUIL/CBU permanece exacto.</p></div>
+        <p><label class="check-line"><input id="exportsProvinciaAgreementOk" type="checkbox"> Confirmé en BIP el formato, convenio, canal, moneda, empresa/rótulo y fecha de acreditación.</label></p>
+        <p><label class="check-line"><input id="exportsProvinciaAccountsOk" type="checkbox"> Verifiqué titularidad, vigencia, moneda y nombre de las cuentas seleccionadas.</label></p>
+        <p><label class="check-line"><input id="exportsProvinciaOtherOk" type="checkbox"> Si hay otros bancos, confirmé compatibilidad y vínculo de todos sus beneficiarios.</label></p>
+        <p><label class="check-line"><input id="exportsProvinciaPriorOk" type="checkbox"> Confirmo que ninguno de estos recibos fue acreditado ni incluido en otro lote.</label></p>
+        <div class="actions"><button id="exportsProvinciaBtn" class="secondary" type="button" disabled>Descargar TXT BIP</button></div><p class="section-note">No se presenta ni autoriza el pago desde nuestro sistema.</p>
+      </div></details>
+      <details id="exportsCiudadDetails" class="hidden" style="margin-top:16px"><summary>Banco Ciudad · BEE 128 posiciones + CRLF (beta)</summary><div class="detail-body">
+        <p class="section-note">Diseño oficial de acreditación. Confirmá la cuenta de débito y el convenio de la empresa, fecha hábil, moneda y tipo de diseño. <a href="https://bancociudad.com.ar/cms/recursos/institucional/carpetarecurso/BEE%203.0/04.Diseno_Archivo_-_Pago_de_Sueldos.pdf" target="_blank" rel="noopener noreferrer">Diseño oficial de registro</a>. El nombre del archivo usa la fecha de acreditación del instructivo BEE actual.</p>
+        <div class="grid"><div><label for="exportsCiudadAgreement">Código convenio (6 dígitos)</label><input id="exportsCiudadAgreement" maxlength="6" inputmode="numeric" autocomplete="off"></div>
+        <div><label for="exportsCiudadName">Nombre registrado por el banco (hasta 20)</label><input id="exportsCiudadName" maxlength="20" autocomplete="off"></div>
+        <div><label for="exportsCiudadBranch">Sucursal (3 dígitos)</label><input id="exportsCiudadBranch" maxlength="3" inputmode="numeric" autocomplete="off"></div>
+        <div><label for="exportsCiudadAccount">Número de cuenta de débito</label><input id="exportsCiudadAccount" maxlength="11" inputmode="numeric" autocomplete="off"></div>
+        <div><label for="exportsCiudadLayout">Diseño de cuenta informado por BEE</label><select id="exportsCiudadLayout"><option value="">Seleccionar</option><option value="under50">Menor a 50 millones</option><option value="over50">Mayor a 50 millones</option></select></div>
+        <div><label for="exportsCiudadType">Tipo de cuenta según diseño</label><select id="exportsCiudadType"><option value="">Seleccionar</option><option value="00">00 · Corriente (menor)</option><option value="02">02 · Ahorros/especial (menor)</option><option value="3">3 · Corriente (mayor)</option><option value="4">4 · Ahorros/especial (mayor)</option></select></div></div>
+        <div><label for="exportsCiudadOverrides">Nombres bancarios confirmados (hasta 16 caracteres)</label><textarea id="exportsCiudadOverrides" autocomplete="off" rows="3" placeholder="Legajo;Nombre abreviado verificado"></textarea><p class="section-note">Si un nombre excede la longitud del diseño, indicá su versión abreviada confirmada. CBU y CUIL se mantienen exactos.</p></div>
+        <p><label class="check-line"><input id="exportsCiudadAgreementOk" type="checkbox"> Confirmé diseño BEE, convenio, cuenta de débito, moneda y fecha de acreditación.</label></p>
+        <p><label class="check-line"><input id="exportsCiudadAccountsOk" type="checkbox"> Verifiqué titularidad y vigencia de las cuentas de origen y destino, y los nombres bancarios.</label></p>
+        <p><label class="check-line"><input id="exportsCiudadPriorOk" type="checkbox"> Confirmo que ninguno de estos recibos fue acreditado ni incluido en otro lote.</label></p>
+        <div class="actions"><button id="exportsCiudadBtn" class="secondary" type="button" disabled>Descargar TXT Banco Ciudad</button></div><p class="section-note">La empresa debe cargar y autorizar el archivo en BEE. No se realiza ningún pago.</p>
+      </div></details>
+    </article>
+    <article id="exportsUnionCard" class="card hidden" data-workspace-module="exports">
+      <div class="summary"><div><span class="pill">Planillas de control</span><h2 style="margin-top:8px">Aportes sindicales y FAECYS</h2><p class="muted">Conceptos y montos históricos guardados. No se recalculan descuentos ni contribuciones.</p></div><span id="exportsUnionPill" class="pill">Sin revisar</span></div>
+      <div class="notice">Aportes de trabajadores y contribuciones del empleador se muestran por separado. Una filial declarada sin verificar queda pendiente. Las planillas no son archivos homologados ni boletas de depósito; no realizan pagos.</div>
+      <div class="actions"><button id="exportsUnionRefreshBtn" type="button" disabled>Actualizar control de aportes</button><button id="exportsUnionDetailBtn" class="secondary" type="button" disabled>Descargar detalle CSV</button><button id="exportsUnionSummaryBtn" class="secondary" type="button" disabled>Descargar resumen CSV</button></div>
+      <div id="exportsUnionStatus" class="status" role="status" aria-live="polite"></div><div id="exportsUnionTotals" class="hidden"></div>
+      <div id="exportsUnionWrap" class="table-wrap hidden"><table style="min-width:900px"><thead><tr><th>Origen</th><th>Concepto</th><th>Destino</th><th>Trabajadores</th><th>Movimientos</th><th>Importe registrado</th></tr></thead><tbody id="exportsUnionRows"></tbody></table></div>
+      <details id="exportsUnionDestinations" class="hidden"><summary>Confirmar filial local</summary><p class="section-note">Dato de la ficha al momento de liquidar. Si no confirmás la filial, queda pendiente explícitamente. Actualizá el control luego de editar.</p><div class="table-wrap"><table><thead><tr><th>Legajo / trabajador</th><th>Filial histórica declarada</th><th>Filial confirmada (opcional)</th></tr></thead><tbody id="exportsUnionDestinationRows"></tbody></table></div></details>
     </article>
 
     <article id="platformAdminPanel" class="card hidden" data-workspace-module="commercial">
@@ -5890,18 +6035,300 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   }
 
   const LSD_ENABLED=true; // Beta: validacion oficial por el empleador pendiente.
+  let exportsContextKey="",exportsEpoch=0,exportsBankRequest=0,exportsUnionRequest=0,exportsBankFingerprint="",exportsUnionFingerprint="";
+  let exportsBankReport=null,exportsUnionReport=null,exportsExcluded=new Set(),exportsDestinations=Object.create(null);
+  function canProfessionalExports(){return !creatingCompany&&["owner","admin","payroll"].includes(activeCompany()?.role||"");}
+  function exportsContext(){const c=activeCompany(),p=activePeriod();return canProfessionalExports()&&c&&p&&p.status==="closed"?{company_id:String(c.id),period_id:String(p.id)}:null;}
+  function exportsKey(){const c=activeCompany(),p=activePeriod();return canProfessionalExports()&&c&&p?String(c.id)+"|"+String(p.id)+"|"+String(p.status):"";}
+  function exportsCurrent(key,epoch,requestToken){return exportsContextKey===key&&exportsEpoch===epoch&&token()===requestToken&&exportsKey()===key&&!!exportsContext();}
+  function exportsMoney(v){return v===null||v===undefined?"—":(Number(v)/100).toLocaleString("es-AR",{style:"currency",currency:"ARS"});}
+  function exportsStatusBox(report){return [...(report.errors||[]),...(report.warnings||[])].map(x=>'<p class="section-note">'+esc(x)+'</p>').join("");}
+
+  const exportsBankChecks=["exportsBnaAgreementOk","exportsBnaAccountsOk","exportsBnaNoPriorOk","exportsMacroAgreementOk","exportsMacroAccountsOk","exportsMacroRegisteredOk","exportsMacroPriorOk","exportsProvinciaAgreementOk","exportsProvinciaAccountsOk","exportsProvinciaOtherOk","exportsProvinciaPriorOk","exportsCiudadAgreementOk","exportsCiudadAccountsOk","exportsCiudadPriorOk"];
+  const exportsBankFields=["exportsBnaOrigin","exportsBnaAgreement","exportsBnaNumber","exportsBnaDate","exportsBnaKind","exportsProvinciaOrigin","exportsProvinciaLabel","exportsProvinciaName","exportsProvinciaOverrides","exportsCiudadAgreement","exportsCiudadName","exportsCiudadBranch","exportsCiudadAccount","exportsCiudadLayout","exportsCiudadType","exportsCiudadOverrides"];
+  function exportsClearBankChecks(){exportsBankChecks.forEach(id=>$(id).checked=false);}
+  function exportsFormatChanged(){
+    const which=$("exportsBankFormat").value||"control";
+    if(!["control","bna","macro","provincia","ciudad","patagonia","santander","galicia","bbva","other"].includes(which))$("exportsBankFormat").value="control";
+    exportsBankFields.forEach(id=>$(id).value="");exportsClearBankChecks();
+    [["exportsBnaDetails","bna"],["exportsMacroDetails","macro"],["exportsProvinciaDetails","provincia"],["exportsCiudadDetails","ciudad"]].forEach(([id,v])=>{$(id).classList.toggle("hidden",which!==v);$(id).open=which===v;});
+    const guides={
+      control:'El CSV es sólo para controlar la nómina; no importarlo como archivo bancario.',
+      bna:'Banco Nación GT: diseño oficial, aceptación real por canal/convenio pendiente.',
+      macro:'Banco Macro: PS.TXT de pago, CBU de beneficiarios previamente vinculados.',
+      provincia:'Banco Provincia: BIP mensual y SAC, rótulo y convenio confirmados.',
+      ciudad:'Banco Ciudad: diseño BEE 128 posiciones y CRLF, cuenta y convenio confirmados.',
+      patagonia:'Patagonia requiere datos de cuenta y dependencia asignados al alta. Hasta verificar el diseño y esos datos, usá el CSV de control con la <a target="_blank" rel="noopener noreferrer" href="https://www.bancopatagonia.com.ar/empresas/patagonia-sueldo/guia-implementacion.php">guía oficial</a>.',
+      santander:'Descargá la plantilla vigente desde Online Banking Empresas y completala con el CSV de control; <a target="_blank" rel="noopener noreferrer" href="https://ayuda.santander.com.ar/NSEXG51KIC-2/article/B7CIKTCQ9F-como-pagar-sueldos-honorarios-desde-archivo/">guía oficial</a>.',
+      galicia:'Ex HSBC operó integrado a Galicia desde 23/06/2025. Los CBU 150 ya no corresponden; verificá el CBU vigente 007. Solicitá la plantilla a tu ejecutivo o descargala desde Office Banking. <a target="_blank" rel="noopener noreferrer" href="https://www.galicia.ar/content/dam/galicia/banco-galicia/empresas/seccion-de-ayuda/ins_ivr/Sueldosporarchivo.pdf">Guía oficial</a>.',
+      bbva:'Banco Francés (actual BBVA). Solicitá a BBVA el diseño completo de TXT o PRN del convenio. <a target="_blank" rel="noopener noreferrer" href="https://www.bbva.com.ar/empresas/productos/cobros-pagos/pagos/haberes.html">Pago de haberes</a>.',
+      other:'Usá el control CSV sólo como apoyo. Solicitá el diseño específico al banco antes de importar.'
+    };
+    $("exportsBankGuide").innerHTML=guides[which]||guides.control;exportsButtons();
+  }
+  function exportsMacroConfig(){return {agreement_confirmed:$("exportsMacroAgreementOk").checked,accounts_verified:$("exportsMacroAccountsOk").checked,registered_beneficiaries_confirmed:$("exportsMacroRegisteredOk").checked,no_prior_payment_confirmed:$("exportsMacroPriorOk").checked};}
+  function exportsProvinciaConfig(){
+    const name_overrides=Object.create(null),byLegajo=Object.create(null);
+    for(const r of exportsBankReport?.rows||[])if(r.state==="included")byLegajo[r.file_number]=r.payroll_id;
+    for(const line of $("exportsProvinciaOverrides").value.split(/\r?\n/)){
+      if(!line.trim())continue;const parts=line.split(";");if(parts.length!==2)throw new Error("Usá Legajo;Nombre por cada línea.");
+      const id=byLegajo[parts[0].trim()];if(!id||name_overrides[id]||!parts[1].trim())throw new Error("Legajo inexistente/excluido/repetido o nombre vacío.");
+      name_overrides[id]=parts[1].trim();
+    }
+    return {source_cbu:$("exportsProvinciaOrigin").value.trim(),file_label:$("exportsProvinciaLabel").value.trim().toUpperCase(),company_name:$("exportsProvinciaName").value.trim(),name_overrides,agreement_confirmed:$("exportsProvinciaAgreementOk").checked,accounts_verified:$("exportsProvinciaAccountsOk").checked,other_banks_confirmed:$("exportsProvinciaOtherOk").checked,no_prior_payment_confirmed:$("exportsProvinciaPriorOk").checked};
+  }
+  function exportsCiudadConfig(){
+    const name_overrides=Object.create(null),byLegajo=Object.create(null);
+    for(const r of exportsBankReport?.rows||[])if(r.state==="included")byLegajo[r.file_number]=r.payroll_id;
+    for(const line of $("exportsCiudadOverrides").value.split(/\r?\n/)){if(!line.trim())continue;const parts=line.split(";");const id=byLegajo[parts[0]?.trim()];if(parts.length!==2||!id||name_overrides[id]||!parts[1].trim())throw new Error("Usá un legajo válido y un nombre por línea.");name_overrides[id]=parts[1].trim();}
+    return {agreement_code:$("exportsCiudadAgreement").value.trim(),company_name:$("exportsCiudadName").value.trim(),source_branch:$("exportsCiudadBranch").value.trim(),source_account:$("exportsCiudadAccount").value.trim(),account_layout:$("exportsCiudadLayout").value,source_account_type:$("exportsCiudadType").value,name_overrides,agreement_confirmed:$("exportsCiudadAgreementOk").checked,accounts_verified:$("exportsCiudadAccountsOk").checked,no_prior_payment_confirmed:$("exportsCiudadPriorOk").checked};
+  }
+  function exportsReset(){
+    exportsEpoch++;exportsBankRequest++;exportsUnionRequest++;exportsContextKey="";exportsBankFingerprint="";exportsUnionFingerprint="";
+    exportsBankReport=null;exportsUnionReport=null;exportsExcluded=new Set();exportsDestinations=Object.create(null);
+    ["exportsBankRows","exportsUnionRows","exportsUnionDestinationRows","exportsBankSummary","exportsUnionTotals"].forEach(id=>$(id).innerHTML="");
+    ["exportsBankWrap","exportsUnionWrap","exportsUnionDestinations","exportsBankSummary","exportsUnionTotals"].forEach(id=>$(id).classList.add("hidden"));
+    $("exportsBankFormat").value="control";exportsBankFields.forEach(id=>$(id).value="");exportsClearBankChecks();
+    $("exportsUnionDestinations").open=false;exportsFormatChanged();
+    $("exportsBankPill").textContent="Sin revisar";$("exportsUnionPill").textContent="Sin revisar";
+    ["exportsBankRefreshBtn","exportsBankCsvBtn","exportsBnaBtn","exportsMacroBtn","exportsProvinciaBtn","exportsCiudadBtn","exportsUnionRefreshBtn","exportsUnionDetailBtn","exportsUnionSummaryBtn"].forEach(id=>$(id).disabled=true);
+    ["exportsBankStatus","exportsUnionStatus"].forEach(id=>setStatus(id,""));
+    $("exportsContext").textContent="Seleccioná una empresa y un período cerrado.";
+  }
+  function exportsButtons(){
+    const ready=!!exportsContext()&&exportsKey()===exportsContextKey;
+    $("exportsBankRefreshBtn").disabled=!ready;$("exportsUnionRefreshBtn").disabled=!ready;
+    $("exportsBankCsvBtn").disabled=!ready||!exportsBankFingerprint||!exportsBankReport;
+    ["exportsBnaBtn","exportsMacroBtn","exportsProvinciaBtn","exportsCiudadBtn"].forEach(id=>$(id).disabled=!ready||!exportsBankFingerprint||!exportsBankReport?.valid);
+    ["exportsUnionDetailBtn","exportsUnionSummaryBtn"].forEach(id=>$(id).disabled=!ready||!exportsUnionFingerprint||!exportsUnionReport?.ok);
+  }
+  function exportsSync(){
+    const key=exportsKey();if(key!==exportsContextKey){exportsReset();exportsContextKey=key;}
+    const c=activeCompany(),p=activePeriod();
+    $("exportsContext").textContent=canProfessionalExports()&&c&&p?c.legal_name+" · "+(p.label||formatPeriod(p.period))+" · "+mapPeriodType(p.payroll_type)+" · "+mapPeriodStatus(p.status):"Seleccioná una empresa y un período cerrado.";
+    exportsButtons();
+  }
+  function exportsRenderBank(){
+    const r=exportsBankReport;if(!r)return;const t=r.totals||{},counts=r.counts||{};
+    $("exportsBankPill").textContent=r.valid?"Listo para revisar":"Revisar errores";
+    $("exportsBankSummary").innerHTML='<div class="grid"><div class="notice"><strong>Recibos:</strong> '+Number(counts.all||0)+'</div><div class="notice"><strong>Incluidos:</strong> '+Number(counts.included||0)+' · '+esc(exportsMoney(t.included_cents))+'</div><div class="notice"><strong>Excluidos:</strong> '+Number(counts.excluded||0)+' · '+esc(exportsMoney(t.excluded_cents))+'</div><div class="notice"><strong>Con errores:</strong> '+Number(counts.error||0)+' · '+esc(exportsMoney(t.error_cents))+'</div><div class="notice"><strong>Total nómina:</strong> '+esc(exportsMoney(t.all_cents))+'</div></div>'+exportsStatusBox(r);
+    $("exportsBankSummary").classList.remove("hidden");
+    $("exportsBankRows").innerHTML=(r.rows||[]).map(x=>'<tr><td><label class="check-line"><input type="checkbox" data-exports-exclude="'+esc(x.payroll_id)+'" '+(exportsExcluded.has(x.payroll_id)?'checked':'')+'> Excluir</label></td><td>'+esc(x.file_number)+' · '+esc(x.full_name)+'</td><td>'+esc(x.cuil_masked||"—")+'</td><td>'+esc(x.cbu_masked||"—")+'</td><td>'+esc(x.bank_code||"—")+' · '+esc(x.payment_method||"Sin confirmar")+'</td><td>'+esc(exportsMoney(x.net_cents))+'</td><td>'+esc(({included:"Incluido",excluded:"Excluido",error:"Error"})[x.state]||x.state)+(x.reason?'<br><small>'+esc(x.reason)+'</small>':'')+'</td></tr>').join("");
+    $("exportsBankWrap").classList.toggle("hidden",!(r.rows||[]).length);exportsButtons();
+  }
+  async function exportsPreviewBank(){
+    exportsSync();const ctx=exportsContext();if(!ctx)return;
+    const key=exportsContextKey,epoch=exportsEpoch,requestToken=token(),req=++exportsBankRequest;
+    exportsBankFingerprint="";exportsBankReport=null;$("exportsBankSummary").innerHTML="";$("exportsBankSummary").classList.add("hidden");$("exportsBankWrap").classList.add("hidden");$("exportsBankRows").innerHTML="";
+    exportsClearBankChecks();
+    $("exportsBankPill").textContent="Revisando";exportsButtons();setStatus("exportsBankStatus","Consultando los recibos cerrados...");
+    try{
+      const data=await api("exports-bank-preview",{method:"POST",body:{...ctx,excluded_ids:[...exportsExcluded]}});
+      if(req!==exportsBankRequest||!exportsCurrent(key,epoch,requestToken))return;
+      exportsBankReport=data.report;exportsBankFingerprint=data.fingerprint;exportsRenderBank();setStatus("exportsBankStatus",data.report.valid?"Control generado. Verificá cuentas y excluidos.":"Revisá los errores o excluí expresamente los recibos que no se acreditarán.",data.report.valid);
+    }catch(err){if(req!==exportsBankRequest||!exportsCurrent(key,epoch,requestToken))return;$("exportsBankPill").textContent="Error";setStatus("exportsBankStatus",err.message);exportsButtons();}
+  }
+  function exportsRenderUnion(){
+    const r=exportsUnionReport;if(!r)return;const t=r.totals||{};
+    $("exportsUnionPill").textContent=r.ok?"Control listo":"Revisar errores";
+    $("exportsUnionTotals").innerHTML='<div class="grid"><div class="notice"><strong>Recibos:</strong> '+Number(t.receipts||0)+'</div><div class="notice"><strong>Descuentos sindicales:</strong> '+esc(exportsMoney(t.union_deduction_cents))+'</div><div class="notice"><strong>Contribuciones relacionadas:</strong> '+esc(exportsMoney(t.related_employer_contribution_cents))+'</div></div>'+exportsStatusBox(r);
+    $("exportsUnionTotals").classList.remove("hidden");
+    $("exportsUnionRows").innerHTML=(r.summary_rows||[]).map(x=>'<tr><td>'+esc(x.source)+'</td><td>'+esc(x.class)+'</td><td>'+esc(x.destination)+'</td><td>'+Number(x.employee_count||0)+'</td><td>'+Number(x.count||0)+'</td><td>'+esc(exportsMoney(x.amount_cents))+'</td></tr>').join("");$("exportsUnionWrap").classList.toggle("hidden",!(r.summary_rows||[]).length);
+    $("exportsUnionDestinationRows").innerHTML=(r.declarations||[]).map(x=>'<tr><td>'+esc(x.file_number)+' · '+esc(x.employee)+'</td><td>'+esc(x.declared_union||"No declarada")+'</td><td><input autocomplete="off" maxlength="190" aria-label="Filial confirmada legajo '+esc(x.file_number)+'" data-exports-union-id="'+esc(x.employee_id)+'" value="'+esc(exportsDestinations[x.employee_id]||"")+'" placeholder="Pendiente"></td></tr>').join("");$("exportsUnionDestinations").classList.toggle("hidden",!(r.declarations||[]).length);exportsButtons();
+  }
+  async function exportsPreviewUnion(){
+    exportsSync();const ctx=exportsContext();if(!ctx)return;
+    const key=exportsContextKey,epoch=exportsEpoch,requestToken=token(),req=++exportsUnionRequest;
+    exportsUnionReport=null;exportsUnionFingerprint="";$("exportsUnionTotals").innerHTML="";$("exportsUnionTotals").classList.add("hidden");$("exportsUnionWrap").classList.add("hidden");$("exportsUnionRows").innerHTML="";$("exportsUnionDestinations").classList.add("hidden");$("exportsUnionDestinationRows").innerHTML="";
+    $("exportsUnionPill").textContent="Revisando";exportsButtons();setStatus("exportsUnionStatus","Conciliando conceptos registrados...");
+    try{
+      const data=await api("exports-union-preview",{method:"POST",body:{...ctx,confirmed_destinations:exportsDestinations}});
+      if(req!==exportsUnionRequest||!exportsCurrent(key,epoch,requestToken))return;
+      exportsUnionReport=data.report;exportsUnionFingerprint=data.fingerprint;exportsRenderUnion();setStatus("exportsUnionStatus",data.report.ok?"Control conciliado. Revisá destinos y advertencias.":"Hay diferencias que impiden exportar.",data.report.ok);
+    }catch(err){if(req!==exportsUnionRequest||!exportsCurrent(key,epoch,requestToken))return;$("exportsUnionPill").textContent="Error";setStatus("exportsUnionStatus",err.message);exportsButtons();}
+  }
+  function exportsBnaConfig(){return {source_cbu:$("exportsBnaOrigin").value.trim(),agreement_code:$("exportsBnaAgreement").value.trim(),send_number:$("exportsBnaNumber").value,compensation_date:$("exportsBnaDate").value,payment_kind:$("exportsBnaKind").value,agreement_confirmed:$("exportsBnaAgreementOk").checked,accounts_verified:$("exportsBnaAccountsOk").checked,no_prior_payment_confirmed:$("exportsBnaNoPriorOk").checked};}
+  async function exportsDownload(action){
+    exportsSync();const ctx=exportsContext();if(!ctx)return;
+    const bank=action.startsWith("exports-bank-"),fp=bank?exportsBankFingerprint:exportsUnionFingerprint,id=bank?"exportsBankStatus":"exportsUnionStatus";
+    if(!fp)return setStatus(id,"Actualizá el control antes de descargar.");
+    const body={...ctx,fingerprint:fp,...(bank?{excluded_ids:[...exportsExcluded]}:{confirmed_destinations:exportsDestinations})};
+    if(action==="exports-bank-bna"){
+      if(!exportsBankReport?.valid)return setStatus(id,"Corregí los errores antes de generar el TXT.");
+      body.config=exportsBnaConfig();
+      if(!/^011[0-9]{19}$/.test(body.config.source_cbu)||!/^(?:[0-9]{4}|[0-9]{8})$/.test(body.config.agreement_code)||!body.config.send_number||!body.config.compensation_date||!body.config.payment_kind||!body.config.agreement_confirmed||!body.config.accounts_verified||!body.config.no_prior_payment_confirmed)return setStatus(id,"Completá y confirmá los datos de Banco Nación.");
+      if(!window.confirm("¿Descargar archivo de haberes? No se enviará al banco ni se registrará como pago."))return;
+    }else if(action==="exports-bank-macro"||action==="exports-bank-provincia"||action==="exports-bank-ciudad"){
+      if(!exportsBankReport?.valid)return setStatus(id,"Corregí los errores antes de generar el TXT.");
+      try{body.config=action==="exports-bank-macro"?exportsMacroConfig():action==="exports-bank-ciudad"?exportsCiudadConfig():exportsProvinciaConfig();}catch(err){return setStatus(id,err.message);}
+      if(!body.config.agreement_confirmed||!body.config.accounts_verified||!body.config.no_prior_payment_confirmed)return setStatus(id,"Confirmá el convenio/canal, titularidad y ausencia de pago previo.");
+      if(action==="exports-bank-macro"&&!body.config.registered_beneficiaries_confirmed)return setStatus(id,"Confirmá que los beneficiarios están vinculados a la nómina Macro.");
+      if(action==="exports-bank-ciudad"&&(!/^\d{6}$/.test(body.config.agreement_code)||!/^\d{3}$/.test(body.config.source_branch)||!/^\d{1,11}$/.test(body.config.source_account)||!body.config.company_name||!body.config.account_layout||!body.config.source_account_type))return setStatus(id,"Completá los datos exigidos por BEE.");
+      if(action==="exports-bank-provincia"&&(!/^014[0-9]{19}$/.test(body.config.source_cbu)||!/^TR[A-Z0-9]{6}$/.test(body.config.file_label)||!body.config.company_name))return setStatus(id,"Completá los datos exigidos por BIP.");
+      if(!window.confirm("¿Descargar archivo de haberes? No se enviará al banco ni se registrará como pago."))return;
+    }
+    const key=exportsContextKey,epoch=exportsEpoch,requestToken=token(),url=new URL(API_URL);url.searchParams.set("action",action);
+    try{
+      setStatus(id,"Preparando archivo...");
+      const resp=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+requestToken},body:JSON.stringify(body)});
+      if(!resp.ok){let msg="No se pudo generar el archivo.";try{msg=(await resp.json()).message||msg;}catch(_){}if(resp.status===409&&exportsCurrent(key,epoch,requestToken)){if(bank)exportsBankFingerprint="";else exportsUnionFingerprint="";exportsButtons();}throw new Error(msg);}
+      const blob=await resp.blob();if(!exportsCurrent(key,epoch,requestToken)||(bank?exportsBankFingerprint:exportsUnionFingerprint)!==fp)return;
+      const names={"exports-bank-bna":"HaberesGT.txt","exports-bank-macro":"PS.TXT","exports-bank-provincia":body.config?.file_label+".txt","exports-bank-ciudad":"Haberes_Ciudad.txt","exports-bank-control":"Control_bancario.csv","exports-union-detail":"Control_aportes_detalle.csv","exports-union-summary":"Control_aportes_resumen.csv"},match=(resp.headers.get("Content-Disposition")||"").match(/filename="([^"]+)"/i);
+      const name=match&&/^[A-Za-z0-9_.-]+$/.test(match[1])?match[1]:names[action],tmp=URL.createObjectURL(blob),a=document.createElement("a");a.href=tmp;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(tmp),1000);
+      if(bank&&action!=="exports-bank-control")exportsClearBankChecks();
+      setStatus(id,"Archivo descargado. No se registró ningún pago ni presentación.",true);
+    }catch(err){if(exportsCurrent(key,epoch,requestToken))setStatus(id,err.message);}
+  }
+
   function activeCompany(){const companies=session?.companies||[];return companies.find(item=>String(item.id)===String(selectedCompanyId()))||companies[0]||null;}
+/* Montaje: const accounting=mountProfessionalAccounting({call,download,current});
+ * call(action,body): POST autenticado JSON -> {ok:true,...}; rechaza HTTP/ok false.
+ * download(action,body): POST autenticado -> descarga Blob respetando Content-Disposition.
+ * current(): {company_id,period_id,period_label,period_status,role}.
+ * Invocar accounting.refresh() al entrar a la vista, o accounting.reset() al cambiar empresa,
+ * período o cerrar sesión. No pasar tokens al DOM; la app conserva auth.
+ */
+function mountProfessionalAccounting({call,download,current}){
+  const $=id=>document.getElementById(id),panel=$('accountingPanel');
+  if(!panel)throw new Error('Falta panel contable');
+  const exportButtons=[...panel.querySelectorAll('[data-accounting-export]')];
+  let centers={},sourceState=null,last=null,seq=0;
+  const text=(id,s)=>{$(id).textContent=String(s??'');};
+  const money=c=>new Intl.NumberFormat('es-AR',{style:'currency',currency:'ARS'}).format((Number(c)||0)/100);
+  const ctx=()=>{const c=current()||{};return {company_id:String(c.company_id||''),period_id:c.period_status==='closed'?String(c.period_id||''):'',role:String(c.role||''),label:String(c.period_label||'')};};
+  const scope=c=>c.company_id+'|'+c.period_id;
+  const editable=c=>['owner','admin'].includes(c.role);
+  const authorized=c=>['owner','admin','payroll'].includes(c.role);
+  function disableExport(){last=null;$('accountingExportConfirmed').checked=false;$('accountingReport').hidden=true;exportButtons.forEach(b=>b.disabled=true);}
+  function invalidate(){seq++;disableExport();}
+  function status(s){text('accountingStatus',s);}
+  function cell(tr,v){const td=document.createElement('td');td.textContent=String(v??'');tr.appendChild(td);return td;}
+  function makeSelect(value){
+    const select=document.createElement('select'),empty=document.createElement('option');
+    empty.value='__unassigned__';empty.textContent='Sin asignar';select.appendChild(empty);
+    for(const [id,name] of Object.entries(centers)){const op=document.createElement('option');op.value=id;op.textContent=name+' ('+id+')';select.appendChild(op);}
+    select.value=Object.hasOwn(centers,value)?value:'__unassigned__';
+    select.addEventListener('change',invalidate);
+    return select;
+  }
+  function tableMapping(id,rows,values){
+    const target=$(id);target.replaceChildren();
+    for(const [eid,r] of Object.entries(rows||{})){
+      const tr=document.createElement('tr');
+      tr.dataset.employeeId=String(r.employee_id||r.id||eid);
+      cell(tr,r.file_number||'');cell(tr,r.full_name||tr.dataset.employeeId);
+      const td=document.createElement('td');td.appendChild(makeSelect(values[tr.dataset.employeeId]));tr.appendChild(td);target.appendChild(tr);
+    }
+  }
+  const assignments=id=>Object.fromEntries([...$(id).querySelectorAll('tr')].map(tr=>[tr.dataset.employeeId,tr.querySelector('select').value==='__unassigned__'?null:tr.querySelector('select').value]));
+  function accountTable(data){
+    const target=$('accountingAccountRows');target.replaceChildren();
+    for(const [id,a] of Object.entries(data||{})){
+      const tr=document.createElement('tr');tr.dataset.group=id;cell(tr,a.name);
+      for(const [k,max] of [['code',50],['name',190]]){
+        const td=document.createElement('td'),input=document.createElement('input');
+        input.value=a[k]||'';input.maxLength=max;input.dataset.field=k;input.setAttribute('aria-label',a.name+' '+(k==='code'?'código':'nombre'));
+        input.addEventListener('input',invalidate);td.appendChild(input);tr.appendChild(td);
+      }target.appendChild(tr);
+    }
+  }
+  function options(){
+    const account_overrides=Object.fromEntries([...$('accountingAccountRows').querySelectorAll('tr')].map(tr=>[tr.dataset.group,{code:tr.querySelector('[data-field="code"]').value.trim(),name:tr.querySelector('[data-field="name"]').value.trim()}]));
+    const employee_centers=Object.fromEntries(Object.entries(assignments('accountingPeriodRows')).map(([k,v])=>[k,v===null?'__unassigned__':v]));
+    return {account_overrides,centers:{...centers},employee_centers,centers_confirmed:$('accountingPeriodConfirmed').checked};
+  }
+  async function refresh(){
+    const c=ctx(),tag=++seq;disableExport();sourceState=null;centers={};
+    $('accountingDefaultRows').replaceChildren();$('accountingPeriodRows').replaceChildren();$('accountingAccountRows').replaceChildren();
+    $('accountingDefaultsConfirmed').checked=false;$('accountingPeriodConfirmed').checked=false;
+    $('accountingSaveDefaults').disabled=true;$('accountingConfirmPeriod').disabled=true;$('accountingPreview').disabled=true;
+    $('accountingDefaults').hidden=!editable(c);
+    text('accountingContext',c.period_id?('Período: '+c.label):'Elegí un período cerrado. Podés mantener los centros actuales sin un período.');
+    if(!c.company_id||!authorized(c)){status('No hay una empresa autorizada.');return;}
+    try{
+      const res=await call('accounting-centers-state',{company_id:c.company_id,period_id:c.period_id});
+      if(tag!==seq||scope(c)!==scope(ctx()))return;
+      sourceState=res.state;centers={...(sourceState.centers||{})};accountTable(res.accounts);
+      const currentValues=Object.fromEntries(Object.entries(sourceState.current_assignments||{}).map(([k,r])=>[k,r.center_id]));
+      tableMapping('accountingDefaultRows',sourceState.employees||[],currentValues);
+      const savedValues=sourceState.snapshot?Object.fromEntries(Object.entries(sourceState.snapshot.rows||{}).map(([k,r])=>[k,r.center_id])):currentValues;
+      tableMapping('accountingPeriodRows',sourceState.roster||{},savedValues);
+      $('accountingUseSnapshot').checked=!!sourceState.snapshot_current;
+      text('accountingSnapshotStatus',sourceState.snapshot_current?'Revisión confirmada '+sourceState.snapshot.revision+'; los centros históricos se conservan.':sourceState.snapshot?'La revisión anterior ya no coincide con las versiones de recibo. Confirmá una nueva.':'Sin revisión histórica del período. Las asignaciones actuales son sugerencias y requieren confirmación.');
+      $('accountingSaveDefaults').disabled=!editable(c);
+      $('accountingConfirmPeriod').disabled=!c.period_id;
+      $('accountingPreview').disabled=!c.period_id;
+      status('');
+    }catch(e){if(tag===seq)status(e.message||'No se pudo cargar.');}
+  }
+  $('accountingRefresh').addEventListener('click',refresh);
+  $('accountingAddCenter').addEventListener('click',()=>{
+    const id=$('accountingCenterId').value.trim(),name=$('accountingCenterName').value.trim();
+    if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,59}$/.test(id)||!name){status('Completá código y nombre válidos.');return;}
+    const d=assignments('accountingDefaultRows'),p=assignments('accountingPeriodRows');
+    centers[id]=name;
+    if(sourceState){tableMapping('accountingDefaultRows',sourceState.employees,d);tableMapping('accountingPeriodRows',sourceState.roster,p);}
+    invalidate();status('Centro preparado. Guardá las asignaciones actuales para usarlo en revisiones históricas.');
+  });
+  $('accountingSaveDefaults').addEventListener('click',async()=>{
+    const c=ctx();if(!editable(c)||!$('accountingDefaultsConfirmed').checked){status('Confirmá las asignaciones actuales.');return;}
+    try{await call('accounting-centers-save',{company_id:c.company_id,centers,assignments:assignments('accountingDefaultRows'),confirmed:true});if(scope(c)===scope(ctx())){await refresh();status('Asignaciones actuales guardadas; el historial no cambió.');}}
+    catch(e){status(e.message||'No se pudo guardar.');}
+  });
+  $('accountingConfirmPeriod').addEventListener('click',async()=>{
+    const c=ctx();if(!c.period_id||!$('accountingPeriodConfirmed').checked){status('Confirmá todos los legajos.');return;}
+    try{await call('accounting-period-centers-confirm',{company_id:c.company_id,period_id:c.period_id,assignments:assignments('accountingPeriodRows'),confirmed:true});if(scope(c)===scope(ctx())){await refresh();status('Revisión del período guardada.');}}
+    catch(e){status(e.message||'No se pudo confirmar.');}
+  });
+  $('accountingUseSnapshot').addEventListener('change',invalidate);
+  $('accountingPeriodConfirmed').addEventListener('change',invalidate);
+  $('accountingPreview').addEventListener('click',async()=>{
+    const c=ctx(),tag=++seq;disableExport();if(!c.period_id)return;
+    const payload={company_id:c.company_id,period_id:c.period_id,use_snapshot:$('accountingUseSnapshot').checked,options:options()};
+    status('Verificando la nómina cerrada...');
+    try{
+      const res=await call('accounting-preview',payload);if(tag!==seq||scope(c)!==scope(ctx()))return;
+      const report=res.report;if(!report?.ok){status((report?.errors||['No concilia.']).join(' | '));return;}
+      const t=report.totals;
+      text('accountingTotals','Debe '+money(t.debit_cents)+' · Haber '+money(t.credit_cents)+' · '+t.receipts+' recibos. Gasto salarial '+money(t.salary_expense_cents)+' · Contribuciones '+money(t.employer_expense_cents));
+      const warn=$('accountingWarnings');warn.replaceChildren();for(const w of report.warnings||[]){const li=document.createElement('li');li.textContent=w;warn.appendChild(li);}
+      const body=$('accountingSummaryRows');body.replaceChildren();
+      for(const row of report.summary){const tr=document.createElement('tr');[row.center,row.account_code+' '+row.account_name,money(row.debit_cents),money(row.credit_cents)].forEach(v=>cell(tr,v));body.appendChild(tr);}
+      const tbody=$('accountingCenterRows');tbody.replaceChildren();
+      for(const row of report.centers){const tr=document.createElement('tr');[row.center,row.receipts,money(row.salary_expense_cents),money(row.employer_expense_cents),money(row.net_cents),money(row.advance_issued_cents),money(row.advance_recovered_cents)].forEach(v=>cell(tr,v));tbody.appendChild(tr);}
+      last={payload,fingerprint:report.fingerprint,scope:scope(c)};
+      $('accountingReport').hidden=false;status('Asiento balanceado. Revisá cuentas y advertencias antes de descargar.');
+    }catch(e){if(tag===seq)status(e.message||'No se pudo preparar.');}
+  });
+  $('accountingExportConfirmed').addEventListener('change',()=>exportButtons.forEach(b=>b.disabled=!last||!$('accountingExportConfirmed').checked));
+  exportButtons.forEach(button=>button.addEventListener('click',async()=>{
+    if(!last||last.scope!==scope(ctx())||!$('accountingExportConfirmed').checked)return;
+    try{await download('accounting-export',{...last.payload,fingerprint:last.fingerprint,mode:button.dataset.accountingExport,confirmed:true});status('Archivo CSV de control descargado; no se registró un pago ni asiento externo.');}
+    catch(e){disableExport();status(e.message||'Revisá la vista previa nuevamente.');}
+  }));
+  function reset(){seq++;disableExport();sourceState=null;centers={};['accountingDefaultRows','accountingPeriodRows','accountingAccountRows','accountingSummaryRows','accountingCenterRows','accountingWarnings'].forEach(id=>$(id).replaceChildren());status('');}
+  return {refresh,reset};
+}
+
+
+  const accountingUI=mountProfessionalAccounting({call:(action,body)=>api(action,{method:"POST",body}),current:()=>({company_id:activeCompany()?.id||"",period_id:activePeriod()?.id||"",period_label:activePeriod()?.label||activePeriod()?.period||"",period_status:activePeriod()?.status||"",role:canProfessionalExports()?activeCompany()?.role:""}),download:async(action,body)=>{const url=new URL(API_URL);url.searchParams.set("action",action);const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${token()}`},body:JSON.stringify(body)});if(!r.ok){let data={};try{data=await r.json()}catch(_){}throw new Error(data.message||`Error HTTP ${r.status}`);}const blob=await r.blob(),tmp=URL.createObjectURL(blob),a=document.createElement("a"),m=(r.headers.get("Content-Disposition")||"").match(/filename="([A-Za-z0-9_.-]+)"/i);a.href=tmp;a.download=m?m[1]:"asiento.csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(tmp),1000);}});
+  let accountingScope="";
+  function accountingSync(force=false){const c=activeCompany(),p=activePeriod(),key=canProfessionalExports()&&workspaceModule==="accounting"?`${c?.id||""}|${p?.id||""}|${p?.status||""}`:"";if(force||key!==accountingScope){accountingUI.reset();accountingScope=key;if(key)accountingUI.refresh();}}
   function applyWorkspaceNavigation(){
-    const allowed=["overview","company","employees","concepts","salary","periods","novelties","payroll","billing","security",...(LSD_ENABLED?["arca"]:[]),...(session?.is_platform_admin?["commercial"]:[]),...(pilotAccess?["pilot","income-tax"]:[])];
+    const allowed=["overview","company","employees","concepts","salary","periods","novelties","payroll","billing","security",...(LSD_ENABLED?["arca"]:[]),...(canProfessionalExports()?["exports","accounting"]:[]),...(session?.is_platform_admin?["commercial"]:[]),...(pilotAccess?["pilot","income-tax"]:[])];
     if(!allowed.includes(workspaceModule))workspaceModule="overview";
     $("commercialNav").classList.toggle("hidden",!session?.is_platform_admin);
     $("lsdNavBtn").classList.toggle("hidden",!LSD_ENABLED);
+    $("exportsNavBtn").classList.toggle("hidden",!canProfessionalExports());
+    $("accountingNavBtn").classList.toggle("hidden",!canProfessionalExports());
     refreshWorkspaceOverview();
     document.querySelectorAll("[data-workspace-module]").forEach(element=>{
       const visible=element.dataset.workspaceModule===workspaceModule;
       const platformHidden=element.id==="platformAdminPanel"&&!session?.is_platform_admin;
       const pilotHidden=["pilot","income-tax"].includes(element.dataset.workspaceModule)&&!pilotAccess;
-      element.classList.toggle("hidden",!visible||platformHidden||pilotHidden);
+      const exportsHidden=element.dataset.workspaceModule==="exports"&&!canProfessionalExports();
+      const accountingHidden=element.dataset.workspaceModule==="accounting"&&!canProfessionalExports();
+      element.classList.toggle("hidden",!visible||platformHidden||pilotHidden||exportsHidden||accountingHidden);
     });
     document.querySelectorAll("[data-workspace-target]").forEach(button=>{
       const active=button.dataset.workspaceTarget===workspaceModule;
@@ -5920,10 +6347,11 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     $("homePayrollCount").textContent=payrolls.length;
   }
   function setWorkspaceModule(module){
+    if(workspaceModule==="exports"&&module!=="exports")exportsReset();
     workspaceModule=module||"overview";
     try{localStorage.setItem(WORKSPACE_MODULE_KEY,workspaceModule)}catch(_){}
     applyWorkspaceNavigation();
-    if(workspaceModule==="salary")loadSalaryHistory();if(workspaceModule==="employees")baseEmployees();if(workspaceModule==="commercial")loadCentralRules();if(workspaceModule==="arca"){renderArcaLiquidation();loadArcaConcepts();}
+    if(workspaceModule==="salary")loadSalaryHistory();if(workspaceModule==="employees")baseEmployees();if(workspaceModule==="commercial")loadCentralRules();if(workspaceModule==="arca"){renderArcaLiquidation();loadArcaConcepts();}if(workspaceModule==="exports")exportsSync();accountingSync();
     window.scrollTo({top:0,behavior:"smooth"});
   }
   function setCompanyFormSection(section){
@@ -5942,6 +6370,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   let switchingCompany=false;
   async function switchCompany(companyId){
     if(switchingCompany||!companyId||(!creatingCompany&&String(companyId)===String(activeCompany()?.id||"")))return;
+    exportsReset();comparisonReset(true);accountingUI.reset();accountingScope="";
     creatingCompany=false;
     $("companyCancelCreateBtn").classList.add("hidden");
     $("companySaveBtn").textContent="Guardar empresa";
@@ -6145,7 +6574,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   }
 
   function renderSession(){
-    const connected=!!session?.user;$("authView").classList.toggle("hidden",connected);$("dashboardView").classList.toggle("hidden",!connected);if(!connected){migrationResetCompany();return;}
+    const connected=!!session?.user;$("authView").classList.toggle("hidden",connected);$("dashboardView").classList.toggle("hidden",!connected);if(!connected){migrationResetCompany();accountingUI.reset();accountingScope="";exportsReset();return;}
     $("welcomeText").textContent=`Hola, ${session.user.name||""}`;$("accountText").textContent=session.user.email||"";
     const companies=session.companies||[];const current=activeCompany();
     $("companySelect").innerHTML=companies.map(item=>`<option value="${esc(item.id)}">${esc(item.legal_name)}</option>`).join("");
@@ -6159,6 +6588,8 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   }
 
   async function loadSession(){
+    comparisonReset(true);
+    exportsReset();
     if(!token()){session=null;renderSession();return;}
     try{session=await api("me");const access=await api("pilot-access");pilotAccess=access.enabled===true;await loadCompanies();const current=activeCompany();if(current&&!selectedCompanyId())setAuth(token(),current.id);renderSession();renderCompanyForm();applyWorkspaceNavigation();await loadSubscription();await loadEmployees();await loadCustomConcepts();await loadPeriods();await loadSecurity();if(pilotAccess){await loadPilotData();await loadIncomeTaxData();}if(session.is_platform_admin)await loadAdminCompanies();if(workspaceModule==="salary")await loadSalaryHistory();if(workspaceModule==="arca")await loadArcaConcepts();}
     catch(err){setAuth("");session=null;renderSession();setStatus("loginStatus",err.message);}
@@ -6289,6 +6720,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   }
 
   function startNewCompany(){
+    accountingUI.reset();accountingScope="";exportsReset();
     creatingCompany=true;
     ["companySignerName","companySignerRole","companySignatureFile","companySignatureEnabled","companySignatureRemoveBtn"].forEach(id=>$(id).disabled=false);
     clearCompanyForm();
@@ -6559,16 +6991,18 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   function activePeriod(){return periods.find(item=>String(item.id)===String(activePeriodId))||null;}
 
   async function loadPeriods(){
+    comparisonReset();
     const company=activeCompany();if(!company){stopPayrollJobPolling();periods=[];novelties=[];payrolls=[];activePayrollJob=null;payrollJobItems=[];activePeriodId="";renderPeriods();renderNovelties();renderPayrollJob();return;}
     try{const data=await api("periods",{params:{company_id:company.id}});periods=data.items||[];if(activePeriodId&&!periods.some(item=>String(item.id)===String(activePeriodId)))activePeriodId="";if(!activePeriodId&&periods.length)activePeriodId=periods[0].id;renderPeriods();if(activePeriodId){await loadNovelties();await loadPayrolls();await loadPayrollJob();}else{novelties=[];payrolls=[];activePayrollJob=null;payrollJobItems=[];renderNovelties();renderPayrollJob();}}catch(err){periods=[];renderPeriods();setStatus("periodSaveStatus",err.message);}
   }
 
   function renderPeriods(){
+    accountingSync();comparisonDefaults();
     refreshWorkspaceOverview();
     const role=activeCompany()?.role||"",canPayroll=["owner","admin","payroll"].includes(role),canAdmin=["owner","admin"].includes(role);
     $("periodsEmpty").classList.toggle("hidden",periods.length>0);$("periodsTableWrap").classList.toggle("hidden",periods.length===0);
     $("periodsTbody").innerHTML=periods.map(item=>`<tr class="${String(item.id)===String(activePeriodId)?"selected-row":""}"><td><strong>${esc(item.label||formatPeriod(item.period))}</strong><span class="subtext">${esc(formatPeriod(item.period))}</span></td><td>${esc(mapPeriodType(item.payroll_type))}</td><td>${esc(item.payment_date||"")}</td><td><span class="pill ${esc(item.status)}">${esc(mapPeriodStatus(item.status))}</span></td><td>${esc(item.novelty_count||0)}</td><td>${esc(item.payroll_count||0)}</td><td><div class="actions"><button class="small-button" type="button" data-select-period="${esc(item.id)}">Ver</button>${canPayroll&&item.status!=="closed"?`<button class="secondary small-button" type="button" data-edit-period="${esc(item.id)}">Editar</button>`:""}${canPayroll&&!["closed","cancelled"].includes(item.status)?`<button class="secondary small-button" type="button" data-close-period="${esc(item.id)}">Cerrar</button>`:""}${canAdmin&&item.status==="closed"?`<button class="secondary small-button" type="button" data-reopen-period="${esc(item.id)}">Reabrir</button>`:""}</div></td></tr>`).join("");
-    const current=activePeriod(),acceptsNovelties=current?.payroll_type==="monthly";$("noveltyForm").classList.toggle("hidden",!canPayroll||!current||!acceptsNovelties||["closed","cancelled"].includes(current.status));$("noveltyPeriodText").textContent=current?(acceptsNovelties?`${current.label||formatPeriod(current.period)} · ${mapPeriodType(current.payroll_type)} · ${mapPeriodStatus(current.status)}`:"El SAC empresarial se calcula desde las liquidaciones mensuales guardadas del semestre."):"Seleccioná un período para cargar novedades.";renderArcaLiquidation();
+    const current=activePeriod(),acceptsNovelties=current?.payroll_type==="monthly";$("noveltyForm").classList.toggle("hidden",!canPayroll||!current||!acceptsNovelties||["closed","cancelled"].includes(current.status));$("noveltyPeriodText").textContent=current?(acceptsNovelties?`${current.label||formatPeriod(current.period)} · ${mapPeriodType(current.payroll_type)} · ${mapPeriodStatus(current.status)}`:"El SAC empresarial se calcula desde las liquidaciones mensuales guardadas del semestre."):"Seleccioná un período para cargar novedades.";renderArcaLiquidation();exportsSync();
   }
 
   function updatePeriodSpecialFields(){
@@ -6603,7 +7037,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     try{await api("period-reopen",{method:"POST",body:{company_id:company.id,period_id:item.id}});await loadPeriods();setStatus("periodSaveStatus","Período reabierto. La próxima liquidación conservará la versión anterior y generará una rectificación.",true);}catch(err){setStatus("periodSaveStatus",err.message);}
   }
 
-  async function selectPeriod(id){stopPayrollJobPolling();activePayrollJob=null;payrollJobItems=[];arcaLiquidationValidation=null;activePeriodId=id;renderPeriods();await loadNovelties();await loadPayrolls();await loadPayrollJob();refreshWorkspaceOverview();}
+  async function selectPeriod(id){comparisonReset();exportsReset();stopPayrollJobPolling();activePayrollJob=null;payrollJobItems=[];arcaLiquidationValidation=null;activePeriodId=id;renderPeriods();await loadNovelties();await loadPayrolls();await loadPayrollJob();refreshWorkspaceOverview();}
 
   async function loadNovelties(){
     const company=activeCompany(),period=activePeriod();if(!company||!period){novelties=[];renderNovelties();return;}
@@ -6677,6 +7111,105 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   }
   async function deleteNovelty(id){const company=activeCompany();if(!company||!confirm("¿Quitar esta novedad del período?"))return;setStatus("noveltySaveStatus","Quitando...");try{await api("novelties",{method:"DELETE",body:{id,company_id:company.id}});await loadNovelties();await loadPeriods();setStatus("noveltySaveStatus","Novedad eliminada.",true);}catch(err){setStatus("noveltySaveStatus",err.message);}}
 
+  // Inserción sugerida junto a loadPayrolls; requiere los IDs de comparison-panel.html.
+  const comparisonLabels={remunerative:"Remunerativo",non_remunerative:"No remunerativo",indemnity:"Indemnizatorio",deductions:"Descuentos",gross:"Bruto",net:"Neto",cost:"Costo laboral"};
+  const comparisonPresence={both:"Ambos meses",only_before:"Sólo anterior",only_after:"Sólo actual"};
+  let comparisonSerial=0,comparisonReport=null,comparisonCompany=null,comparisonQuery=null;
+  function comparisonMoney(v){return v===null||v===undefined?"—":money(v/100);}
+  function comparisonPct(m){return m?.percentage===null||m?.percentage===undefined?(m?.state==="base_zero"?"Sin base anterior":"—"):Number(m.percentage).toLocaleString("es-AR",{minimumFractionDigits:2,maximumFractionDigits:2})+"%";}
+  function comparisonSide(r){if(!r)return "—";return r.source==="imported"?"Antecedente importado":"Recibo · v"+(r.version??"—");}
+  function comparisonMonth(value){return /^20\d{2}-(0[1-9]|1[0-2])$/.test(value)?value.replace("-",""):"";}
+  function comparisonAsDate(v){return String(v||"").replace(/^(\d{4})(\d{2})$/,"$1-$2");}
+  function comparisonReset(clearFields=false){
+    comparisonSerial++;comparisonReport=null;comparisonCompany=null;comparisonQuery=null;
+    $("comparisonRun").disabled=false;$("comparisonDownload").disabled=true;$("comparisonResults").classList.add("hidden");$("comparisonDetail").classList.add("hidden");
+    for(const id of ["comparisonKpis","comparisonTotals","comparisonRows","comparisonDetail","comparisonMeta","comparisonStatus"])$(id).textContent="";
+    if(clearFields){$("comparisonBefore").value="";$("comparisonAfter").value="";$("comparisonSearch").value="";$("comparisonOnlyAlerts").checked=false;}
+  }
+  function comparisonDefaults(){
+    if(!$("comparisonBefore")||$("comparisonBefore").value||$("comparisonAfter").value)return;
+    const p=periods.filter(x=>x.status==="closed"&&x.payroll_type===$("comparisonType").value).map(x=>String(x.period)).sort();
+    if(p.length>=2){$("comparisonBefore").value=comparisonAsDate(p.at(-2));$("comparisonAfter").value=comparisonAsDate(p.at(-1));}
+  }
+  function comparisonAlertText(a){
+    if(a==="only_before"||a==="only_after")return comparisonPresence[a];
+    if(a==="concepts")return "Conceptos cambiaron";
+    if(a==="integrity")return "Revisar conciliación del recibo";
+    if(a.startsWith("variation:"))return "Variación: "+(comparisonLabels[a.slice(10)]||"Importe");
+    if(a==="recorded_change:weekly_hours")return "Jornada guardada cambió";
+    if(a==="recorded_change:category")return "Categoría guardada cambió";
+    if(a==="recorded_change:rama")return "Rama guardada cambió";
+    return "Revisar";
+  }
+  function comparisonRender(){
+    const r=comparisonReport;
+    if(!r||comparisonCompany!==String(activeCompany()?.id||"")){comparisonReset();return;}
+    $("comparisonResults").classList.remove("hidden");
+    const c=r.counts;
+    $("comparisonMeta").textContent="Anterior: "+r.before.native_count+" recibos + "+r.before.history_count+" antecedentes importados. Actual: "+r.after.native_count+" recibos + "+r.after.history_count+" antecedentes importados. Umbral: > "+r.threshold_percent+"%.";
+    $("comparisonKpis").innerHTML=[["Ambos meses",c.both],["Sólo anterior",c.only_before],["Sólo actual",c.only_after],["Con alertas",c.alerts]].map(([k,v])=>"<div><span>"+esc(k)+"</span><strong>"+Number(v)+"</strong></div>").join("");
+    const totalSide=s=>s.total===null?comparisonMoney(s.known_subtotal)+" (subtotal "+s.known_count+"/"+s.row_count+")":comparisonMoney(s.total);
+    $("comparisonTotals").innerHTML=Object.keys(comparisonLabels).map(k=>{const m=r.totals[k];return "<tr><th>"+esc(comparisonLabels[k])+"</th><td>"+esc(totalSide(m.before))+"</td><td>"+esc(totalSide(m.after))+"</td><td>"+esc(comparisonMoney(m.delta))+"</td><td>"+esc(comparisonPct(m))+"</td></tr>";}).join("");
+    comparisonRenderRows();
+    $("comparisonDownload").disabled=!["owner","admin","payroll"].includes(activeCompany()?.role||"");
+  }
+  function comparisonRenderRows(){
+    const r=comparisonReport;if(!r||comparisonCompany!==String(activeCompany()?.id||""))return;
+    const q=$("comparisonSearch").value.toLocaleLowerCase("es-AR").trim(),alertsOnly=$("comparisonOnlyAlerts").checked;
+    const rows=r.rows.filter(x=>(!alertsOnly||x.alerts.length)&&(!q||(x.file_number+" "+x.full_name).toLocaleLowerCase("es-AR").includes(q)));
+    $("comparisonRows").innerHTML=rows.map(x=>{const m=x.metrics.net;return "<tr><td><strong>"+esc(x.file_number)+"</strong> "+esc(x.full_name)+"<br><small>"+esc(comparisonPresence[x.presence])+"</small></td><td>"+esc(comparisonSide(x.before))+" → "+esc(comparisonSide(x.after))+"</td><td>"+esc(comparisonMoney(m.before))+"</td><td>"+esc(comparisonMoney(m.after))+"</td><td>"+esc(comparisonMoney(m.delta))+"</td><td>"+esc(comparisonPct(m))+"</td><td>"+(x.alerts.length?x.alerts.map(a=>"<span class='pill'>"+esc(comparisonAlertText(a))+"</span>").join(" "):"Sin alertas")+"</td><td><button type='button' class='secondary' data-comparison-id='"+esc(x.employee_id)+"'>Ver</button></td></tr>";}).join("")||"<tr><td colspan='8'>No hay legajos con ese filtro.</td></tr>";
+  }
+  function comparisonShowDetail(id){
+    const r=comparisonReport;if(!r||comparisonCompany!==String(activeCompany()?.id||""))return;
+    const x=r.rows.find(row=>row.employee_id===id);if(!x)return;
+    const fmt=m=>[m.before,m.after,m.delta].map(v=>"<td>"+esc(comparisonMoney(v))+"</td>").join("")+"<td>"+esc(comparisonPct(m))+"</td>";
+    let h="<h3>"+esc(x.file_number+" · "+x.full_name)+"</h3><p>"+esc(comparisonSide(x.before)+" → "+comparisonSide(x.after))+"</p>";
+    if(x.before?.rectified_at||x.after?.rectified_at)h+="<p>Rectificación guardada: "+esc(x.before?.rectified_at||"—")+" / "+esc(x.after?.rectified_at||"—")+"</p>";
+    for(const [k,v] of Object.entries(x.facts||{}))h+="<p>"+esc(comparisonAlertText("recorded_change:"+k))+": "+esc(v.before)+" → "+esc(v.after)+"</p>";
+    for(const w of x.before?.integrity||[])h+="<p>Anterior: "+esc(w)+"</p>";
+    for(const w of x.after?.integrity||[])h+="<p>Actual: "+esc(w)+"</p>";
+    h+="<div class='table-wrap'><table><thead><tr><th>Importe</th><th>Anterior</th><th>Actual</th><th>Diferencia</th><th>Variación</th></tr></thead><tbody>"+Object.keys(comparisonLabels).map(k=>"<tr><th>"+esc(comparisonLabels[k])+"</th>"+fmt(x.metrics[k])+"</tr>").join("")+"</tbody></table></div>";
+    if(x.concepts===null)h+="<p>No se comparan conceptos: falta uno de los recibos o su detalle (por ejemplo, un antecedente importado).</p>";
+    else if(!x.concepts.length)h+="<p>Sin diferencias en los conceptos guardados.</p>";
+    else h+="<h4>Conceptos modificados</h4><div class='table-wrap'><table><thead><tr><th>Concepto</th><th>Tipo</th><th>Anterior</th><th>Actual</th><th>Diferencia</th><th>Variación</th></tr></thead><tbody>"+x.concepts.flatMap(c=>Object.entries(c.fields).filter(([,m])=>m.delta!==0).map(([k,m])=>"<tr><td>"+esc(c.name)+"<br><small>"+esc(comparisonPresence[c.presence])+"</small></td><td>"+esc(comparisonLabels[k])+"</td>"+fmt(m)+"</tr>")).join("")+"</tbody></table></div>";
+    $("comparisonDetail").innerHTML=h;$("comparisonDetail").classList.remove("hidden");$("comparisonDetail").scrollIntoView({block:"nearest",behavior:"smooth"});
+  }
+  async function comparisonRun(){
+    const company=activeCompany();comparisonReset();
+    if(!company)return setStatus("comparisonStatus","Seleccioná una empresa activa.");
+    const before=comparisonMonth($("comparisonBefore").value),after=comparisonMonth($("comparisonAfter").value),type=$("comparisonType").value,threshold=$("comparisonThreshold").value;
+    if(!before||!after||before>=after)return setStatus("comparisonStatus","Seleccioná dos meses distintos en orden cronológico.");
+    if(!/^\d{1,4}(?:\.\d{1,2})?$/.test(threshold)||Number(threshold)>1000)return setStatus("comparisonStatus","Indicá un umbral entre 0 y 1000%.");
+    const params={company_id:String(company.id),before,after,payroll_type:type,threshold},seq=comparisonSerial;
+    $("comparisonRun").disabled=true;setStatus("comparisonStatus","Preparando comparación de los recibos cerrados…");
+    try{
+      const data=await api("payroll-comparison",{params});if(seq!==comparisonSerial||String(activeCompany()?.id||"")!==params.company_id)return;
+      comparisonReport=data.report;comparisonCompany=params.company_id;comparisonQuery=params;comparisonRender();
+      setStatus("comparisonStatus","Comparación lista. Revisá las variaciones destacadas.",true);
+    }catch(e){if(seq===comparisonSerial&&String(activeCompany()?.id||"")===params.company_id)setStatus("comparisonStatus",e.message);}
+    finally{if(seq===comparisonSerial)$("comparisonRun").disabled=false;}
+  }
+  async function comparisonDownload(){
+    const report=comparisonReport,params=comparisonQuery;if(!report||!params||comparisonCompany!==String(activeCompany()?.id||""))return comparisonReset();
+    const serial=comparisonSerial;
+    try{
+      const url=new URL(API_URL);url.searchParams.set("action","payroll-comparison-csv");
+      Object.entries({...params,fingerprint:report.fingerprint}).forEach(([k,v])=>url.searchParams.set(k,String(v)));
+      const response=await fetch(url,{headers:{Authorization:"Bearer "+token()},cache:"no-store"});
+      if(!response.ok){let data={};try{data=await response.json()}catch(_){}throw new Error(data.message||"No se pudo descargar el comparativo.");}
+      const blob=await response.blob();if(serial!==comparisonSerial||comparisonCompany!==String(activeCompany()?.id||""))return;
+      const href=URL.createObjectURL(blob);const link=document.createElement("a");link.href=href;link.download="Comparacion_"+params.before+"_"+params.after+"_"+params.payroll_type+".csv";document.body.appendChild(link);link.click();link.remove();URL.revokeObjectURL(href);
+      setStatus("comparisonStatus","Comparativo descargado.",true);
+    }catch(e){if(serial===comparisonSerial)setStatus("comparisonStatus",e.message);}
+  }
+  $("comparisonPanel").addEventListener("toggle",()=>{if($("comparisonPanel").open)comparisonDefaults();});
+  for(const id of ["comparisonBefore","comparisonAfter","comparisonThreshold"])$(id).addEventListener("input",()=>comparisonReset());
+  $("comparisonType").addEventListener("change",()=>{comparisonReset(true);comparisonDefaults();});
+  $("comparisonRun").addEventListener("click",comparisonRun);
+  $("comparisonDownload").addEventListener("click",comparisonDownload);
+  $("comparisonOnlyAlerts").addEventListener("change",comparisonRenderRows);
+  $("comparisonSearch").addEventListener("input",comparisonRenderRows);
+  $("comparisonRows").addEventListener("click",e=>{const b=e.target.closest("[data-comparison-id]");if(b)comparisonShowDetail(b.dataset.comparisonId);});
   async function loadPayrolls(){
     const company=activeCompany(),period=activePeriod();if(!company||!period){payrolls=[];renderPayrolls();return;}
     try{const data=await api("payrolls",{params:{company_id:company.id,period:period.period}});payrolls=(data.items||[]).filter(item=>String(item.payroll_type)===String(period.payroll_type));renderPayrolls();}catch(err){payrolls=[];renderPayrolls();setStatus("batchStatus",err.message);}
@@ -7261,7 +7794,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   ["employeeArcaSituation1","employeeArcaSituation2","employeeArcaSituation3","employeeArcaSituation","employeeArcaCondition","employeeArcaActivity","employeeContractCode","employeeArcaLocality","employeeArcaJurisdiction","employeeArcaSinister"].forEach(id=>{$(id).addEventListener("input",syncSicossDescriptions);$(id).addEventListener("change",syncSicossDescriptions);});
   document.querySelectorAll("[data-focus-catalog]").forEach(button=>button.addEventListener("click",()=>{const field=$(button.dataset.focusCatalog);field.focus();try{field.showPicker();}catch(_){}}));
   $("loginBtn").addEventListener("click",async()=>{setStatus("loginStatus","Ingresando...");try{await login($("loginEmail").value.trim(),$("loginPassword").value);$("loginPassword").value="";setStatus("loginStatus","",true);}catch(err){setStatus("loginStatus",err.message);}});
-  $("newCompanyBtn").addEventListener("click",startNewCompany);
+  $("newCompanyBtn").addEventListener("click",startNewCompany);$("newCompanyBtn").addEventListener("click",()=>comparisonReset(true));
   $("companyCancelCreateBtn").addEventListener("click",cancelNewCompany);
   $("employeeUnionAffiliated").addEventListener("change",syncEmployeeUnionContribution);
   // Los documentos se leen en el navegador; sólo se guardan filas revisadas.
@@ -7423,6 +7956,20 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   $("companyActivityCode").addEventListener("change",syncActivityDescription);$("companyHealthCode").addEventListener("change",()=>syncHealthDescription("companyHealthCode","companyHealthName"));$("companyHealthName").addEventListener("blur",()=>{if(/\bOSDE\b/i.test($("companyHealthName").value)){$("companyHealthType").value="prepaid";if(!digits($("companyHealthCode").value))$("companyHealthCode").value="400800";$("companyHealthOnNonRem").checked=false;}});
   $("companySelect").addEventListener("change",ev=>switchCompany(ev.target.value));
   $("companyTabs").addEventListener("click",ev=>{const companyId=ev.target.closest("[data-company-tab]")?.dataset?.companyTab;if(companyId)switchCompany(companyId);});
+
+  $("exportsBankRefreshBtn").addEventListener("click",exportsPreviewBank);
+  $("exportsBankCsvBtn").addEventListener("click",()=>exportsDownload("exports-bank-control"));
+  $("exportsBnaBtn").addEventListener("click",()=>exportsDownload("exports-bank-bna"));
+  $("exportsBankFormat").addEventListener("change",exportsFormatChanged);
+  $("exportsMacroBtn").addEventListener("click",()=>exportsDownload("exports-bank-macro"));
+  $("exportsProvinciaBtn").addEventListener("click",()=>exportsDownload("exports-bank-provincia"));
+  $("exportsCiudadBtn").addEventListener("click",()=>exportsDownload("exports-bank-ciudad"));
+  exportsBankFields.forEach(id=>$(id).addEventListener("input",exportsClearBankChecks));
+  $("exportsUnionRefreshBtn").addEventListener("click",exportsPreviewUnion);
+  $("exportsUnionDetailBtn").addEventListener("click",()=>exportsDownload("exports-union-detail"));
+  $("exportsUnionSummaryBtn").addEventListener("click",()=>exportsDownload("exports-union-summary"));
+  $("exportsBankRows").addEventListener("change",ev=>{const id=ev.target.dataset.exportsExclude;if(!id)return;if(ev.target.checked)exportsExcluded.add(id);else exportsExcluded.delete(id);exportsBankRequest++;exportsBankFingerprint="";exportsClearBankChecks();exportsButtons();$("exportsBankPill").textContent="Actualizar control";setStatus("exportsBankStatus","La selección cambió. Actualizá el control.");});
+  $("exportsUnionDestinationRows").addEventListener("input",ev=>{const id=ev.target.dataset.exportsUnionId;if(!id)return;if(ev.target.value.trim())exportsDestinations[id]=ev.target.value.trim();else delete exportsDestinations[id];exportsUnionRequest++;exportsUnionFingerprint="";exportsButtons();$("exportsUnionPill").textContent="Actualizar control";setStatus("exportsUnionStatus","Destino modificado. Actualizá el control.");});
   $("workspaceNav").addEventListener("click",ev=>{const module=ev.target.closest("[data-workspace-target]")?.dataset?.workspaceTarget;if(module)setWorkspaceModule(module);});$("professionalHome").addEventListener("click",ev=>{const module=ev.target.closest("[data-workspace-target]")?.dataset?.workspaceTarget;if(module)setWorkspaceModule(module);});$("workspacePeriod").addEventListener("change",async ev=>{if(ev.target.value)await selectPeriod(ev.target.value);});
   $("companyFormTabs").addEventListener("click",ev=>{const section=ev.target.closest("[data-company-form-target]")?.dataset?.companyFormTarget;if(section)setCompanyFormSection(section);});
   $("employeeRama").addEventListener("change",()=>refreshEmployeeAgrups());
@@ -7445,7 +7992,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   $("incomeTaxEmployee").addEventListener("change",loadIncomeTaxProfile);$("incomeTaxProfileSaveBtn").addEventListener("click",saveIncomeTaxProfile);$("incomeTaxSiradigPreviewBtn").addEventListener("click",previewIncomeTaxSiradig);$("incomeTaxSiradigImportBtn").addEventListener("click",importIncomeTaxSiradig);$("incomeTaxAdjustmentSaveBtn").addEventListener("click",saveIncomeTaxAdjustment);$("incomeTaxCalculateBtn").addEventListener("click",calculateIncomeTax);$("incomeTaxApplyBtn").addEventListener("click",applyIncomeTax);$("incomeTaxWorkpaperBtn").addEventListener("click",downloadIncomeTaxWorkpaper);$("incomeTaxF1359Btn").addEventListener("click",()=>downloadIncomeTaxControlDraft("f1359"));$("incomeTaxSicoreBtn").addEventListener("click",()=>downloadIncomeTaxControlDraft("sicore"));
   $("noveltyEmployee").addEventListener("change",()=>refreshNoveltyTypes(undefined,true));
   $("noveltyAllEmployees").addEventListener("change",ev=>{$("noveltyEmployee").disabled=ev.target.checked;refreshNoveltyTypes(undefined,true);});
-  $("logoutBtn").addEventListener("click",async()=>{stopPayrollJobPolling();try{await api("logout",{method:"POST"})}catch(_){}setAuth("");session=null;employees=[];periods=[];novelties=[];payrolls=[];customConcepts=[];arcaConcepts=[];arcaValidation=null;arcaLiquidationValidation=null;activePayrollJob=null;payrollJobItems=[];subscriptionSummary=null;activePeriodId="";renderSession();});
+  $("logoutBtn").addEventListener("click",async()=>{comparisonReset(true);accountingUI.reset();accountingScope="";exportsReset();stopPayrollJobPolling();try{await api("logout",{method:"POST"})}catch(_){}setAuth("");session=null;employees=[];periods=[];novelties=[];payrolls=[];customConcepts=[];arcaConcepts=[];arcaValidation=null;arcaLiquidationValidation=null;activePayrollJob=null;payrollJobItems=[];subscriptionSummary=null;activePeriodId="";renderSession();});
   ["salaryMethod","salaryAgreement"].forEach(id=>$(id).addEventListener("change",renderSalaryPreview));$("salarySave").addEventListener("click",saveSalary);$("salaryRefresh").addEventListener("click",loadSalaryHistory);$("baselineSave").addEventListener("click",saveBaseline);$("centralPublish").addEventListener("click",publishCentral);$("centralReload").addEventListener("click",loadCentralRules);
   $("projectionRate").addEventListener("input",renderProjection);$("projectionType").addEventListener("change",renderProjection);
   $("adminCompaniesTbody").addEventListener("click",ev=>{const id=ev.target?.dataset?.savePlan;if(id)savePlan(id);});
