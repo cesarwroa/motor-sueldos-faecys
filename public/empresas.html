@@ -229,6 +229,12 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
         <div class="work-context-row"><div><label for="companySelect">EMPRESA ACTIVA</label><select id="companySelect" class="company-select-fallback" aria-label="Empresa activa"></select></div><div><label for="workspacePeriod">PERÍODO ACTIVO</label><select id="workspacePeriod"><option value="">Seleccionar período</option></select></div><div class="work-current"><span id="workCurrentStatus" class="pill">Sin período</span></div></div>
         <div id="companyTabs" class="company-tabs" role="tablist" aria-label="Empresas disponibles"></div>
         <div id="companyDetail" class="notice"></div>
+        <div id="legacyLaunchNotice" class="notice hidden" role="status">
+          <strong>Tu empresa ya estaba registrada en la versión anterior.</strong>
+          <p>Como titular podés revisar y editar los datos guardados y comenzar una única prueba de 30 días del nuevo módulo profesional. Conservás el CUIT, la nómina y el historial. No se activa hasta que lo confirmes.</p>
+          <div class="actions"><button type="button" id="legacyReviewBtn" class="secondary">Revisar datos de la empresa</button><button type="button" id="legacyLaunchBtn">Iniciar prueba del nuevo módulo</button></div>
+          <p id="legacyLaunchStatus" role="status" aria-live="polite"></p>
+        </div>
       </article>
       <nav id="workspaceNav" class="workspace-nav" aria-label="Módulos de gestión">
         <div class="work-nav-label">ESPACIO DE TRABAJO</div><button type="button" data-workspace-target="overview"><span aria-hidden="true">⌂</span> Inicio</button>
@@ -6106,6 +6112,9 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     $("companyTabs").innerHTML=companies.map(item=>`<button type="button" role="tab" class="company-tab ${String(item.id)===String(current?.id)?"active":""}" data-company-tab="${esc(item.id)}" aria-selected="${String(item.id)===String(current?.id)?"true":"false"}"><strong>${esc(item.legal_name)}</strong><span>${item.cuit?`CUIT ${esc(item.cuit)} · `:""}${esc(mapStatus(item.status))} · ${esc(mapRole(item.role))}</span></button>`).join("");
     if(current){$("companySelect").value=current.id;setAuth(token(),current.id);$("planPill").textContent=`Plan ${mapPlan(current.plan_code)}`;$("companyStatusPill").textContent=mapStatus(current.status);$("companyStatusPill").className=`pill ${esc(current.status)}`;$("companyDetail").innerHTML=`<strong>${esc(current.legal_name)}</strong>${current.cuit?` · CUIT ${esc(current.cuit)}`:""}<br>Tu acceso está en estado <strong>${esc(mapStatus(current.status))}</strong>.`;$("currentRolePill").textContent=mapRole(current.role);const canManage=current.role==="owner";$("teamAdminSection").classList.toggle("hidden",!canManage);$("teamRole").querySelector('option[value="admin"]').disabled=current.role!=="owner";applyRolePermissions(current);}
     else{$("companyDetail").textContent="La cuenta todavía no tiene una empresa vinculada.";}
+    const legacy=!!current&&current.role==="owner"&&current.legacy_launch_available===true;
+    $("legacyLaunchNotice").classList.toggle("hidden",!legacy);
+    $("legacyLaunchStatus").textContent="";
     applyWorkspaceNavigation();
   }
 
@@ -6115,8 +6124,33 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     catch(err){setAuth("");session=null;renderSession();setStatus("loginStatus",err.message);}
   }
 
+  let pendingLegacyCuit="";
+  function reviewLegacyCompany(){
+    if(activeCompany()?.role!=="owner"||activeCompany()?.legacy_launch_available!==true)return;
+    creatingCompany=false;renderCompanyForm();
+    $("companyDetailsCard").open=true;
+    document.querySelector('#workspaceNav [data-workspace-target="company"]')?.click();
+    $("companyDetailsCard").scrollIntoView({behavior:"smooth",block:"start"});
+  }
+  async function activateLegacyCompany(){
+    const c=activeCompany(),button=$("legacyLaunchBtn"),out=$("legacyLaunchStatus");
+    if(button.disabled||c?.role!=="owner"||c?.legacy_launch_available!==true)return;
+    if(!confirm("¿Comenzar ahora la prueba gratuita de 30 días del nuevo módulo para "+c.legal_name+"? Se conservarán los datos y las liquidaciones anteriores. La prueba es por única vez y no genera cobros."))return;
+    button.disabled=true;out.textContent="Recuperando empresa...";
+    try{
+      await api("professional-launch-recover",{method:"POST",body:{company_id:c.id,confirmed:true}});
+      await loadCompanies();renderSession();renderCompanyForm();await loadSubscription();await loadEmployees();await loadPeriods();
+      $("companyDetail").insertAdjacentHTML("beforeend","<br><strong>Prueba del nuevo módulo iniciada. Podés actualizar los datos de tu empresa.</strong>");
+      document.querySelector('#workspaceNav [data-workspace-target="company"]')?.click();
+    }catch(err){out.textContent=err.message;}finally{button.disabled=false;}
+  }
   async function login(email,password){
     const data=await api("login",{method:"POST",auth:false,body:{email,password}});setAuth(data.token);await loadSession();
+    if(pendingLegacyCuit&&session?.user){
+      const match=session.companies.find(c=>c.role==="owner"&&digits(c.cuit)===pendingLegacyCuit);
+      pendingLegacyCuit="";
+      if(match){await switchCompany(match.id);if(match.legacy_launch_available)reviewLegacyCompany();}
+    }
   }
 
   function resetToken(){
@@ -6165,7 +6199,12 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
     if(body.password.length<10||!/[A-Za-z]/.test(body.password)||!/\d/.test(body.password))return setStatus("registerStatus","La contraseña debe tener al menos 10 caracteres, letras y números.");
     button.disabled=true;
     setStatus("registerStatus","Creando la cuenta...");
-    try{await api("register",{method:"POST",auth:false,body});await login(body.email,body.password);$("registerPassword").value="";setStatus("registerStatus","Cuenta creada.",true);}catch(err){setStatus("registerStatus",err.message);}finally{button.disabled=false;}
+    try{await api("register",{method:"POST",auth:false,body});await login(body.email,body.password);$("registerPassword").value="";setStatus("registerStatus","Cuenta creada.",true);}catch(err){setStatus("registerStatus",err.message);
+      if(err.data?.code==="PROFESSIONAL_ACCOUNT_EXISTS"){
+        pendingLegacyCuit=body.cuit;$("loginEmail").value=body.email;$("loginEmail").scrollIntoView({behavior:"smooth",block:"center"});$("loginEmail").focus();
+        setStatus("loginStatus","Ingresá con tu contraseña anterior o recuperala. Si sos el titular, podrás recuperar tu empresa sin duplicarla.");
+      }
+    }finally{button.disabled=false;}
   }
 
   async function loadCompanies(){
@@ -6275,6 +6314,10 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   async function saveCompany(){
     const company=activeCompany();if(!company&&!creatingCompany)return setStatus("companySaveStatus","No hay una empresa activa.");
     const body={...(creatingCompany?{}:{id:company.id}),legal_name:$("companyLegalName").value.trim(),cuit:digits($("companyCuit").value),email:$("companyEmail").value.trim(),phone:$("companyPhone").value.trim(),address:{street:$("companyStreet").value.trim(),number:$("companyNumber").value.trim(),floor:$("companyFloor").value.trim(),postal_code:$("companyPostal").value.trim(),city:$("companyCity").value.trim(),province:$("companyProvince").value.trim()},settings:{activity_code:normalizedCode($("companyActivityCode").value,3),activity:$("companyActivity").value.trim(),agreement:$("companyAgreement").value.trim(),arca_employer_type:$("companyArcaEmployerType").value,art_insurer:$("companyArtInsurer").value.trim(),art_code:digits($("companyArtCode").value),art_rate:Number($("companyArtRate").value||0),art_contract_fixed:Number($("companyArtContractFixed").value||0),health_insurance_type:$("companyHealthType").value,health_insurance_name:$("companyHealthName").value.trim(),health_insurance_code:digits($("companyHealthCode").value),health_contribution_on_non_remunerative:$("companyHealthOnNonRem").checked,regional_union_contribution_enabled:$("companyRegionalUnionEnabled").checked,regional_union_contribution_name:$("companyRegionalUnionName").value.trim(),regional_union_contribution_pct:Number($("companyRegionalUnionPct").value||0),payment_place:$("companyPaymentPlace").value.trim(),establishment:$("companyEstablishment").value.trim(),employer_registration:$("companyEmployerRegistration").value.trim(),logo_image:companyLogoImage,logo_url:companyLogoImage?"":String(company?.settings?.logo_url||""),signer_name:$("companySignerName").value.trim(),signer_role:$("companySignerRole").value.trim(),signature_image:companySignatureImage,signature_enabled:!!companySignatureImage&&$("companySignatureEnabled").checked,receipt_legend:$("companyReceiptLegend").value.trim()}};
+    if(creatingCompany){
+      const old=session?.companies?.find(c=>c.role==="owner"&&digits(c.cuit)===body.cuit);
+      if(old){await switchCompany(old.id);if(old.legacy_launch_available){reviewLegacyCompany();setStatus("companySaveStatus","Ya tenías registrada esta empresa. Revisá los datos guardados e iniciá la nueva prueba cuando decidas.",true);}else setStatus("companySaveStatus","La empresa ya está en tu cuenta. Podés editar sus datos sin duplicarla.",true);return;}
+    }
     if(body.settings.signature_enabled&&(!body.settings.signer_name||!body.settings.signer_role))return setStatus("companySaveStatus","Completá el nombre y cargo del firmante autorizado antes de activar la firma.");
     if(!body.legal_name||!validTaxId(body.cuit))return setStatus("companySaveStatus","Completá razón social y un CUIT válido, incluido su dígito verificador.");
     if(officialCatalogs.tipos_empleador.length&&!officialCatalogs.tipos_empleador.some(item=>item.codigo===body.settings.arca_employer_type))return setStatus("companySaveStatus","Seleccioná y confirmá el código y descripción del tipo de empleador ARCA.");
@@ -7150,6 +7193,7 @@ body{background:#eef3f8;font-family:"Segoe UI",Arial,sans-serif;font-size:14px;l
   $("newCompanyBtn").addEventListener("click",startNewCompany);
   $("companyCancelCreateBtn").addEventListener("click",cancelNewCompany);
   $("employeeUnionAffiliated").addEventListener("change",syncEmployeeUnionContribution);
+  $("legacyReviewBtn").addEventListener("click",reviewLegacyCompany);$("legacyLaunchBtn").addEventListener("click",activateLegacyCompany);
   $("registerBtn").addEventListener("click",register);$("companySaveBtn").addEventListener("click",saveCompany);$("employeeSaveBtn").addEventListener("click",saveEmployee);$("employeeCancelBtn").addEventListener("click",()=>{clearEmployeeForm();setStatus("employeeStatus","");});$("employeeImportPreviewBtn").addEventListener("click",previewEmployeeImport);$("employeeImportStartBtn").addEventListener("click",startEmployeeImportQueue);$("periodType").addEventListener("change",updatePeriodSpecialFields);$("periodMonth").addEventListener("change",()=>applyOfficialPeriodValues(true));$("periodSaveBtn").addEventListener("click",savePeriod);$("periodCancelBtn").addEventListener("click",()=>{clearPeriodForm();setStatus("periodSaveStatus","");});$("noveltySaveBtn").addEventListener("click",saveNovelty);$("noveltyCancelBtn").addEventListener("click",()=>{clearNoveltyForm();setStatus("noveltySaveStatus","");});$("batchCalculateBtn").addEventListener("click",calculateBatch);$("batchRefreshBtn").addEventListener("click",async()=>{await loadPayrolls();await loadPayrollJob(activePayrollJob?.id||"");});$("batchCancelBtn").addEventListener("click",cancelPayrollJob);$("batchRetryBtn").addEventListener("click",retryPayrollJob);$("batchExcelBtn").addEventListener("click",downloadPayrollExcel);$("batchPrintAllBtn").addEventListener("click",()=>printPayrolls());$("batchZipBtn").addEventListener("click",downloadPayrollZip);$("batchZipCancelBtn").addEventListener("click",()=>{zipCancelRequested=true;setStatus("batchZipStatus","Cancelando descarga…");});$("arcaSaveBtn").addEventListener("click",saveArcaMappings);$("arcaValidateBtn").addEventListener("click",()=>validateArcaConcepts(true));$("arcaExportBtn").addEventListener("click",()=>downloadArcaConcepts("all"));$("arcaPendingExportBtn").addEventListener("click",()=>downloadArcaConcepts("pending"));$("arcaRefreshBtn").addEventListener("click",loadArcaConcepts);$("teamInviteBtn").addEventListener("click",saveTeamMember);$("auditRefreshBtn").addEventListener("click",loadAudit);$("companyBackupBtn").addEventListener("click",downloadCompanyBackup);$("sessionsRefreshBtn").addEventListener("click",loadSessions);$("sessionsRevokeOthersBtn").addEventListener("click",()=>revokeSessions("",true));$("adminRefreshBtn").addEventListener("click",loadAdminCompanies);
   $("arcaLiquidationValidateBtn").addEventListener("click",()=>validateArcaLiquidation(true));$("arcaLiquidationExportBtn").addEventListener("click",downloadArcaLiquidation);
   $("arcaConceptsTbody").addEventListener("input",ev=>{if(ev.target.matches("[data-arca-employer],[data-arca-code]"))setArcaRegistrationState(ev.target.closest("[data-arca-row]"),false);});
