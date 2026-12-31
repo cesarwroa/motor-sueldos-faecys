@@ -1369,6 +1369,10 @@ def migration_asset(asset_name: str):
     })
 
 
+@app.get("/catalogos_oficiales.json", include_in_schema=False)
+def catalogos_oficiales():
+    return FileResponse(BASE_DIR / "public" / "catalogos_oficiales.json", media_type="application/json", headers={"Cache-Control": "no-cache"})
+
 @app.get("/plantilla-importacion-empleados.xlsx", include_in_schema=False)
 def employee_import_template():
     if EMPLOYEE_IMPORT_TEMPLATE_FILE.exists():

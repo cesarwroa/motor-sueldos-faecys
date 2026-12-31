@@ -4822,6 +4822,24 @@
   ],
   "topes_previsionales": [
     {
+      "periodo": "202601",
+      "minimo": 117643.93,
+      "maximo": 3823372.95,
+      "norma": "Resolución ANSES 381/2025"
+    },
+    {
+      "periodo": "202602",
+      "minimo": 120996.78,
+      "maximo": 3932339.08,
+      "norma": "Resolución ANSES 21/2026"
+    },
+    {
+      "periodo": "202603",
+      "minimo": 124481.49,
+      "maximo": 4045590.45,
+      "norma": "Resolución ANSES 38/2026"
+    },
+    {
       "periodo": "202604",
       "minimo": 128091.45,
       "maximo": 4162912.57,
@@ -4844,6 +4862,42 @@
       "minimo": 138757.9,
       "maximo": 4509567.41,
       "norma": "Resolución ANSES 186/2026"
+    },
+    {
+      "periodo": "202608",
+      "minimo": 141380.42,
+      "maximo": 4594798.23,
+      "norma": "Resolución ANSES 232/2026"
+    },
+    {
+      "periodo": "202609",
+      "minimo": 144363.55,
+      "maximo": 4691748.47,
+      "norma": "Resolución ANSES 257/2026"
+    },
+    {
+      "periodo": "202610",
+      "minimo": 146759.98,
+      "maximo": 4769631.49,
+      "norma": "Resolución ANSES 284/2026"
+    },
+    {
+      "periodo": "202611",
+      "minimo": 149592.45,
+      "maximo": 4861685.38,
+      "norma": "Resolución ANSES 304/2026"
+    },
+    {
+      "periodo": "202612",
+      "minimo": 152838.61,
+      "maximo": 4967183.95,
+      "norma": "Resolución ANSES 327/2026"
+    },
+    {
+      "periodo": "202701",
+      "minimo": 155161.76,
+      "maximo": 5042685.15,
+      "norma": "Resolución ANSES 347/2026"
     }
   ],
   "ffep_art": [

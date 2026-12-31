@@ -818,7 +818,34 @@ def _tope_indemnizatorio_art245(rama: str, mes: str) -> Dict[str, Any]:
         "incluye_no_remunerativos": True,
     }
 
+# ANSES: topes por periodo devengado, no por fecha de pago.
+# Solo aportes personales; no contribuciones patronales. Guia 31 LSD.
+_TOPES_ANSES = {
+    "2026-01": 3823372.95,  # Resolución ANSES 381/2025
+    "2026-02": 3932339.08,  # Resolución ANSES 21/2026
+    "2026-03": 4045590.45,  # Resolución ANSES 38/2026
+    "2026-04": 4162912.57,  # Resolución ANSES 74/2026
+    "2026-05": 4303619.01,  # Resolución ANSES 110/2026
+    "2026-06": 4414652.38,  # Resolución ANSES 139/2026
+    "2026-07": 4509567.41,  # Resolución ANSES 186/2026
+    "2026-08": 4594798.23,  # Resolución ANSES 232/2026
+    "2026-09": 4691748.47,  # Resolución ANSES 257/2026
+    "2026-10": 4769631.49,  # Resolución ANSES 284/2026
+    "2026-11": 4861685.38,  # Resolución ANSES 304/2026
+    "2026-12": 4967183.95,  # Resolución ANSES 327/2026
+    "2027-01": 5042685.15,  # Resolución ANSES 347/2026
+}
+
+def _tope_legal(mes: str, dias: float = 30, divisor: float = 30) -> float:
+    t = _TOPES_ANSES.get(_mes_to_key(mes), 0.0)
+    return float((Decimal(str(t))*Decimal(str(max(0,dias)))/Decimal(str(divisor))).quantize(Decimal(".01"), rounding=ROUND_HALF_UP))
+
+def _base_topada(base: float, tope: float) -> float:
+    return min(max(0.0, base), tope) if tope > 0 else max(0.0, base)
+
 def _obra_social_base(result: Dict[str, Any]) -> float:
+    if "base_os_patronal" in result:
+        return float(result["base_os_patronal"])
     return next((float(x.get("base", 0.0)) for x in result.get("items", [])
                  if x.get("concepto") == "Obra Social 3%"), 0.0)
 
@@ -1547,7 +1574,14 @@ def calcular_payload(
         tope_sac_f = max(0.0, float(tope_aportes_sac or 0.0))
     except Exception:
         tope_sac_f = 0.0
-    base_aportes_previsional = min(rem_aportes, tope_mensual_f) if tope_mensual_f > 0 else rem_aportes
+    if not tope_mensual_f:
+        tope_mensual_f = _tope_legal(mes_key, dias_ingreso)
+    if not tope_sac_f:
+        if mes_num in (6, 12):
+            tope_sac_f = _tope_legal(mes_key, 180 * max(0., min(1., float(sac_factor or 0))), 360)
+        elif bool(sac_prop_mes) and 1 <= mes_num <= 12:
+            tope_sac_f = _tope_legal(mes_key, 30 * (mes_num if mes_num <= 6 else mes_num - 6), 360)
+    base_aportes_previsional = _base_topada(max(0.0, round2(rem_aportes - sac_row_rem)), tope_mensual_f) + _base_topada(sac_row_rem, tope_sac_f)
     jub = round2(base_aportes_previsional * 0.11)
     pami = 0.0 if bool(jubilado) else round2(base_aportes_previsional * 0.03)
     # Obra social: simular la jornada completa conservando días, novedades y
@@ -1581,7 +1615,10 @@ def calcular_payload(
     # OSECAC determina la inclusión de NR, nunca la proporcionalidad por jornada.
     os_base = (round2(_obra_social_base(os_full) + _obra_social_base(os_full.get("recibo_sac") or {}))
                if os_full else (base_fs if bool(osecac) else round2(rem_aportes)))
-    os_aporte = 0.0 if bool(jubilado) else round2(os_base * 0.03)
+    # Separar aporte personal topado de contribucion patronal sin tope.
+    os_sac_initial = (_obra_social_base(os_full.get("recibo_sac") or {}) if os_full else (round2(sac_row_rem + sac_row_nr) if bool(osecac) else sac_row_rem))
+    os_personal_initial = _base_topada(max(0.0, round2(os_base - os_sac_initial)), tope_mensual_f) + _base_topada(os_sac_initial, tope_sac_f)
+    os_aporte = 0.0 if bool(jubilado) else round2(os_personal_initial * 0.03)
     osecac_100 = 100.0 if (
         bool(osecac)
         and not bool(jubilado)
@@ -1714,10 +1751,10 @@ def calcular_payload(
         mensual_pami = round2(mensual_base_previsional * 0.03)
         sac_pami = round2(sac_base_previsional * 0.03) if sac_habil else 0.0
         mensual_os_base = _obra_social_base(os_full) if os_full else (mensual_base_fs if bool(osecac) else round2(mensual_rem_aportes))
-        mensual_os_aporte = round2(mensual_os_base * 0.03)
+        mensual_os_aporte = round2(_base_topada(mensual_os_base, tope_mensual_f) * 0.03)
         mensual_osecac_100 = 100.0 if (bool(osecac) and not bool(fuera_convenio) and aplica_osecac_fijo(base.get("rama"), base.get("mes") or mes)) else 0.0
         sac_os_base = (_obra_social_base(os_full.get("recibo_sac") or {}) if os_full else (sac_base_fs if bool(osecac) else round2(sac_rem_aportes))) if sac_habil else 0.0
-        sac_os_aporte = round2(sac_os_base * 0.03) if sac_habil else 0.0
+        sac_os_aporte = round2(_base_topada(sac_os_base, tope_sac_f) * 0.03) if sac_habil else 0.0
 
     mensual_base_solidario = solidario_base_mensual if depurar_solidario else mensual_base_fs
     sac_base_solidario = 0.0 if depurar_solidario else sac_base_fs
@@ -2148,7 +2185,7 @@ def calcular_payload(
         rem_base=mensual_base_previsional,
         fs_base_val=mensual_base_fs,
         solidario_base_val=mensual_base_solidario,
-        os_base_val=mensual_os_base,
+        os_base_val=_base_topada(mensual_os_base, tope_mensual_f),
         jub_val=mensual_jub,
         pami_val=mensual_pami,
         os_val=mensual_os_aporte,
@@ -2184,7 +2221,7 @@ def calcular_payload(
             rem_base=sac_base_previsional,
             fs_base_val=sac_base_fs,
             solidario_base_val=sac_base_solidario,
-            os_base_val=sac_os_base,
+            os_base_val=_base_topada(sac_os_base, tope_sac_f),
             jub_val=sac_jub,
             pami_val=sac_pami,
             os_val=sac_os_aporte,
@@ -2329,6 +2366,7 @@ def calcular_payload(
     return {
         "ok": True,
         "obra_social_jornada_base": max(48.0, j),
+        "base_os_patronal": mensual_os_base,
         "rama": base["rama"],
         "agrup": base["agrup"],
         "categoria": base["categoria"],
@@ -2393,6 +2431,7 @@ def calcular_payload(
             {
                 "concepto": sac_concepto,
                 "obra_social_jornada_base": max(48.0, j),
+                "base_os_patronal": sac_os_base,
                 "items": sac_items,
                 "totales": {
                     "rem": float(sac_rem_total),
@@ -2646,9 +2685,12 @@ def calcular_vacaciones_payload(
     os_hours = (_extract_hs_from_categoria(categoria) if norm_rama(rama) in ("CALL CENTER", "CALLCENTER", "CALL") else None) or float(jornada or 48)
     os_factor = max(1.0, 48.0 / os_hours) if os_hours > 0 else 1.0
     os_base = round2((base_aportes if bool(osecac) else rem) * os_factor)
-    jub = round2(rem * 0.11)
-    pami = 0.0 if bool(jubilado) else round2(rem * 0.03)
-    obra_social = 0.0 if bool(jubilado) else round2(os_base * 0.03)
+    cap_vacaciones = _tope_legal(mes, dias_f)
+    rem_personal = _base_topada(rem, cap_vacaciones)
+    os_personal = _base_topada(os_base, cap_vacaciones)
+    jub = round2(rem_personal * 0.11)
+    pami = 0.0 if bool(jubilado) else round2(rem_personal * 0.03)
+    obra_social = 0.0 if bool(jubilado) else round2(os_personal * 0.03)
     faecys = 0.0 if bool(fuera_convenio) else round2(base_aportes * 0.005)
     sindicato = 0.0 if bool(fuera_convenio) else round2(base_aportes * 0.02)
     afiliacion = round2(base_aportes * (max(0.0, float(sind_pct or 0.0)) / 100.0)) if (afiliado and not bool(fuera_convenio)) else 0.0
@@ -2667,9 +2709,9 @@ def calcular_vacaciones_payload(
         }
     ]
     for concepto, monto, base in [
-        ("Jubilación 11%", jub, rem),
-        ("Ley 19.032 (PAMI) 3%", pami, rem),
-        ("Obra Social 3%", obra_social, os_base),
+        ("Jubilación 11%", jub, rem_personal),
+        ("Ley 19.032 (PAMI) 3%", pami, rem_personal),
+        ("Obra Social 3%", obra_social, os_personal),
         ("FAECYS 0,5%", faecys, base_aportes),
         ("Sindicato 2% Art 100", sindicato, base_aportes),
         (f"Sindicato Afiliación {_fmt_pct(sind_pct)}%", afiliacion, base_aportes),
@@ -3249,9 +3291,14 @@ def calcular_final_payload(
     # Deducciones (misma lógica que mensual)
     # -----------------
     rem_aportes = rem_total
+    cap_mes_final = _tope_legal(mes_baja, min(30, dm_prorr))
+    cap_sac_final = _tope_legal(mes_baja, min(180, dias_sem), 360)
+    rem_personal_final = round2(_base_topada(round2(rem_aportes - sac_prop_r), cap_mes_final) + _base_topada(sac_prop_r, cap_sac_final))
 
     os_hours = (_extract_hs_from_categoria(categoria) if norm_rama(rama) in ("CALL CENTER", "CALLCENTER", "CALL") else None) or float(jornada or 48)
     os_base = rem_aportes  # base mostrada para Obra Social
+    os_sac_final = 0.0
+    os_personal_final = 0.0
 
     jub = 0.0
     pami = 0.0
@@ -3292,17 +3339,18 @@ def calcular_final_payload(
 
     if bool(jubilado):
         # Jubilado: según criterio del sistema vigente
-        jub = round2(rem_aportes * 0.11)
+        jub = round2(rem_personal_final * 0.11)
         if bool(afiliado):
             if float(sind_pct or 0) > 0:
                 sind = round2(base_fs * (float(sind_pct) / 100.0))
             if float(sind_fijo or 0) > 0:
                 sind_fijo_monto = round2(float(sind_fijo))
     else:
-        jub = round2(rem_aportes * 0.11)
-        pami = round2(rem_aportes * 0.03)
+        jub = round2(rem_personal_final * 0.11)
+        pami = round2(rem_personal_final * 0.03)
 
         os_base = base_fs if bool(osecac) else round2(rem_aportes)
+        os_sac_final = round2(sac_prop_r + sac_prop_n) if bool(osecac) else sac_prop_r
         os_hours = (_extract_hs_from_categoria(categoria) if norm_rama(rama) in ("CALL CENTER", "CALLCENTER", "CALL") else None) or float(jornada or 48)
         if 0 < os_hours < 48 and not _os_48_simulation:
             full_params = dict(os_original_params)
@@ -3316,8 +3364,11 @@ def calcular_final_payload(
                     full_params[historical] = round2(float(full_params[historical]) * 48.0 / os_hours)
             if bool(fuera_convenio) and float(basico_manual or 0) > 0:
                 full_params["basico_manual"] = float(basico_manual) * 48.0 / os_hours
-            os_base = _obra_social_base(calcular_final_payload(**full_params))
-        os_aporte = round2(os_base * 0.03)
+            os_full_final = calcular_final_payload(**full_params)
+            os_base = _obra_social_base(os_full_final)
+            os_sac_final = float(os_full_final.get("base_os_sac_patronal", os_sac_final))
+        os_personal_final = round2(_base_topada(round2(os_base - os_sac_final), cap_mes_final) + _base_topada(os_sac_final, cap_sac_final))
+        os_aporte = round2(os_personal_final * 0.03)
         osecac_100 = 100.0 if (bool(osecac) and not bool(fuera_convenio) and aplica_osecac_fijo(rama, mes_baja)) else 0.0
 
         if bool(afiliado):
@@ -3349,7 +3400,7 @@ def calcular_final_payload(
     # Agregar filas de descuentos al final
     if bool(jubilado):
         if jub:
-            items.append(item("Jubilación 11% (Jubilado)", d=jub, base_num=rem_aportes))
+            items.append(item("Jubilación 11% (Jubilado)", d=jub, base_num=rem_personal_final))
         if faecys:
             items.append(item("FAECYS 0,5%", d=faecys, base_num=base_fs))
         if sind_solid:
@@ -3360,10 +3411,10 @@ def calcular_final_payload(
             items.append(item("Sindicato Afiliación", d=sind_fijo_monto))
     else:
         if jub:
-            items.append(item("Jubilación 11%", d=jub, base_num=rem_aportes))
+            items.append(item("Jubilación 11%", d=jub, base_num=rem_personal_final))
         if pami:
-            items.append(item("Ley 19.032 (PAMI) 3%", d=pami, base_num=rem_aportes))
-        items.append(item("Obra Social 3%", d=os_aporte, base_num=os_base))
+            items.append(item("Ley 19.032 (PAMI) 3%", d=pami, base_num=rem_personal_final))
+        items.append(item("Obra Social 3%", d=os_aporte, base_num=os_personal_final))
         if osecac_100:
             items.append(item("OSECAC $100", d=osecac_100))
 
@@ -3411,6 +3462,8 @@ def calcular_final_payload(
     return {
         "ok": True,
         "obra_social_jornada_base": max(48.0, os_hours),
+        "base_os_patronal": os_base,
+        "base_os_sac_patronal": os_sac_final,
         "rama": _norm(rama),
         "agrup": _norm(agrup),
         "categoria": _norm(categoria),
