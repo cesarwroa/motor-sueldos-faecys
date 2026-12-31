@@ -170,8 +170,39 @@
     }
     finalTab.after(estrellaTab);finalTab.parentElement.style.flexWrap='wrap';
   }
+  const quotaStyle=document.createElement('style');
+  quotaStyle.textContent=".co-quota{display:inline-flex;align-items:center;gap:8px;padding:4px 9px;background:#fff;border:1px solid #bfdbfe;border-radius:12px;white-space:nowrap}.co-quota-ring{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#0f766e var(--quota-progress),#dbeafe 0);position:relative}.co-quota-ring::before{content:'';position:absolute;inset:4px;background:white;border-radius:50%}.co-quota-ring b{z-index:1;font-size:12px;color:#12333d}.co-quota-copy{font-size:12px;line-height:1.2;color:#334155}.co-quota-copy strong{display:block;color:#12333d;font-size:13px}.co-quota-copy a{color:#0f766e;text-decoration:underline}";
+  document.head.append(quotaStyle);
+  function drawQuota(q){
+    const badge=bar.querySelector('.co-quota');if(!badge||!account)return;
+    const unlimited=q.unlimited===true;
+    const limit=Math.max(0,Number(q.limit)||0),remaining=Math.max(0,Number(q.remaining)||0);
+    const ring=badge.querySelector('.co-quota-ring');
+    ring.style.setProperty('--quota-progress', (unlimited?100:(limit?100*remaining/limit:0))+'%');
+    badge.querySelector('.co-quota-ring b').textContent=unlimited?'∞':String(remaining);
+    badge.querySelector('.co-quota-copy strong').textContent=unlimited?'Uso ilimitado':remaining+' de '+limit+' disponibles';
+    const msg=badge.querySelector('.co-quota-detail');msg.textContent=unlimited?'Consultas':q.reason==='union_pending'?'Pendiente de validación':'Consultas este mes';
+    const next=badge.querySelector('a');next.hidden=unlimited||remaining>0;
+    badge.setAttribute('aria-label',unlimited?'Consultas ilimitadas':'Quedan '+remaining+' de '+limit+' consultas mensuales');
+  }
+  async function refreshQuota(){
+    if(!isCalculator||!account||estrellaRestricted)return;
+    const saved=token, el=bar.querySelector('.co-quota');if(!el)return;
+    try{
+      const res=await fetch('/consulta-cupo',{cache:'no-store',headers:{Authorization:'Bearer '+saved}});
+      if(!res.ok)throw new Error('Cupo no disponible');
+      const q=await res.json();if(saved===token)drawQuota(q);
+    }catch(_){if(saved===token&&bar.contains(el))el.querySelector('.co-quota-copy strong').textContent='Cupo no disponible';}
+  }
+  document.addEventListener('co-quota-updated',ev=>drawQuota(ev.detail||{}));
   function renderBar(){
     bar.innerHTML=`<span><strong>${account?`Hola, ${esc(account.user.name)}`:'Creá tu cuenta en la calculadora'}</strong></span><span class="co-actions">${account?'<button data-open="profile">Mi cuenta</button> <button data-open="news">Novedades</button>'+(canUseEstrella()&&!estrellaRestricted&&!document.getElementById('tabFinal')?' <button data-open="estrella">La Estrella</button>':'')+'':'<button data-open="login">Ingresar</button> <button class="co-primary" data-open="register">Registrarme</button>'}${account?.is_admin?' <button data-open="admin">Registros y estadísticas</button> <button data-open="news-admin">Administrar novedades</button> <button data-open="notice-admin">Administrar cartel rojo</button> <button data-calculator-admin>Administrar calculadora</button>':''} <button data-open="contact">Enviar consulta</button>${account?' <button data-logout>Salir</button>':''}</span>`;
+    if(account&&isCalculator&&!estrellaRestricted){
+      const badge=document.createElement('div');badge.className='co-quota';badge.setAttribute('role','status');badge.setAttribute('aria-live','polite');
+      badge.innerHTML='<span class="co-quota-ring" style="--quota-progress:0%"><b>…</b></span><span class="co-quota-copy"><strong>Consultando cupo</strong><span class="co-quota-detail">Consultas este mes</span> <a href="https://app.calculadoradecomercio.com.ar/empresas" hidden>Ver planes</a></span>';
+      bar.querySelector('.co-actions').prepend(badge);
+      refreshQuota();
+    }
     syncAccess();syncEstrellaTab();
     document.dispatchEvent(new CustomEvent('co-account-updated',{detail:{isAdmin:account?.is_admin===true,canUseEstrella:canUseEstrella()}}));
     if(typeof newsPanel!=='undefined')loadNews();

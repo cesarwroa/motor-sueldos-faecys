@@ -3616,7 +3616,7 @@ tr.co-total-row > td:first-child { font-weight: 700; }
   async function fetchJSON(url, options = {}){
     const target = new URL(url, location.origin);
     const headers = new Headers(options.headers || {});
-    const protectedPaths = ['/calcular', '/calcular-final', '/calcular-vacaciones'];
+    const protectedPaths = ['/calcular', '/calcular-final', '/calcular-vacaciones','/calcular-base-final'];
     if (target.origin === location.origin && protectedPaths.includes(target.pathname.replace(/\/$/, ''))) {
       const publicToken = sessionStorage.getItem('co_public_session_v1') || '';
       if (publicToken) headers.set('Authorization', `Bearer ${publicToken}`);
@@ -3625,12 +3625,19 @@ tr.co-total-row > td:first-child { font-weight: 700; }
     if (res.status === 401 && protectedPaths.includes(target.pathname.replace(/\/$/, ''))) {
       document.dispatchEvent(new Event('co-auth-required'));
     }
+    if(res.headers.has('X-Quota-Unlimited')){
+      document.dispatchEvent(new CustomEvent('co-quota-updated',{detail:{
+        unlimited:res.headers.get('X-Quota-Unlimited')==='yes',limit:Number(res.headers.get('X-Quota-Limit')),
+        remaining:Number(res.headers.get('X-Quota-Remaining')),period:res.headers.get('X-Quota-Month'),reason:res.headers.get('X-Quota-Reason')
+      }}));
+    }
     const txt = await res.text();
     let data = null;
     try { data = txt ? JSON.parse(txt) : null; } catch { data = txt; }
     if(!res.ok){
       const msg = (data && data.detail) ? JSON.stringify(data) : (typeof data === "string" ? data : res.statusText);
       const err = new Error(`HTTP ${res.status} ${msg}`);
+      if(data?.detail?.code==="quota")err.message=data.detail.message;
       err.detail = data?.detail;
       throw err;
     }
@@ -4953,6 +4960,7 @@ const p = await fetchJSON(url.toString());
       }));
     }catch(err){
       console.error(err);
+      if(err.detail?.code === "quota"){ setText("status",err.detail.message); alert(err.detail.message); return; }
       if(err.detail?.code === "prestamo"){ mensajePrestamoMensual(err.detail.message); return; }
       alert("Error al calcular (API). Revisá conexión o datos.");
       setText("status", "Error al calcular.");
@@ -6093,7 +6101,7 @@ function switchTab(tab){
     const anios = _lfYearsComplete(fi, fe);
     const mes_baja = fe.slice(0, 7); // YYYY-MM
 
-    const url = new URL('/calcular', API_BASE);
+    const url = new URL('/calcular-base-final', API_BASE);
     url.searchParams.set('rama', rama);
     url.searchParams.set('mes', mes_baja);
     url.searchParams.set('agrup', agrup);
@@ -6612,6 +6620,7 @@ function switchTab(tab){
 
     }catch(err){
       console.error(err);
+      if(err.detail?.code === 'quota'){setText('diagFinal',err.detail.message);alert(err.detail.message);return;}
       alert('Error al calcular Liquidación Final (API).');
       setText('diagFinal', 'Error al calcular.');
     }
@@ -6639,7 +6648,7 @@ syncAdminUI();
   });
 
 })();
-</script><script defer src="/public-account.js?v=20261103-cartel-compartido-1"></script>
+</script><script defer src="/public-account.js?v=20261230-cupo-1"></script>
 </body>
 </html>
 

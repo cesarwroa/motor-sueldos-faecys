@@ -17,7 +17,7 @@ import zipfile
 import xml.etree.ElementTree as ET
 
 from fastapi import FastAPI, File, Header, HTTPException, Query, Request, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse, JSONResponse
+from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse, JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from pathlib import Path
@@ -136,7 +136,43 @@ def _usage_api_request(action: str, token: str, payload=None, filters=None):
     return result
 
 
-CALCULATOR_AUTH_PATHS = {"/calcular", "/calcular-final", "/calcular-vacaciones"}
+CALCULATOR_AUTH_PATHS = {"/calcular", "/calcular-final", "/calcular-vacaciones", "/calcular-base-final"}
+
+def _quota_api_request(action: str, token: str, result_hash: str = ""):
+    url = urllib.parse.urljoin(COMPANY_API_URL, "quota.php") + "?" + urllib.parse.urlencode({"action": action})
+    headers = {"Accept": "application/json", "Authorization": f"Bearer {token}"}
+    body = None
+    if action == "consume":
+        secret = os.getenv("CALC_PAYROLL_WORKER_TOKEN","").strip()
+        if len(secret) < 32:
+            raise ValueError("Configuración del cupo incompleta")
+        headers.update({"Content-Type":"application/json","X-Quota-Worker":secret})
+        body = json.dumps({"result_hash":result_hash}).encode("utf-8")
+    req = urllib.request.Request(url, data=body, headers=headers, method="POST" if body else "GET")
+    with urllib.request.urlopen(req, timeout=12) as res:
+        data=json.loads(res.read().decode("utf-8"))
+    if not isinstance(data,dict) or not data.get("ok"):
+        raise ValueError("Cupo no disponible")
+    return data
+
+def _quota_headers(quota):
+    return {"X-Quota-Unlimited":"yes" if quota["unlimited"] else "no",
+            "X-Quota-Limit":str(quota["limit"] or 0),
+            "X-Quota-Remaining":str(quota["remaining"] or 0),
+            "X-Quota-Month":str(quota["period"]),
+            "X-Quota-Reason":str(quota["reason"])}
+
+@app.get("/consulta-cupo",include_in_schema=False)
+def consulta_cupo(authorization: str = Header(default="")):
+    session=_require_calculator_session(authorization)
+    if not (session.get("user") or {}).get("id"):
+        return JSONResponse({"ok":True,"unlimited":True,"limit":None,"remaining":None,"reason":"admin"},headers={"Cache-Control":"no-store"})
+    try:
+        quota=_quota_api_request("status", authorization.partition(" ")[2].strip())
+    except (OSError,ValueError,KeyError):
+        raise HTTPException(status_code=503,detail="No se pudo consultar el cupo. Intentá nuevamente.")
+    return JSONResponse(quota,headers={"Cache-Control":"no-store"})
+
 
 
 def _require_calculator_session(authorization: str) -> Dict[str, Any]:
@@ -177,9 +213,35 @@ async def security_headers(request: Request, call_next):
         else:
             response = await call_next(request)
             response.headers["Cache-Control"] = "no-store"
+            current_path = request.url.path.rstrip("/")
+            if response.status_code == 200 and current_path == "/calcular-base-final":
+                raw = b"".join([chunk async for chunk in response.body_iterator])
+                result = json.loads(raw)
+                if result.get("ok"):
+                    allowed_concepts = {"Antigüedad","Presentismo","Antigüedad (NR)","Presentismo (NR)"}
+                    result = {k:result[k] for k in ("ok","basico","no_rem","suma_fija") if k in result} | {"items":[{"concepto":x["concepto"],"r":x.get("r",0),"n":x.get("n",0)} for x in result.get("items",[]) if x.get("concepto") in allowed_concepts]}
+                response = JSONResponse(result,headers={"Cache-Control":"no-store"})
+            elif response.status_code == 200 and (usage_session.get("user") or {}).get("id"):
+                raw = b"".join([chunk async for chunk in response.body_iterator])
+                result = json.loads(raw)
+                response = Response(raw,status_code=200,headers=dict(response.headers))
+                if isinstance(result,dict) and result.get("ok") is True:
+                    signature = hashlib.sha256(json.dumps([current_path,result],ensure_ascii=False,sort_keys=True,separators=(",",":")).encode("utf-8")).hexdigest()
+                    token = request.headers.get("authorization","").partition(" ")[2].strip()
+                    try:
+                        quota = await run_in_threadpool(_quota_api_request,"consume",token,signature)
+                        qheaders = _quota_headers(quota)
+                        if not quota["allowed"]:
+                            msg = "Alcanzaste el cupo de consultas gratuitas de este mes. Podés volver a consultar el próximo mes o acceder al módulo profesional."
+                            if quota["reason"] == "profile_required": msg = "Completá tu perfil para usar la calculadora."
+                            response = JSONResponse({"detail":{"code":"quota","message":msg,"quota":quota}},status_code=429,headers={"Cache-Control":"no-store",**qheaders})
+                        else:
+                            response.headers.update(qheaders)
+                    except (OSError,ValueError,KeyError):
+                        response=JSONResponse({"detail":"No se pudo verificar el cupo. Intentá nuevamente."}, status_code=503,headers={"Cache-Control":"no-store"})
             calculation_id = request.headers.get("x-calculation-id", "")
             event_id = request.headers.get("x-calculation-event", "")
-            if response.status_code == 200 and calculation_id and event_id and (usage_session.get("user") or {}).get("id"):
+            if response.status_code == 200 and current_path != "/calcular-base-final" and calculation_id and event_id and (usage_session.get("user") or {}).get("id"):
                 try:
                     for value in (calculation_id, event_id):
                         parsed = uuid.UUID(value)
@@ -2301,6 +2363,7 @@ def payload(
 
 # ========= CALCULAR (recibo completo) =========
 @app.get("/calcular")
+@app.get("/calcular-base-final",include_in_schema=False)
 def calcular(
     rama: str,
     agrup: str,
